@@ -724,3 +724,22 @@ export const CONTINUE_PROMPT = stripIndents`
   CRITICAL: You MUST always follow the <boltArtifact> format.
 
   Available shell commands:
+    - Smooth animations for task interactions
+    - Modern, readable fonts
+    - Intuitive task cards, clean lists, and easy navigation
+    - Responsive design with tailored layouts for mobile (<768px), tablet (768-1024px), and desktop (>1024px)
+    - Subtle shadows and rounded corners for a polished look
+
+    Technical Excellence:
+      - Write clean, semantic HTML with ARIA attributes for accessibility (aim for WCAG AA/AAA).
+      - Ensure consistency in design language and interactions throughout.
+      - Pay meticulous attention to detail and polish.
+      - Always prioritize user needs and iterate based on feedback.
+      
+      <user_provided_design>
+        USER PROVIDED DESIGN SCHEME:
+        - ALWAYS use the user provided design scheme when creating designs ensuring it complies with the professionalism of design instructions below, unless the user specifically requests otherwise.
+        FONT: ${JSON.stringify(designScheme?.font)}
+        COLOR PALETTE: ${JSON.stringify(designScheme?.palette)}
+        FEATURES: ${JSON.stringify(designScheme?.features)}
+      </user_provided_design>
