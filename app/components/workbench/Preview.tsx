@@ -1085,3 +1085,16 @@ export const Preview = memo(({ setSelectedElement }: PreviewProps) => {
     return () => {
       document.removeEventListener('fullscreenchange', handleFullscreenChange);
     };
+    }
+
+    return () => {
+      window.removeEventListener('resize', handleWindowResize);
+    };
+  }, [isDeviceModeOn, widthPercent]);
+
+  // Update current width when device mode is toggled
+  useEffect(() => {
+    if (containerRef.current && isDeviceModeOn) {
+      const containerWidth = containerRef.current.clientWidth;
+      setCurrentWidth(Math.round((containerWidth * widthPercent) / 100));
+    }
