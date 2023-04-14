@@ -289,3 +289,21 @@ export const DeployButton = ({
   onGitLabDeploy,
 }: DeployButtonProps) => {
   const netlifyConn = useStore(netlifyConnection);
+
+  const handleNetlifyDeployClick = async () => {
+    setIsDeploying(true);
+    setDeployingTo('netlify');
+
+    try {
+      if (onNetlifyDeploy) {
+        await onNetlifyDeploy();
+      } else {
+        await handleNetlifyDeploy();
+      }
+    } finally {
+      setIsDeploying(false);
+      setDeployingTo(null);
+    }
+  };
+
+  const handleGitHubDeployClick = async () => {
