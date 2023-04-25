@@ -116,3 +116,15 @@ export function TabsWithSlider({
     </div>
   );
 }
+            {tab.label}
+          </span>
+        </button>
+      ))}
+
+      {/* Animated slider */}
+      <motion.div
+        className={classNames('absolute bottom-0 left-0 h-10 rounded-lg bg-purple-500 -z-10', sliderClassName)}
+        initial={false}
+        animate={{
+          width: sliderDimensions.width,
+          x: sliderDimensions.left,
