@@ -129,3 +129,22 @@ async function updateServerConfig(config: MCPConfig) {
     try {
       set(() => ({ isUpdatingConfig: true }));
 
+import { create } from 'zustand';
+import type { MCPConfig, MCPServerTools } from '~/lib/services/mcpService';
+
+const MCP_SETTINGS_KEY = 'mcp_settings';
+const isBrowser = typeof window !== 'undefined';
+
+type MCPSettings = {
+  mcpConfig: MCPConfig;
+  maxLLMSteps: number;
+};
+
+const defaultSettings = {
+  maxLLMSteps: 5,
+  mcpConfig: {
+    mcpServers: {},
+  },
+} satisfies MCPSettings;
+
+type Store = {
