@@ -1102,3 +1102,22 @@ export default function SupabaseTab() {
     },
     {
       name: 'View Functions',
+    }
+
+    setIsProjectActionLoading(true);
+    await action.action(projectId);
+    setIsProjectActionLoading(false);
+  };
+
+  const handleProjectSelect = async (projectId: string) => {
+    setSelectedProjectId(projectId);
+    updateSupabaseConnection({ selectedProjectId: projectId });
+
+    if (projectId && connection.token) {
+      try {
+        await fetchProjectApiKeys(projectId, connection.token);
+      } catch (error) {
+        console.error('Failed to fetch API keys:', error);
+      }
+    }
+  };
