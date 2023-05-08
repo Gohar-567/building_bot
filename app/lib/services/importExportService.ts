@@ -706,3 +706,23 @@ export class ImportExportService {
     // Clear chat history from localStorage
     localStorage.removeItem('bolt_chat_history');
 
+            result[key] = value ? JSON.parse(value) : null;
+          } catch {
+            result[key] = null;
+          }
+        }
+      }
+    } catch (err) {
+      console.error('Error getting all localStorage items:', err);
+    }
+
+    return result;
+  }
+
+  /**
+   * Get GitHub connections from cookies
+   * @param _cookies The cookies object
+   * @returns GitHub connections
+   */
+  private static _getGitHubConnections(_cookies: Record<string, string>): Record<string, any> {
+    const result: Record<string, any> = {};
