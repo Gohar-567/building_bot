@@ -39,3 +39,4 @@ export interface TabConfig {
 
 interface TabConfigurationStore {
   userTabs: TabConfig[];
+}));
