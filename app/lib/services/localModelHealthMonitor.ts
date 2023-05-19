@@ -400,3 +400,22 @@ export const localModelHealthMonitor = new LocalModelHealthMonitor();
   }
 
   /**
+// Simple EventEmitter implementation for browser compatibility
+class SimpleEventEmitter {
+  private _events: Record<string, ((...args: any[]) => void)[]> = {};
+
+  on(event: string, listener: (...args: any[]) => void): void {
+    if (!this._events[event]) {
+      this._events[event] = [];
+    }
+
+    this._events[event].push(listener);
+  }
+
+  off(event: string, listener: (...args: any[]) => void): void {
+    if (!this._events[event]) {
+      return;
+    }
+
+    this._events[event] = this._events[event].filter((l) => l !== listener);
+  }
