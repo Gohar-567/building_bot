@@ -1059,3 +1059,15 @@ export function GitHubDeploymentDialog({ isOpen, onClose, projectName, files }: 
         } else if (errorMsg.includes('404') || errorMsg.includes('not found')) {
           errorMessage = 'Repository or resource not found. Please check the repository name and your permissions.';
         } else if (errorMsg.includes('422') || errorMsg.includes('validation failed')) {
+                <div className="relative text-center space-y-4">
+                  <Dialog.Close asChild>
+                    <button
+                      onClick={handleClose}
+                      className="absolute right-0 top-0 p-2 rounded-lg transition-all duration-200 ease-in-out bg-transparent text-bolt-elements-textTertiary hover:text-bolt-elements-textPrimary dark:text-bolt-elements-textTertiary-dark dark:hover:text-bolt-elements-textPrimary-dark hover:bg-bolt-elements-background-depth-2 dark:hover:bg-bolt-elements-background-depth-3 focus:outline-none focus:ring-2 focus:ring-bolt-elements-borderColor dark:focus:ring-bolt-elements-borderColor-dark"
+                    >
+                      <span className="i-ph:x block w-5 h-5" aria-hidden="true" />
+                      <span className="sr-only">Close dialog</span>
+                    </button>
+                  </Dialog.Close>
+                  <motion.div
+                    initial={{ scale: 0.8 }}
