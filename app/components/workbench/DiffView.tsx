@@ -807,3 +807,20 @@ export const DiffView = memo(({ fileHistory, setFileHistory }: DiffViewProps) =>
             }
             j += k;
             matchFound = true;
+            changes: [...existingHistory.changes, ...newChanges].slice(-100), // Limitar histórico de mudanças
+            versions: [
+              ...existingHistory.versions,
+              {
+                timestamp: Date.now(),
+                content: currentContent,
+              },
+            ].slice(-10), // Manter apenas as 10 últimas versões
+            changeSource: 'auto-save',
+          };
+
+          setFileHistory((prev) => ({ ...prev, [selectedFile]: newHistory }));
+        }
+      }
+    }
+  }, [selectedFile, currentDocument?.value, files, setFileHistory, unsavedFiles]);
+
