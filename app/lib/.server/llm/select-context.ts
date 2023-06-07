@@ -275,3 +275,15 @@ export function getFilePaths(files: FileMap) {
 
   if (!updateContextBuffer) {
     throw new Error('Invalid response. Please follow the response format');
+        ${filePaths.map((path) => `- ${path}`).join('\n')}
+        ---
+
+        You have following code loaded in the context buffer that you can refer to:
+
+        CURRENT CONTEXT BUFFER
+        ---
+        ${context}
+        ---
+
+        Now, you are given a task. You need to select the files that are relevant to the task from the list of files above.
+
