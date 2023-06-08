@@ -419,3 +419,18 @@ class SimpleEventEmitter {
 
     this._events[event] = this._events[event].filter((l) => l !== listener);
   }
+   */
+  startMonitoring(provider: 'Ollama' | 'LMStudio' | 'OpenAILike', baseUrl: string, checkInterval?: number): void {
+    const key = this._getProviderKey(provider, baseUrl);
+
+    // Stop existing monitoring if any
+    this.stopMonitoring(provider, baseUrl);
+
+    // Initialize status
+    this._healthStatuses.set(key, {
+      provider,
+      baseUrl,
+      status: 'unknown',
+      lastChecked: new Date(),
+    });
+
