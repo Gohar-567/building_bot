@@ -1121,3 +1121,23 @@ export default function SupabaseTab() {
       }
     }
   };
+                          <span className="flex items-center gap-1">
+                            <div className="i-ph:globe w-3 h-3" />
+                            {project.region}
+                          </span>
+                          <span>•</span>
+                          <span className="flex items-center gap-1">
+                            <div className="i-ph:clock w-3 h-3" />
+                            {new Date(project.created_at).toLocaleDateString()}
+                          </span>
+                          <span>•</span>
+                          <span
+                            className={classNames(
+                              'flex items-center gap-1 px-2 py-0.5 rounded-full text-xs',
+                              project.status === 'ACTIVE_HEALTHY'
+                                ? 'bg-green-100 text-green-800 dark:bg-green-900/20 dark:text-green-400'
+                                : project.status === 'SUSPENDED'
+                                  ? 'bg-red-100 text-red-800 dark:bg-red-900/20 dark:text-red-400'
+                                  : project.status === 'INACTIVE'
+                                    ? 'bg-yellow-100 text-yellow-800 dark:bg-yellow-900/20 dark:text-yellow-400'
+                                    : 'bg-gray-100 text-gray-800 dark:bg-gray-900/20 dark:text-gray-400',
