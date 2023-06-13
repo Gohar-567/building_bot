@@ -110,3 +110,22 @@ export function LoadingState({
   className,
   showProgress = false,
   progress = 0,
+          </div>
+        </div>
+      )}
+    </motion.div>
+  );
+}
+
+interface SkeletonProps {
+  className?: string;
+  lines?: number;
+}
+
+export function Skeleton({ className, lines = 1 }: SkeletonProps) {
+  return (
+    <div className={classNames('animate-pulse', className)}>
+      {Array.from({ length: lines }, (_, i) => (
+        <div
+          key={i}
+          className={classNames(
