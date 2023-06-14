@@ -419,3 +419,17 @@ If your custom LLM provider isn't appearing:
 
 ??? question "How do I contribute to bolt.diy?"
 Check out our [Contribution Guide](CONTRIBUTING.md) for more details on how to get involved!
+    - **Moonshot AI (Kimi)**: Kimi K2 models with advanced reasoning capabilities
+    - **xAI Grok 4**: Latest Grok model with 256K context window
+    - **Anthropic Claude 4 Opus**: Latest flagship model from Anthropic
+
+    !!! tip "Model Selection Tips"
+        - Use larger models (7B+ parameters) for complex applications
+        - Claude models excel at structured code generation
+        - GPT-4o provides excellent general-purpose coding assistance
+        - Gemini models offer the fastest response times
+
+??? question "How do I configure API keys for different providers?"
+You can configure API keys in two ways:
+
+    **Option 1: Environment Variables (Recommended for production)**
