@@ -1098,3 +1098,15 @@ export const Preview = memo(({ setSelectedElement }: PreviewProps) => {
       const containerWidth = containerRef.current.clientWidth;
       setCurrentWidth(Math.round((containerWidth * widthPercent) / 100));
     }
+                isSelectionMode={isSelectionMode}
+                setIsSelectionMode={setIsSelectionMode}
+                containerRef={iframeRef}
+              />
+            </>
+          ) : (
+            <div className="flex w-full h-full justify-center items-center bg-bolt-elements-background-depth-1 text-bolt-elements-textPrimary">
+              No preview available
+            </div>
+          )}
+
+          {isDeviceModeOn && !showDeviceFrameInPreview && (
