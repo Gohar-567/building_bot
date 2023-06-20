@@ -1071,3 +1071,20 @@ export function GitHubDeploymentDialog({ isOpen, onClose, projectName, files }: 
                   </Dialog.Close>
                   <motion.div
                     initial={{ scale: 0.8 }}
+                      {pushedFiles.slice(0, 100).map((file) => (
+                        <div
+                          key={file.path}
+                          className="flex items-center justify-between py-1.5 text-sm text-bolt-elements-textPrimary dark:text-bolt-elements-textPrimary-dark border-b border-bolt-elements-borderColor/30 dark:border-bolt-elements-borderColor-dark/30 last:border-0"
+                        >
+                          <span className="font-mono truncate flex-1 text-xs">{file.path}</span>
+                          <span className="text-xs px-2 py-0.5 rounded-full bg-bolt-elements-background-depth-3 dark:bg-bolt-elements-background-depth-4 text-bolt-elements-textSecondary dark:text-bolt-elements-textSecondary-dark ml-2">
+                            {(file.size / 1024).toFixed(1)} KB
+                          </span>
+                        </div>
+                      ))}
+                      {pushedFiles.length > 100 && (
+                        <div className="py-2 text-center text-xs text-bolt-elements-textSecondary dark:text-bolt-elements-textSecondary-dark">
+                          +{pushedFiles.length - 100} more files
+                        </div>
+                      )}
+                    </div>
