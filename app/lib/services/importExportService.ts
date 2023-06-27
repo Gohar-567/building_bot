@@ -742,3 +742,16 @@ export class ImportExportService {
           } catch (err) {
             console.error(`Error importing chat snapshot ${key}:`, err);
           }
+
+  /**
+   * Get chat snapshots from localStorage
+   * @returns Chat snapshots
+   */
+  private static _getChatSnapshots(): Record<string, any> {
+    const result: Record<string, any> = {};
+
+    // Get chat snapshots from localStorage
+    const snapshotKeys = Object.keys(localStorage).filter((key) => key.startsWith('snapshot:'));
+    snapshotKeys.forEach((key) => {
+      try {
+        const value = localStorage.getItem(key);
