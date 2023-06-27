@@ -726,3 +726,19 @@ export class ImportExportService {
    */
   private static _getGitHubConnections(_cookies: Record<string, string>): Record<string, any> {
     const result: Record<string, any> = {};
+          this._safeSetItem('bolt_last_acknowledged_version', data.updates.last_acknowledged_update);
+        } catch (err) {
+          console.error('Error importing last acknowledged update:', err);
+        }
+      }
+    }
+
+    // Import chat snapshots
+    if (data.chatSnapshots) {
+      Object.entries(data.chatSnapshots).forEach(([key, value]) => {
+        if (value !== null && value !== undefined) {
+          try {
+            this._safeSetItem(key, value);
+          } catch (err) {
+            console.error(`Error importing chat snapshot ${key}:`, err);
+          }
