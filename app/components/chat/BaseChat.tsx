@@ -543,3 +543,16 @@ function ScrollToBottom() {
                       />
                     ) : null;
                   }}
+                  {actionAlert && (
+                    <ChatAlert
+                      alert={actionAlert}
+                      clearAlert={() => clearAlert?.()}
+                      postMessage={(message) => {
+                        sendMessage?.({} as any, message);
+                        clearAlert?.();
+                      }}
+                    />
+                  )}
+                  {llmErrorAlert && <LlmErrorAlert alert={llmErrorAlert} clearAlert={() => clearLlmErrorAlert?.()} />}
+                </div>
+                {progressAnnotations && <ProgressCompilation data={progressAnnotations} />}
