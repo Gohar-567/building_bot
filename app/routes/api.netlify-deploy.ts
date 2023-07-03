@@ -284,3 +284,16 @@ export async function action({ request }: ActionFunctionArgs) {
           let uploadRetries = 0;
 
           while (!uploadSuccess && uploadRetries < 3) {
+      method: 'POST',
+      headers: {
+        Authorization: `Bearer ${token}`,
+        'Content-Type': 'application/json',
+      },
+      body: JSON.stringify({
+        files: fileDigests,
+        async: true,
+        skip_processing: false,
+        draft: false, // Change this to false for production deployments
+        function_schedules: [],
+        framework: null,
+      }),
