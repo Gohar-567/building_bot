@@ -1088,3 +1088,20 @@ export function GitHubDeploymentDialog({ isOpen, onClose, projectName, files }: 
                         </div>
                       )}
                     </div>
+    }
+
+    // Update the repo name field with the sanitized version if it was changed
+    if (sanitizedName !== repoName) {
+      setRepoName(sanitizedName);
+      toast.info(`Repository name sanitized to: ${sanitizedName}`);
+    }
+
+    setIsLoading(true);
+
+    try {
+      // Initialize Octokit with the GitHub token
+      const octokit = new Octokit({ auth: connection.token });
+      let repoExists = false;
+
+      try {
+        // Check if the repository already exists - ensure repo name is properly sanitized
