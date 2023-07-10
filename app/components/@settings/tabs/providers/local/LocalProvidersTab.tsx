@@ -574,3 +574,17 @@ export default function LocalProvidersTab() {
     }
   }, [filteredProviders]);
 
+      if (!response.ok) {
+        throw new Error('Failed to fetch models');
+      }
+
+      const data = (await response.json()) as { models: OllamaModel[] };
+      setOllamaModels(
+        data.models.map((model) => ({
+          ...model,
+          status: 'idle' as const,
+        })),
+      );
+    } catch {
+      console.error('Error fetching Ollama models');
+    } finally {
