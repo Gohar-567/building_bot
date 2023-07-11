@@ -588,3 +588,20 @@ export default function LocalProvidersTab() {
     } catch {
       console.error('Error fetching Ollama models');
     } finally {
+        } as IProviderConfig;
+      })
+      .sort((a, b) => {
+        // Custom sort: Ollama first, then LMStudio, then OpenAILike
+        const order = { Ollama: 0, LMStudio: 1, OpenAILike: 2 };
+        return (order[a.name as keyof typeof order] || 3) - (order[b.name as keyof typeof order] || 3);
+      });
+  }, [providers]);
+
+  const categoryEnabled = useMemo(() => {
+    return filteredProviders.length > 0 && filteredProviders.every((p) => p.settings.enabled);
+  }, [filteredProviders]);
+
+  // Start/stop health monitoring for enabled providers
+  useEffect(() => {
+    filteredProviders.forEach((provider) => {
+      const baseUrl = provider.settings.baseUrl;
