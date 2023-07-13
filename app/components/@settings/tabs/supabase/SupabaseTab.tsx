@@ -1141,3 +1141,21 @@ export default function SupabaseTab() {
                                   : project.status === 'INACTIVE'
                                     ? 'bg-yellow-100 text-yellow-800 dark:bg-yellow-900/20 dark:text-yellow-400'
                                     : 'bg-gray-100 text-gray-800 dark:bg-gray-900/20 dark:text-gray-400',
+                    <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+                      <div className="bg-bolt-elements-background-depth-2 p-3 rounded-lg border border-bolt-elements-borderColor">
+                        <h6 className="text-xs font-medium text-bolt-elements-textPrimary flex items-center gap-2 mb-2">
+                          <div className="i-ph:chart-line w-4 h-4 text-bolt-elements-item-contentAccent" />
+                          Database Health
+                        </h6>
+                        <div className="space-y-1">
+                          {(() => {
+                            const totalProjects = connection.stats?.totalProjects || 0;
+                            const activeProjects =
+                              connection.stats?.projects?.filter((p: SupabaseProject) => p.status === 'ACTIVE_HEALTHY')
+                                .length || 0;
+                            const healthRate =
+                              totalProjects > 0 ? Math.round((activeProjects / totalProjects) * 100) : 0;
+                            const avgTablesPerProject =
+                              totalProjects > 0
+                                ? Math.round(
+                                    (connection.stats?.projects?.reduce(
