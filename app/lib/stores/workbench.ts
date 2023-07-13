@@ -954,3 +954,19 @@ export const workbenchStore = new WorkbenchStore();
           this.setSelectedFile(filePath);
           break;
         }
+                  });
+                  return { path: extractRelativePath(filePath), sha: blob.sha };
+                }
+
+                return null;
+              }),
+            );
+
+            const validBlobs = blobs.filter(Boolean); // Filter out any undefined blobs
+
+            if (validBlobs.length === 0) {
+              throw new Error('No valid files to push');
+            }
+
+            // Refresh repository reference to ensure we have the latest data
+            const repoRefresh = await octokit.repos.get({ owner, repo: repoName });
