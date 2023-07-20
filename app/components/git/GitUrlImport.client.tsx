@@ -160,3 +160,21 @@ ${escapeBoltTags(file.content)}
 
   useEffect(() => {
     if (!historyReady || !gitReady || imported) {
+  '**/.DS_Store',
+  '**/npm-debug.log*',
+  '**/yarn-debug.log*',
+  '**/yarn-error.log*',
+
+  // Include this so npm install runs much faster '**/*lock.json',
+  '**/*lock.yaml',
+];
+
+export function GitUrlImport() {
+  const [searchParams] = useSearchParams();
+  const { ready: historyReady, importChat } = useChatHistory();
+  const { ready: gitReady, gitClone } = useGit();
+  const [imported, setImported] = useState(false);
+  const [loading, setLoading] = useState(true);
+
+  const importRepo = async (repoUrl?: string) => {
+    if (!gitReady && !historyReady) {
