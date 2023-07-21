@@ -549,3 +549,16 @@ export const logStore = new LogStore();
     const savedLogs = Cookies.get('eventLogs');
 
     if (savedLogs) {
+    const id = this._generateId();
+    const entry: LogEntry = {
+      id,
+      timestamp: new Date().toISOString(),
+      level,
+      message,
+      details,
+      category,
+      metadata,
+    };
+
+    this._logs.setKey(id, entry);
+    this._trimLogs();
