@@ -963,3 +963,21 @@ function convertToBuffer(view: Uint8Array): Buffer {
 
       // we immediately update the file and don't rely on the `change` event coming from the watcher
       this.files.setKey(filePath, {
+          if (!isBinary) {
+            content = this.#decodeFileContent(buffer);
+          }
+
+          this.files.setKey(sanitizedPath, { type: 'file', content, isBinary });
+
+          break;
+        }
+        case 'remove_file': {
+          this.#size--;
+          this.files.setKey(sanitizedPath, undefined);
+          break;
+        }
+        case 'update_directory': {
+          // we don't care about these events
+          break;
+        }
+      }
