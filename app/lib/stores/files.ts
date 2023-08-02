@@ -981,3 +981,20 @@ function convertToBuffer(view: Uint8Array): Buffer {
           break;
         }
       }
+        }
+      }
+
+      if (Object.keys(updates).length > 0) {
+        this.files.set({ ...currentFiles, ...updates });
+      }
+
+      const endTime = performance.now();
+      logger.info(`Loaded locked items in ${Math.round(endTime - startTime)}ms`);
+    } catch (error) {
+      logger.error('Failed to load locked files from localStorage', error);
+    }
+  }
+
+  /**
+   * Apply a lock to all files within a folder
+   * @param currentFiles Current file map
