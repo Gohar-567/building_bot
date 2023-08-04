@@ -970,3 +970,15 @@ export const workbenchStore = new WorkbenchStore();
 
             // Refresh repository reference to ensure we have the latest data
             const repoRefresh = await octokit.repos.get({ owner, repo: repoName });
+
+  getFileModifcations() {
+    return this.#filesStore.getFileModifications();
+  }
+
+  getModifiedFiles() {
+    return this.#filesStore.getModifiedFiles();
+  }
+
+  resetAllFileModifications() {
+    this.#filesStore.resetFileModifications();
+  }
