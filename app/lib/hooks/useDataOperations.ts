@@ -1251,3 +1251,23 @@ export function useDataOperations({
         position: 'bottom-right',
         autoClose: 3000,
       });
+      } finally {
+        setIsExporting(false);
+        setProgressPercent(0);
+        setProgressMessage('');
+      }
+    },
+    [showProgress],
+  );
+
+  /**
+   * Export all chats to a JSON file
+   */
+  const handleExportAllChats = useCallback(async () => {
+    if (!db) {
+      toast.error('Database not available', {
+        position: 'bottom-right',
+        autoClose: 3000,
+      });
+      return;
+    }
