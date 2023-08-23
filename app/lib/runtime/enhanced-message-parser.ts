@@ -536,3 +536,22 @@ ${content.trim()}
     this._artifactCounter = 0;
   }
 }
+        const wrapped = this._wrapInArtifact(artifactId, filePath, content);
+
+        logger.debug(`Auto-wrapped code block as file: ${filePath}`);
+
+        return wrapped;
+      });
+    }
+
+    // Also detect standalone file operations without code blocks
+    const fileOperationPattern =
+      /(?:create|write|save|generate)\s+(?:a\s+)?(?:new\s+)?file\s+(?:at\s+)?[`'"]*([\/\w\-\.]+\.\w+)[`'"]*\s+with\s+(?:the\s+)?(?:following\s+)?content:?\s*\n([\s\S]+?)(?=\n\n|\n(?:create|write|save|generate|now|next|then|finally)|$)/gi;
+
+    enhanced = enhanced.replace(fileOperationPattern, (match, filePath, content) => {
+      const blockHash = this._hashBlock(match);
+
+      if (processed.has(blockHash)) {
+        return match;
+      }
+
