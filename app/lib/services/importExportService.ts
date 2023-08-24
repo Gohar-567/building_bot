@@ -755,3 +755,20 @@ export class ImportExportService {
     snapshotKeys.forEach((key) => {
       try {
         const value = localStorage.getItem(key);
+        // Feature settings
+        features: {
+          // Feature flags
+          viewed_features: this._safeGetItem('bolt_viewed_features'),
+          developer_mode: this._safeGetItem('bolt_developer_mode'),
+
+          // Context optimization
+          contextOptimizationEnabled: this._safeGetItem('contextOptimizationEnabled'),
+
+          // Auto-select template
+          autoSelectTemplate: this._safeGetItem('autoSelectTemplate'),
+
+          // Latest branch
+          isLatestBranch: this._safeGetItem('isLatestBranch'),
+
+          // Event logs
+          isEventLogsEnabled: this._safeGetItem('isEventLogsEnabled'),
