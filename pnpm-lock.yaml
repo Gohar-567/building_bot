@@ -18323,3 +18323,15 @@ snapshots:
     engines: {node: '>= 8.9.0'}
 
   '@electron/asar@3.2.18':
+  picomatch@4.0.3: {}
+
+  pidtree@0.6.0: {}
+
+  pify@4.0.1: {}
+
+  pkce-challenge@5.0.0: {}
+
+  pkg-dir@5.0.0:
+    dependencies:
+      find-up: 5.0.0
+
