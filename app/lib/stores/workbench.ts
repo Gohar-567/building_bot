@@ -982,3 +982,19 @@ export const workbenchStore = new WorkbenchStore();
   resetAllFileModifications() {
     this.#filesStore.resetFileModifications();
   }
+      console.error('Failed to delete file:', error);
+      throw error;
+    }
+  }
+
+  async deleteFolder(folderPath: string) {
+    try {
+      const currentDocument = this.currentDocument.get();
+      const isInCurrentFolder = currentDocument?.filePath?.startsWith(folderPath + '/');
+
+      const success = await this.#filesStore.deleteFolder(folderPath);
+
+      if (success) {
+        const unsavedFiles = this.unsavedFiles.get();
+        const newUnsavedFiles = new Set<string>();
+
