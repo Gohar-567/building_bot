@@ -772,3 +772,19 @@ export class ImportExportService {
 
           // Event logs
           isEventLogsEnabled: this._safeGetItem('isEventLogsEnabled'),
+          }
+        }
+      });
+    }
+
+    // Import connections
+    if (data.connections) {
+      // Import Netlify connection
+      if (data.connections.netlify_connection) {
+        try {
+          this._safeSetItem('netlify_connection', data.connections.netlify_connection);
+        } catch (err) {
+          console.error('Error importing Netlify connection:', err);
+        }
+      }
+
