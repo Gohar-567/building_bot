@@ -562,3 +562,16 @@ export const logStore = new LogStore();
 
     this._logs.setKey(id, entry);
     this._trimLogs();
+    return this._addLog(message, level, 'network', {
+      ...details,
+      status,
+      timestamp: new Date().toISOString(),
+    });
+  }
+
+  // Database Operations Logging
+  logDatabase(operation: string, success: boolean, duration: number, details?: Record<string, any>) {
+    const message = `DB ${operation} - ${success ? 'Success' : 'Failed'} (${duration}ms)`;
+    const level = success ? 'info' : 'error';
+
+    return this._addLog(message, level, 'database', {
