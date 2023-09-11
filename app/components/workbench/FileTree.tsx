@@ -938,3 +938,16 @@ function compareNodes(a: Node, b: Node): number {
                     <div className="flex items-center gap-2">
                       <div className="i-ph:lock-key-open" />
                       Unlock Folder
+
+      for (const item of files) {
+        const file = item.getAsFile();
+
+        if (file) {
+          try {
+            const filePath = path.join(fullPath, file.name);
+
+            // Convert file to binary data (Uint8Array)
+            const arrayBuffer = await file.arrayBuffer();
+            const binaryContent = new Uint8Array(arrayBuffer);
+
+            const success = await workbenchStore.createFile(filePath, binaryContent);
