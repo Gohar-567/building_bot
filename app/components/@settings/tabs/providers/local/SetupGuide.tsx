@@ -686,3 +686,16 @@ export default SetupGuide;
                     <strong className="text-bolt-elements-textPrimary">Windows</strong>
                   </div>
                   <div className="text-xs bg-bolt-elements-background-depth-4 p-2 rounded font-mono text-bolt-elements-textPrimary">
+              <Activity className="w-5 h-5 text-purple-500" />
+            </div>
+            <div>
+              <h3 className="text-lg font-semibold text-bolt-elements-textPrimary">Performance Optimization</h3>
+              <p className="text-sm text-bolt-elements-textSecondary">Tips to improve local AI performance</p>
+            </div>
+          </div>
+        </CardHeader>
+        <CardContent className="space-y-4">
+          <div className="grid md:grid-cols-2 gap-4">
+            <div className="space-y-3">
+              <h4 className="font-medium text-bolt-elements-textPrimary">Hardware Optimizations</h4>
+              <ul className="text-sm text-bolt-elements-textSecondary space-y-2">
