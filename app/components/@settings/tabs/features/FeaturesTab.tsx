@@ -313,3 +313,16 @@ export default function FeaturesTab() {
       <FeatureSection
         title="Core Features"
         features={features.stable}
+    title,
+    features,
+    icon,
+    description,
+    onToggleFeature,
+  }: {
+    title: string;
+    features: FeatureToggle[];
+    icon: string;
+    description: string;
+    onToggleFeature: (id: string, enabled: boolean) => void;
+  }) => (
+    <motion.div
