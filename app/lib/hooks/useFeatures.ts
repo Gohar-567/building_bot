@@ -86,3 +86,17 @@ export const useFeatures = () => {
   const acknowledgeAllFeatures = async () => {
     try {
       await Promise.all(unviewedFeatures.map((feature) => markFeatureViewed(feature.id)));
+import { useState, useEffect } from 'react';
+import { getFeatureFlags, markFeatureViewed, type Feature } from '~/lib/api/features';
+
+const VIEWED_FEATURES_KEY = 'bolt_viewed_features';
+
+const getViewedFeatures = (): string[] => {
+  try {
+    const stored = localStorage.getItem(VIEWED_FEATURES_KEY);
+    return stored ? JSON.parse(stored) : [];
+  } catch {
+    return [];
+  }
+};
+
