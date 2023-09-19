@@ -265,3 +265,6 @@ export function useVercelDeploy() {
               // Skip binary files or files that can't be read as text
               console.log(`Skipping file ${entry.name}: ${error}`);
             }
+    isConnected: !!vercelConn.user,
+  };
+}
