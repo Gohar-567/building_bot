@@ -1018,3 +1018,15 @@ function convertToBuffer(view: Uint8Array): Buffer {
     }
 
     return modifiedFiles;
+    }
+
+    // Finally, check if the file is in a locked folder
+    const folderLockResult = this.isFileInLockedFolder(filePath, currentChatId);
+
+    if (folderLockResult.locked) {
+      // Update the in-memory state to reflect the folder lock
+      this.files.setKey(filePath, {
+        ...file,
+        isLocked: true,
+        lockedByFolder: folderLockResult.lockedBy,
+      });
