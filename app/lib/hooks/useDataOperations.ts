@@ -1271,3 +1271,21 @@ export function useDataOperations({
       });
       return;
     }
+        const transaction = db.transaction(['chats'], 'readwrite');
+        const store = transaction.objectStore('chats');
+
+        let processed = 0;
+
+        for (const chat of validatedChats) {
+          store.put(chat);
+          processed++;
+
+          if (processed % 5 === 0 || processed === validatedChats.length) {
+            showProgress(
+              `Imported ${processed} of ${validatedChats.length} chats`,
+              80 + (processed / validatedChats.length) * 20,
+            );
+          }
+        }
+
+        await new Promise((resolve, reject) => {
