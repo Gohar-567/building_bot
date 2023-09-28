@@ -631,3 +631,20 @@ function mergeAnimations(...animations: (Animation | boolean | undefined)[]) {
           }
 
           state.animation = undefined;
+       */
+      wait?: boolean | number;
+
+      /**
+       * Whether to prevent the user from escaping the scroll,
+       * by scrolling up with their mouse.
+       */
+      ignoreEscapes?: boolean;
+
+      /**
+       * Only scroll to the bottom if we're already at the bottom.
+       *
+       * @default false
+       */
+      preserveScrollPosition?: boolean;
+
+      /**
