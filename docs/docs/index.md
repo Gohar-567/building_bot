@@ -662,3 +662,21 @@ The WebContainer integration provides a seamless development experience without 
 
 ---
 
+---
+
+## Setup
+
+If you're new to installing software from GitHub, don't worry! If you encounter any issues, feel free to submit an "issue" using the provided links or improve this documentation by forking the repository, editing the instructions, and submitting a pull request. The following instruction will help you get the stable branch up and running on your local machine in no time.
+
+### Prerequisites
+
+1. **Install Git**: [Download Git](https://git-scm.com/downloads)
+2. **Install Node.js**: [Download Node.js](https://nodejs.org/en/download/)
+
+   - After installation, the Node.js path is usually added to your system automatically. To verify:
+     - **Windows**: Search for "Edit the system environment variables," click "Environment Variables," and check if `Node.js` is in the `Path` variable.
+     - **Mac/Linux**: Open a terminal and run:
+       ```bash
+       echo $PATH
+       ```
+       Look for `/usr/local/bin` in the output.
