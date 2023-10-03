@@ -648,3 +648,19 @@ function mergeAnimations(...animations: (Animation | boolean | undefined)[]) {
       preserveScrollPosition?: boolean;
 
       /**
+            state.animation = undefined;
+
+            return false;
+          }
+
+          const { scrollTop } = state;
+          const tick = performance.now();
+          const tickDelta = (tick - (state.lastTick ?? tick)) / SIXTY_FPS_INTERVAL_MS;
+          state.animation ||= { behavior, promise, ignoreEscapes };
+
+          if (state.animation.behavior === behavior) {
+            state.lastTick = tick;
+          }
+
+          if (isSelecting()) {
+            return next();
