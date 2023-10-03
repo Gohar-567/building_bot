@@ -292,3 +292,15 @@ export default function GitHubTab() {
   if (isLoading) {
     return (
       <div className="space-y-6">
+            ]}
+          >
+            <div />
+          </GitHubProgressiveLoader>
+        )}
+
+        {/* Cache Management Section - Only show when connected */}
+        {isConnected && connection && (
+          <div className="mt-8 pt-6 border-t border-bolt-elements-borderColor">
+            <GitHubCacheManager showStats={true} />
+          </div>
+        )}
