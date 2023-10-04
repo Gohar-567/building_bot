@@ -1159,3 +1159,16 @@ export default function SupabaseTab() {
                               totalProjects > 0
                                 ? Math.round(
                                     (connection.stats?.projects?.reduce(
+                ))}
+              </div>
+            ) : (
+              <div className="text-sm text-bolt-elements-textSecondary flex items-center gap-2 p-4">
+                <div className="i-ph:info w-4 h-4" />
+                No projects found in your Supabase account
+              </div>
+            )}
+          </div>
+        </CollapsibleContent>
+      </Collapsible>
+    );
+  };
