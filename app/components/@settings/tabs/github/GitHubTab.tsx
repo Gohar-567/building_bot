@@ -304,3 +304,23 @@ export default function GitHubTab() {
             <GitHubCacheManager showStats={true} />
           </div>
         )}
+                        className="text-bolt-elements-textSecondary hover:text-bolt-elements-textPrimary"
+                      >
+                        Show {stats.repos.length - 12} more repositories
+                      </Button>
+                    </div>
+                  )}
+                </div>
+              </CollapsibleContent>
+            </Collapsible>
+          </motion.div>
+        )}
+
+        {/* Stats Error State */}
+        {statsError && !stats && (
+          <ErrorState
+            title="Failed to Load Statistics"
+            message={statsError}
+            onRetry={() => window.location.reload()}
+            retryLabel="Retry"
+          />
