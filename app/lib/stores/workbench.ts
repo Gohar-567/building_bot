@@ -998,3 +998,20 @@ export const workbenchStore = new WorkbenchStore();
         const unsavedFiles = this.unsavedFiles.get();
         const newUnsavedFiles = new Set<string>();
 
+      import.meta.hot.data.actionAlert = this.actionAlert;
+      import.meta.hot.data.supabaseAlert = this.supabaseAlert;
+      import.meta.hot.data.deployAlert = this.deployAlert;
+
+      // Ensure binary files are properly preserved across hot reloads
+      const filesMap = this.files.get();
+
+      for (const [path, dirent] of Object.entries(filesMap)) {
+        if (dirent?.type === 'file' && dirent.isBinary && dirent.content) {
+          // Make sure binary content is preserved
+          this.files.setKey(path, { ...dirent });
+        }
+      }
+    }
+  }
+
+  addToExecutionQueue(callback: () => Promise<void>) {
