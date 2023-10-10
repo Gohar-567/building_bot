@@ -297,3 +297,19 @@ export async function action({ request }: ActionFunctionArgs) {
         function_schedules: [],
         framework: null,
       }),
+    }
+
+    // Make sure we're returning the deploy ID and site info
+    return json({
+      success: true,
+      deploy: {
+        id: deploy.id,
+        state: deploy.state,
+      },
+      site: siteInfo,
+    });
+  } catch (error) {
+    console.error('Deploy error:', error);
+    return json({ error: 'Deployment failed' }, { status: 500 });
+  }
+}
