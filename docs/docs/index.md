@@ -680,3 +680,22 @@ If you're new to installing software from GitHub, don't worry! If you encounter 
        echo $PATH
        ```
        Look for `/usr/local/bin` in the output.
+
+1. **Restart the development server** after making changes
+2. **Check the provider appears** in the Settings → Providers section
+3. **Configure API keys** in the provider settings
+4. **Test the models** in a chat session
+
+### Best Practices
+
+- **Follow the naming conventions** used by existing providers
+- **Include proper error handling** for API failures
+- **Add comprehensive documentation** for your provider
+- **Test with both static and dynamic models**
+- **Ensure proper API key validation**
+
+The modular architecture makes it easy to add new providers while maintaining consistency and reliability across the entire system.
+
+---
+
+## MCP (Model Context Protocol) Integration
