@@ -1030,3 +1030,16 @@ function convertToBuffer(view: Uint8Array): Buffer {
         isLocked: true,
         lockedByFolder: folderLockResult.lockedBy,
       });
+
+    // Then check localStorage for direct file locks
+    const lockedFiles = getLockedFilesForChat(currentChatId);
+    const lockedFile = lockedFiles.find((item) => item.path === filePath);
+
+    if (lockedFile) {
+      // Update the in-memory state to match localStorage
+      this.files.setKey(filePath, {
+        ...file,
+        isLocked: true,
+      });
+
+      return { locked: true, lockedBy: filePath };
