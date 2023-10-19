@@ -1105,3 +1105,21 @@ export function GitHubDeploymentDialog({ isOpen, onClose, projectName, files }: 
 
       try {
         // Check if the repository already exists - ensure repo name is properly sanitized
+  };
+
+  useEffect(() => {
+    if (isOpen) {
+      const connection = getLocalStorage('github_connection');
+
+      // Set a default repository name based on the project name with proper sanitization
+      setRepoName(sanitizeRepoName(projectName));
+
+      if (connection?.user && connection?.token) {
+        setUser(connection.user);
+
+        // Only fetch if we have both user and token
+        if (connection.token.trim()) {
+          fetchRecentRepos(connection.token);
+        }
+      }
+    }
