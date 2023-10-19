@@ -467,3 +467,16 @@ export const gitHubApiService = new GitHubApiServiceClass();
   async getRepositoryBranches(owner: string, repo: string): Promise<GitHubBranch[]> {
     return this._makeRequestInternal<GitHubBranch[]>(`/repos/${owner}/${repo}/branches`);
   }
+    });
+
+    // Create most used languages array sorted by bytes
+    const mostUsedLanguages = Object.entries(languageBytes)
+      .map(([language, bytes]) => ({
+        language,
+        bytes,
+        repos: languageRepos[language] || 0,
+      }))
+      .sort((a, b) => b.bytes - a.bytes)
+      .slice(0, 20);
+
+    return {
