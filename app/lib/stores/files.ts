@@ -1043,3 +1043,22 @@ function convertToBuffer(view: Uint8Array): Buffer {
       });
 
       return { locked: true, lockedBy: filePath };
+            ...file,
+            isLocked: true,
+
+            // Add a property to indicate this is locked by a parent folder
+            lockedByFolder: folderPath,
+          };
+        }
+      }
+    });
+  }
+
+  /**
+   * Lock a file
+   * @param filePath Path to the file to lock
+   * @param chatId Optional chat ID (defaults to current chat)
+   * @returns True if the file was successfully locked
+   */
+  lockFile(filePath: string, chatId?: string) {
+    const file = this.getFile(filePath);
