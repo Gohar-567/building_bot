@@ -306,3 +306,20 @@ function getIconColor(status: ActionState['status']) {
           ? 'Project Restored' // Title when restore is complete
           : 'Project Created' // Title when initial creation is complete
         : artifact.id === 'restored-project-setup'
+    }
+    case 'running': {
+      return 'text-bolt-elements-loader-progress';
+    }
+    case 'complete': {
+      return 'text-bolt-elements-icon-success';
+    }
+    case 'aborted': {
+      return 'text-bolt-elements-textSecondary';
+    }
+    case 'failed': {
+      return 'text-bolt-elements-icon-error';
+    }
+    default: {
+      return undefined;
+    }
+  }
