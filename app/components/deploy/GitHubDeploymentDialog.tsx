@@ -1123,3 +1123,17 @@ export function GitHubDeploymentDialog({ isOpen, onClose, projectName, files }: 
         }
       }
     }
+                      onClick={handleClose}
+                    >
+                      Close
+                    </motion.button>
+                    <motion.button
+                      onClick={() => setShowAuthDialog(true)}
+                      className="px-4 py-2 rounded-lg bg-purple-500 text-white text-sm hover:bg-purple-600 inline-flex items-center gap-2"
+                      whileHover={{ scale: 1.02 }}
+                      whileTap={{ scale: 0.98 }}
+                    >
+                      <div className="i-ph:github-logo w-4 h-4" />
+                      Connect GitHub Account
+                    </motion.button>
+                  </div>
