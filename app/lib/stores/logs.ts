@@ -575,3 +575,16 @@ export const logStore = new LogStore();
     const level = success ? 'info' : 'error';
 
     return this._addLog(message, level, 'database', {
+    return this._addLog(message, level, 'api', {
+      ...details,
+      endpoint,
+      method,
+      duration,
+      statusCode,
+      timestamp: new Date().toISOString(),
+    });
+  }
+
+  // Authentication Logging
+  logAuth(
+    action: 'login' | 'logout' | 'token_refresh' | 'key_validation',
