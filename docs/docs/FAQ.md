@@ -433,3 +433,18 @@ Check out our [Contribution Guide](CONTRIBUTING.md) for more details on how to g
 You can configure API keys in two ways:
 
     **Option 1: Environment Variables (Recommended for production)**
+    - **Check server endpoints** and authentication credentials
+    - **Test server connectivity** outside of bolt.diy
+    - **Review MCP server logs** for specific error messages
+    - **Ensure server supports** the MCP protocol version
+
+??? error "Git integration not working"
+Common Git-related issues and solutions:
+
+    - **GitHub connection failed**: Verify your GitHub token has correct permissions
+    - **Repository not found**: Check repository URL and access permissions
+    - **Push/pull failed**: Ensure you have write access to the repository
+    - **Merge conflicts**: Resolve conflicts manually or use the diff viewer
+    - **Large files blocked**: Check GitHub's file size limits
+
+??? error "Deployment failed"
