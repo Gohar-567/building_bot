@@ -1406,3 +1406,19 @@ export default function NetlifyTab() {
                         bgColor: 'bg-green-100 dark:bg-green-900/20',
                         textColor: 'text-green-800 dark:text-green-400',
                       },
+                  <div className="i-ph:plug w-4 h-4" />
+                  Disconnect
+                </button>
+                <span className="text-sm text-bolt-elements-textSecondary flex items-center gap-1">
+                  <div className="i-ph:check-circle w-4 h-4 text-green-500" />
+                  Connected to Netlify
+                </span>
+              </div>
+              {renderStats()}
+            </div>
+          )}
+        </div>
+      </motion.div>
+    </div>
+  );
+}
