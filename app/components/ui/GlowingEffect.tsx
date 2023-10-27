@@ -209,3 +209,16 @@ export { GlowingEffect };
           if (!element) {
             return;
           }
+    useEffect(() => {
+      if (disabled) {
+        return undefined;
+      }
+
+      const handleScroll = () => handleMove();
+      const handlePointerMove = (e: PointerEvent) => handleMove(e);
+
+      window.addEventListener('scroll', handleScroll, { passive: true });
+      document.body.addEventListener('pointermove', handlePointerMove, {
+        passive: true,
+      });
+
