@@ -187,3 +187,18 @@ export function useSupabaseConnection() {
       toast.success('Successfully connected to Supabase');
 
       setIsProjectsExpanded(true);
+
+      return true;
+    } catch (error) {
+      console.error('Connection error:', error);
+      logStore.logError('Failed to authenticate with Supabase', { error });
+      toast.error(error instanceof Error ? error.message : 'Failed to connect to Supabase');
+      updateSupabaseConnection({ user: null, token: '' });
+
+      return false;
+    } finally {
+      isConnecting.set(false);
+    }
+  };
+
+  const handleDisconnect = () => {
