@@ -588,3 +588,15 @@ export const logStore = new LogStore();
   // Authentication Logging
   logAuth(
     action: 'login' | 'logout' | 'token_refresh' | 'key_validation',
+class LogStore {
+  private _logs = map<Record<string, LogEntry>>({});
+  showLogs = atom(true);
+  private _readLogs = new Set<string>();
+
+  constructor() {
+    // Load saved logs from cookies on initialization
+    this._loadLogs();
+
+    // Only load read logs in browser environment
+    if (typeof window !== 'undefined') {
+      this._loadReadLogs();
