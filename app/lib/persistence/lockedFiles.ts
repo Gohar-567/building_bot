@@ -527,3 +527,17 @@ export function getLockedItemsForChat(chatId: string): LockedItem[] {
 
   // Use the chat map if available for faster filtering
   const chatMap = getChatMap(chatId);
+    }
+  }, SAVE_DEBOUNCE_MS);
+}
+
+/**
+ * Get locked items from cache or localStorage
+ */
+export function getLockedItems(): LockedItem[] {
+  // Use cache if available
+  if (lockedItemsCache !== null) {
+    return lockedItemsCache;
+  }
+
+  // Initialize cache if not yet done
