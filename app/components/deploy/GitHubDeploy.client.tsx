@@ -191,3 +191,16 @@ export function useGitHubDeploy() {
       console.error('GitHub deploy error:', err);
       toast.error(err instanceof Error ? err.message : 'GitHub deployment preparation failed');
 
+  const [isDeploying, setIsDeploying] = useState(false);
+  const currentChatId = useStore(chatId);
+
+  const handleGitHubDeploy = async () => {
+    const connection = getLocalStorage('github_connection');
+
+    if (!connection?.token || !connection?.user) {
+      toast.error('Please connect your GitHub account in Settings > Connections first');
+      return false;
+    }
+
+    if (!currentChatId) {
+      toast.error('No active chat found');
