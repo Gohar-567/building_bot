@@ -18552,3 +18552,18 @@ snapshots:
       spdx-license-ids: 3.0.21
 
   spdx-exceptions@2.5.0: {}
+
+  duplexify@3.7.1:
+    dependencies:
+      end-of-stream: 1.4.5
+      inherits: 2.0.4
+      readable-stream: 2.3.8
+      stream-shift: 1.0.3
+
+  eastasianwidth@0.2.0: {}
+
+  editions@6.21.0:
+    dependencies:
+      version-range: 4.14.0
+
+  ee-first@1.1.1: {}
