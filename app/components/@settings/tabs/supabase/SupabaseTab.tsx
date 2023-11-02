@@ -1172,3 +1172,19 @@ export default function SupabaseTab() {
       </Collapsible>
     );
   };
+                        </div>
+                        <div>
+                          Invocations:{' '}
+                          {connection.stats?.projects?.reduce(
+                            (sum, p) => sum + (p.stats?.functions?.invocations || 0),
+                            0,
+                          ) || '--'}
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              )}
+
+              {renderProjects()}
+            </div>
