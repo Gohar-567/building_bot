@@ -577,3 +577,19 @@ Always use artifacts for file contents and commands, following the format shown 
       - Load fonts at root level
       - Provide fallback fonts
       - Handle font scaling
+
+      <example>
+        /*
+          # Create users table
+
+          1. New Tables
+            - \`users\`
+              - \`id\` (uuid, primary key)
+              - \`email\` (text, unique)
+              - \`created_at\` (timestamp)
+          2. Security
+            - Enable RLS on \`users\` table
+            - Add policy for authenticated users to read their own data
+        */
+
+        CREATE TABLE IF NOT EXISTS users (
