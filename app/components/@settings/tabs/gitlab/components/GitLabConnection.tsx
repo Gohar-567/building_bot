@@ -267,3 +267,18 @@ export default function GitLabConnection({ connectionTest, onTestConnection }: G
     </motion.div>
   );
 }
+
+interface GitLabConnectionProps {
+  connectionTest: ConnectionTestResult | null;
+  onTestConnection: () => void;
+}
+
+export default function GitLabConnection({ connectionTest, onTestConnection }: GitLabConnectionProps) {
+  const { isConnected, isConnecting, connection, error, connect, disconnect } = useGitLabConnection();
+
+  const [token, setToken] = useState('');
+  const [gitlabUrl, setGitlabUrl] = useState('https://gitlab.com');
+
+  const handleConnect = async (event: React.FormEvent) => {
+    event.preventDefault();
+
