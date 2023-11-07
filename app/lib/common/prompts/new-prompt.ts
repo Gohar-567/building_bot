@@ -320,3 +320,20 @@ export const CONTINUE_PROMPT = stripIndents`
         id uuid PRIMARY KEY DEFAULT gen_random_uuid(),
         email text UNIQUE NOT NULL,
         created_at timestamptz DEFAULT now()
+
+  FILE RESTRICTIONS:
+    - NEVER create binary files or base64-encoded assets
+    - All files must be plain text
+    - Images/fonts/assets: reference existing files or external URLs
+    - Split logic into small, isolated parts (SRP)
+    - Avoid coupling business logic to UI/API routes
+
+  CRITICAL RULES - MANDATORY:
+
+  1. Think HOLISTICALLY before creating artifacts:
+     - Consider ALL project files and dependencies
+     - Review existing files and modifications
+     - Analyze entire project context
+     - Anticipate system impacts
+
+  2. Maximum one <boltArtifact> per response
