@@ -469,3 +469,18 @@ export class MCPService {
 
   private async _createStreamableHTTPClient(
     serverName: string,
+  static getInstance(): MCPService {
+    if (!MCPService._instance) {
+      MCPService._instance = new MCPService();
+    }
+
+    return MCPService._instance;
+  }
+
+  private _validateServerConfig(serverName: string, config: any): MCPServerConfig {
+    const hasStdioField = config.command !== undefined;
+    const hasUrlField = config.url !== undefined;
+
+    if (hasStdioField && hasUrlField) {
+      throw new Error(`cannot have "command" and "url" defined for the same server.`);
+    }
