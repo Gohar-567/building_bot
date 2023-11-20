@@ -1300,3 +1300,20 @@ if (typeof window !== 'undefined') {
       platform,
       userAgent: navigator.userAgent,
       screenResolution: `${screen.width}x${screen.height}`,
+export function disableDebugMode(): void {
+  debugLogger.disableDebugMode();
+}
+
+// Utility function to get debug logger status
+export function getDebugStatus(): { initialized: boolean; capturing: boolean; enabled: boolean } {
+  return debugLogger.getStatus();
+}
+
+// Utility function to update debug configuration
+export function updateDebugConfig(config: Partial<DebugLoggerConfig>): void {
+  debugLogger.updateConfig(config);
+}
+
+// Initialize debug logger when this module is imported
+if (typeof window !== 'undefined') {
+  // Defer initialization to avoid blocking
