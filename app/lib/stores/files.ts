@@ -1062,3 +1062,17 @@ function convertToBuffer(view: Uint8Array): Buffer {
    */
   lockFile(filePath: string, chatId?: string) {
     const file = this.getFile(filePath);
+
+      return folderLockResult;
+    }
+
+    return { locked: false };
+  }
+
+  /**
+   * Check if a file is within a locked folder
+   * @param filePath Path to the file to check
+   * @param chatId Optional chat ID (defaults to current chat)
+   * @returns Object with locked status, lock mode, and the folder that caused the lock
+   */
+  isFileInLockedFolder(filePath: string, chatId?: string): { locked: boolean; lockedBy?: string } {
