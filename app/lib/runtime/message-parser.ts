@@ -448,3 +448,16 @@ function cleanEscapedTags(content: string) {
       } else {
         /*
          * Note: Auto-file-creation from code blocks is now handled by EnhancedMessageParser
+    }
+
+    return actionAttributes as FileAction | ShellAction;
+  }
+
+  #extractAttribute(tag: string, attributeName: string): string | undefined {
+    const match = tag.match(new RegExp(`${attributeName}="([^"]*)"`, 'i'));
+    return match ? match[1] : undefined;
+  }
+}
+
+const createArtifactElement: ElementFactory = (props) => {
+  const elementProps = [
