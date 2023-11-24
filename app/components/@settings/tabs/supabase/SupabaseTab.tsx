@@ -1188,3 +1188,22 @@ export default function SupabaseTab() {
 
               {renderProjects()}
             </div>
+          toast.error(`Failed to fetch API keys: ${error}`);
+        }
+      },
+    },
+    {
+      name: 'View Dashboard',
+      icon: 'i-ph:layout',
+      action: async (projectId: string) => {
+        window.open(`https://supabase.com/dashboard/project/${projectId}`, '_blank');
+      },
+    },
+    {
+      name: 'View Database',
+      icon: 'i-ph:database',
+      action: async (projectId: string) => {
+        window.open(`https://supabase.com/dashboard/project/${projectId}/editor`, '_blank');
+      },
+    },
+    {
