@@ -18611,3 +18611,18 @@ snapshots:
   stoppable@1.1.0: {}
 
   stream-browserify@3.0.0:
+      '@types/react': 18.3.23
+      hoist-non-react-statics: 3.3.2
+
+  '@types/http-cache-semantics@4.0.4': {}
+
+  '@types/js-cookie@3.0.6': {}
+
+  '@types/json-schema@7.0.15': {}
+
+  '@types/keyv@3.1.4':
+    dependencies:
+      '@types/node': 20.19.9
+
+  '@types/mdast@3.0.15':
+    dependencies:
