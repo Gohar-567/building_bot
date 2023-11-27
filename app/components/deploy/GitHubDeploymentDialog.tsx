@@ -1137,3 +1137,17 @@ export function GitHubDeploymentDialog({ isOpen, onClose, projectName, files }: 
                       Connect GitHub Account
                     </motion.button>
                   </div>
+      return;
+    }
+
+    // Validate repository name
+    const sanitizedName = sanitizeRepoName(repoName);
+
+    if (!sanitizedName || sanitizedName.length < 1) {
+      toast.error('Repository name must contain at least one alphanumeric character');
+      return;
+    }
+
+    if (sanitizedName.length > 100) {
+      toast.error('Repository name is too long (maximum 100 characters)');
+      return;
