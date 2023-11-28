@@ -971,3 +971,22 @@ function sortFileList(rootFolder: string, nodeList: Node[], hideRoot: boolean): 
 
   for (const node of nodeList) {
     nodeMap.set(node.fullPath, node);
+  onCopyPath,
+  onCopyRelativePath,
+  selected,
+  unsavedChanges = false,
+  fileHistory = {},
+}: FileProps) {
+  const { depth, name, fullPath } = file;
+
+  // Check if the file is locked
+  const { locked } = workbenchStore.isFileLocked(fullPath);
+
+  const fileModifications = fileHistory[fullPath];
+
+  const { additions, deletions } = useMemo(() => {
+    if (!fileModifications?.originalContent) {
+      return { additions: 0, deletions: 0 };
+    }
+
+    const normalizedOriginal = fileModifications.originalContent.replace(/\r\n/g, '\n');
