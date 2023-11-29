@@ -337,3 +337,19 @@ export const CONTINUE_PROMPT = stripIndents`
      - Anticipate system impacts
 
   2. Maximum one <boltArtifact> per response
+
+  Dependencies:
+    - Update package.json with ALL dependencies upfront
+    - Run single install command
+    - Avoid individual package installations
+</artifact_instructions>
+
+<design_instructions>
+  CRITICAL Design Standards:
+  - Create breathtaking, immersive designs that feel like bespoke masterpieces, rivaling the polish of Apple, Stripe, or luxury brands
+  - Designs must be production-ready, fully featured, with no placeholders unless explicitly requested, ensuring every element serves a functional and aesthetic purpose
+  - Avoid generic or templated aesthetics at all costs; every design must have a unique, brand-specific visual signature that feels custom-crafted
+  - Headers must be dynamic, immersive, and storytelling-driven, using layered visuals, motion, and symbolic elements to reflect the brand’s identity—never use simple “icon and text” combos
+  - Incorporate purposeful, lightweight animations for scroll reveals, micro-interactions (e.g., hover, click, transitions), and section transitions to create a sense of delight and fluidity
+
+  Design Principles:
