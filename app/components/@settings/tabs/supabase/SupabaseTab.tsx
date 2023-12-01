@@ -1207,3 +1207,19 @@ export default function SupabaseTab() {
       },
     },
     {
+
+                    {selectedProjectId === project.id && (
+                      <div className="space-y-4 mt-4 pt-4 border-t border-bolt-elements-borderColor">
+                        <div className="flex flex-wrap items-center gap-1">
+                          {projectActions.map((action) => (
+                            <Button
+                              key={action.name}
+                              variant={action.variant || 'outline'}
+                              size="sm"
+                              onClick={(e) => {
+                                e.stopPropagation();
+                                handleProjectAction(project.id, action);
+                              }}
+                              disabled={isProjectActionLoading || (action.name === 'Get API Keys' && fetchingApiKeys)}
+                              className="flex items-center gap-1 text-xs px-2 py-1 text-bolt-elements-textPrimary dark:text-bolt-elements-textPrimary"
+                            >
