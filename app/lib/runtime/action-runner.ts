@@ -776,3 +776,18 @@ export class ActionRunner {
               warning: 'Added -f flag to rm command as target files do not exist',
             };
           } else if (existingFiles.length < filePaths.length) {
+
+    // Handle cd commands to non-existent directories
+    if (trimmedCommand.startsWith('cd ')) {
+      const cdMatch = trimmedCommand.match(/^cd\s+(.+)$/);
+
+      if (cdMatch) {
+        const targetDir = cdMatch[1].trim();
+
+        try {
+          const webcontainer = await this.#webcontainer;
+          await webcontainer.fs.readdir(targetDir);
+        } catch {
+          return {
+            shouldModify: true,
+            modifiedCommand: `mkdir -p ${targetDir} && cd ${targetDir}`,
