@@ -699,3 +699,20 @@ The modular architecture makes it easy to add new providers while maintaining co
 ---
 
 ## MCP (Model Context Protocol) Integration
+
+- **Real-time subscriptions** for live data updates
+- **Authentication** with built-in user management
+- **Row Level Security (RLS)** policies for data protection
+- **Built-in API** for CRUD operations
+- **Database migrations** and schema management
+
+### Integration with AI Development
+
+The AI can help you:
+- **Design database schemas** for your applications
+- **Write SQL queries** and database functions
+- **Implement authentication flows**
+- **Create API endpoints** for your frontend
+- **Set up real-time features** for collaborative apps
+
+Supabase integration makes it easy to build full-stack applications with a robust backend infrastructure.
