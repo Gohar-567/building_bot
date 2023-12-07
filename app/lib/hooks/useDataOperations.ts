@@ -1289,3 +1289,20 @@ export function useDataOperations({
         }
 
         await new Promise((resolve, reject) => {
+        // Step 2: Create blob
+        showProgress('Creating file', 50);
+
+        const blob = new Blob([JSON.stringify(exportData, null, 2)], {
+          type: 'application/json',
+        });
+
+        // Step 3: Download file
+        showProgress('Downloading file', 75);
+
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = 'bolt-selected-chats.json';
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
