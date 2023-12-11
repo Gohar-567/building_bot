@@ -716,3 +716,16 @@ The AI can help you:
 - **Set up real-time features** for collaborative apps
 
 Supabase integration makes it easy to build full-stack applications with a robust backend infrastructure.
+
+### Clone the Repository
+
+Alternatively, you can download the latest version of the project directly from the [Releases Page](https://github.com/stackblitz-labs/bolt.diy/releases/latest). Simply download the .zip file, extract it, and proceed with the setup instructions below. If you are comfertiable using git then run the command below.
+
+Clone the repository using Git:
+
+```bash
+git clone https://github.com/stackblitz-labs/bolt.diy
+cd bolt.diy
+```
+
+---
