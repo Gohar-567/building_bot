@@ -923,3 +923,22 @@ export default function VercelTab() {
                     ];
                   })().map((metric, index) => (
                     <div
+                            />
+                            {project.latestDeployments[0].state}
+                          </div>
+                        )}
+                        {project.framework && (
+                          <div className="text-xs text-bolt-elements-textSecondary px-2 py-1 rounded-md bg-bolt-elements-background-depth-2">
+                            <span className="flex items-center gap-1">
+                              <div className="i-ph:code w-3 h-3" />
+                              {project.framework}
+                            </span>
+                          </div>
+                        )}
+                        <Button
+                          variant="outline"
+                          size="sm"
+                          onClick={() => window.open(`https://vercel.com/dashboard/${project.id}`, '_blank')}
+                          className="flex items-center gap-1 text-bolt-elements-textPrimary dark:text-bolt-elements-textPrimary"
+                        >
+                          <div className="i-ph:arrow-square-out w-3 h-3" />
