@@ -1110,3 +1110,17 @@ export const Preview = memo(({ setSelectedElement }: PreviewProps) => {
           )}
 
           {isDeviceModeOn && !showDeviceFrameInPreview && (
+  const ResizeHandle = ({ side }: { side: ResizeSide }) => {
+    if (!side) {
+      return null;
+    }
+
+    return (
+      <div
+        className={`resize-handle-${side}`}
+        onPointerDown={(e) => startResizing(e, side)}
+        style={{
+          position: 'absolute',
+          top: 0,
+          ...(side === 'left' ? { left: 0, marginLeft: '-7px' } : { right: 0, marginRight: '-7px' }),
+          width: '15px',
