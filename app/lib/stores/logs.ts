@@ -600,3 +600,19 @@ class LogStore {
     // Only load read logs in browser environment
     if (typeof window !== 'undefined') {
       this._loadReadLogs();
+      const sortedLogs = currentLogs.sort(
+        ([, a], [, b]) => new Date(b.timestamp).getTime() - new Date(a.timestamp).getTime(),
+      );
+      const newLogs = Object.fromEntries(sortedLogs.slice(0, MAX_LOGS));
+      this._logs.set(newLogs);
+    }
+  }
+
+  // Base log method for general logging
+  private _addLog(
+    message: string,
+    level: LogEntry['level'],
+    category: LogEntry['category'],
+    details?: Record<string, any>,
+    metadata?: LogEntry['metadata'],
+  ) {
