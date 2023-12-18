@@ -990,3 +990,15 @@ function sortFileList(rootFolder: string, nodeList: Node[], hideRoot: boolean): 
     }
 
     const normalizedOriginal = fileModifications.originalContent.replace(/\r\n/g, '\n');
+      toast.success('Folder created successfully');
+    } else {
+      toast.error('Failed to create folder');
+    }
+
+    setIsCreatingFolder(false);
+  };
+
+  const handleDelete = async () => {
+    try {
+      if (!confirm(`Are you sure you want to delete ${isFolder ? 'folder' : 'file'}: ${fileName}?`)) {
+        return;
