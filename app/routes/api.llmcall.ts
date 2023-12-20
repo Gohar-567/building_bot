@@ -306,3 +306,21 @@ async function llmCallAction({ context, request }: ActionFunctionArgs) {
     }
   }
 }
+          status: 401,
+          statusText: 'Unauthorized',
+        });
+      }
+
+      // Handle token limit errors with helpful messages
+      if (
+        error instanceof Error &&
+        (error.message?.includes('max_tokens') ||
+          error.message?.includes('token') ||
+          error.message?.includes('exceeds') ||
+          error.message?.includes('maximum'))
+      ) {
+        throw new Response(
+          `Token limit error: ${error.message}. Try reducing your request size or using a model with higher token limits.`,
+          {
+            status: 400,
+            statusText: 'Token Limit Exceeded',
