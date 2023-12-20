@@ -277,3 +277,17 @@ export function Search() {
         } else {
           previewLineText = previewLines[0] ?? '(Preview unavailable)';
         }
+      return acc;
+    },
+    {} as Record<string, DisplayMatch[]>,
+  );
+}
+
+export function Search() {
+  const [searchQuery, setSearchQuery] = useState('');
+  const [searchResults, setSearchResults] = useState<DisplayMatch[]>([]);
+  const [isSearching, setIsSearching] = useState(false);
+  const [expandedFiles, setExpandedFiles] = useState<Record<string, boolean>>({});
+  const [hasSearched, setHasSearched] = useState(false);
+
+  const groupedResults = useMemo(() => groupResultsByFile(searchResults), [searchResults]);
