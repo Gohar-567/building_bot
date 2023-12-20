@@ -518,3 +518,15 @@ export { gitlabCache };
 
     return { ...processedUser, rateLimit } as GitLabUserResponse & { rateLimit: typeof rateLimit };
   }
+            errorMessage = `Failed to create project: ${messages}`;
+          } else {
+            errorMessage = `Failed to create project: ${errorData.message}`;
+          }
+        }
+      } catch (parseError) {
+        console.error('Could not parse error response:', parseError);
+      }
+
+      throw new Error(errorMessage);
+    }
+
