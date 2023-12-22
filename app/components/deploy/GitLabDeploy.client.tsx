@@ -188,3 +188,15 @@ export function useGitLabDeploy() {
   const currentChatId = useStore(chatId);
 
   const handleGitLabDeploy = async () => {
+            if (entry.name.endsWith('.DS_Store') || entry.name.endsWith('.log') || entry.name.startsWith('.env')) {
+              continue;
+            }
+
+            try {
+              const content = await container.fs.readFile(fullPath, 'utf-8');
+
+              // Store the file with its relative path, not the full system path
+              files[relativePath] = content;
+            } catch (error) {
+              console.warn(`Could not read file ${fullPath}:`, error);
+              continue;
