@@ -756,3 +756,21 @@ export function DataTab() {
         isOpen={showResetInlineConfirm}
         onClose={() => setShowResetInlineConfirm(false)}
         title="Reset All Settings?"
+
+      if (file) {
+        handleImportSettings(file);
+      }
+    },
+    [handleImportSettings],
+  );
+
+  const handleAPIKeyFileInputChange = useCallback(
+    (event: React.ChangeEvent<HTMLInputElement>) => {
+      const file = event.target.files?.[0];
+
+      if (file) {
+        setIsImportingKeys(true);
+        handleImportAPIKeys(file).finally(() => setIsImportingKeys(false));
+      }
+    },
+    [handleImportAPIKeys],
