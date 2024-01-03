@@ -1151,3 +1151,18 @@ export function GitHubDeploymentDialog({ isOpen, onClose, projectName, files }: 
     if (sanitizedName.length > 100) {
       toast.error('Repository name is too long (maximum 100 characters)');
       return;
+  const [user, setUser] = useState<GitHubUserResponse | null>(null);
+  const [recentRepos, setRecentRepos] = useState<GitHubRepoInfo[]>([]);
+  const [filteredRepos, setFilteredRepos] = useState<GitHubRepoInfo[]>([]);
+  const [repoSearchQuery, setRepoSearchQuery] = useState('');
+  const [isFetchingRepos, setIsFetchingRepos] = useState(false);
+  const [showSuccessDialog, setShowSuccessDialog] = useState(false);
+  const [createdRepoUrl, setCreatedRepoUrl] = useState('');
+  const [pushedFiles, setPushedFiles] = useState<{ path: string; size: number }[]>([]);
+  const [showAuthDialog, setShowAuthDialog] = useState(false);
+  const currentChatId = useStore(chatId);
+
+  /*
+   * Load GitHub connection on mount
+   * Helper function to sanitize repository name
+   */
