@@ -126,3 +126,19 @@ export const defaultDesignScheme: DesignScheme = {
     success: '#10b981',
     warning: '#f59e0b',
     error: '#ef4444',
+  },
+  features: ['rounded'],
+  font: ['sans-serif'],
+};
+
+export const paletteRoles = [
+  {
+    key: 'primary',
+    label: 'Primary',
+    description: 'Main brand color - use for primary buttons, active links, and key interactive elements',
+  },
+  {
+    key: 'secondary',
+    label: 'Secondary',
+    description: 'Supporting brand color - use for secondary buttons, inactive states, and complementary elements',
+  },
