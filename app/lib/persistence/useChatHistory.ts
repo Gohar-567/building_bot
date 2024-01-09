@@ -437,3 +437,18 @@ function navigateChat(nextId: string) {
 
   window.history.replaceState({}, '', url);
 }
+import { useLoaderData, useNavigate, useSearchParams } from '@remix-run/react';
+import { useState, useEffect, useCallback } from 'react';
+import { atom } from 'nanostores';
+import { generateId, type JSONValue, type Message } from 'ai';
+import { toast } from 'react-toastify';
+import { workbenchStore } from '~/lib/stores/workbench';
+import { logStore } from '~/lib/stores/logs'; // Import logStore
+import {
+  getMessages,
+  getNextId,
+  getUrlId,
+  openDatabase,
+  setMessages,
+  duplicateChat,
+  createChatFromMessages,
