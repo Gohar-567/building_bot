@@ -1223,3 +1223,9 @@ export default function SupabaseTab() {
                               disabled={isProjectActionLoading || (action.name === 'Get API Keys' && fetchingApiKeys)}
                               className="flex items-center gap-1 text-xs px-2 py-1 text-bolt-elements-textPrimary dark:text-bolt-elements-textPrimary"
                             >
+          )}
+        </div>
+      </motion.div>
+    </div>
+  );
+}
