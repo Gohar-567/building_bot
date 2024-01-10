@@ -1229,3 +1229,18 @@ export default function SupabaseTab() {
     </div>
   );
 }
+                        </div>
+                      </div>
+
+                      <div className="bg-bolt-elements-background-depth-2 p-3 rounded-lg border border-bolt-elements-borderColor">
+                        <h6 className="text-xs font-medium text-bolt-elements-textPrimary flex items-center gap-2 mb-2">
+                          <div className="i-ph:shield-check w-4 h-4 text-bolt-elements-item-contentAccent" />
+                          Auth & Security
+                        </h6>
+                        <div className="space-y-1">
+                          {(() => {
+                            const totalProjects = connection.stats?.totalProjects || 0;
+                            const projectsWithAuth =
+                              connection.stats?.projects?.filter((p) => p.stats?.auth?.users !== undefined).length || 0;
+                            const authEnabledRate =
+                              totalProjects > 0 ? Math.round((projectsWithAuth / totalProjects) * 100) : 0;
