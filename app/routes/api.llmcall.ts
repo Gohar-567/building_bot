@@ -324,3 +324,18 @@ async function llmCallAction({ context, request }: ActionFunctionArgs) {
           {
             status: 400,
             statusText: 'Token Limit Exceeded',
+          },
+        );
+      }
+
+      throw new Response(null, {
+        status: 500,
+        statusText: 'Internal Server Error',
+      });
+    }
+  } else {
+    try {
+      const models = await getModelList({ apiKeys, providerSettings, serverEnv: context.cloudflare?.env as any });
+      const modelDetails = models.find((m: ModelInfo) => m.name === model);
+
+      if (!modelDetails) {
