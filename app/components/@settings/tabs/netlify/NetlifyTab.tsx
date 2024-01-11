@@ -1438,3 +1438,22 @@ export default function NetlifyTab() {
 
       // Fetch stats after successful connection
       fetchNetlifyStats(tokenInput);
+                            key={deploy.id}
+                            className="bg-bolt-elements-background dark:bg-bolt-elements-background-depth-1 border border-bolt-elements-borderColor dark:border-bolt-elements-borderColor rounded-lg p-3"
+                          >
+                            <div className="flex items-center justify-between">
+                              <div className="flex items-center gap-2">
+                                <Badge
+                                  variant={
+                                    deploy.state === 'ready'
+                                      ? 'default'
+                                      : deploy.state === 'error'
+                                        ? 'destructive'
+                                        : 'outline'
+                                  }
+                                  className="flex items-center gap-1"
+                                >
+                                  {deploy.state === 'ready' ? (
+                                    <div className="i-ph:check-circle w-4 h-4 text-green-500" />
+                                  ) : deploy.state === 'error' ? (
+                                    <div className="i-ph:x-circle w-4 h-4 text-red-500" />
