@@ -83,3 +83,21 @@ body {
     // Use CSS variables for colors
     background-color: var(--modern-scrollbar-thumb-background);
     border-radius: 9999px; // pill shape
+@use 'variables.scss';
+@use 'z-index.scss';
+@use 'animations.scss';
+@use 'components/terminal.scss';
+@use 'components/resize-handle.scss';
+@use 'components/code.scss';
+@use 'components/editor.scss';
+@use 'components/toast.scss';
+
+html,
+body {
+  height: 100%;
+  width: 100%;
+  background-color: var(--bolt-elements-bg-depth-1);
+}
+
+:root {
+  --gradient-opacity: 0.8;
