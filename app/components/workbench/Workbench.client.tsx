@@ -544,3 +544,23 @@ const workbenchVariants = {
       ease: cubicEasingFn,
     },
   },
+              >
+                <Popover.Panel className="absolute right-0 z-20 mt-2 w-80 origin-top-right rounded-xl bg-bolt-elements-background-depth-2 shadow-xl border border-bolt-elements-borderColor">
+                  <div className="p-2">
+                    <div className="relative mx-2 mb-2">
+                      <input
+                        type="text"
+                        placeholder="Search files..."
+                        value={searchQuery}
+                        onChange={(e) => setSearchQuery(e.target.value)}
+                        className="w-full pl-8 pr-3 py-1.5 text-sm rounded-lg bg-bolt-elements-background-depth-1 border border-bolt-elements-borderColor focus:outline-none focus:ring-2 focus:ring-blue-500/50"
+                      />
+                      <div className="absolute left-2 top-1/2 -translate-y-1/2 text-bolt-elements-textTertiary">
+                        <div className="i-ph:magnifying-glass" />
+                      </div>
+                    </div>
+
+                    <div className="max-h-60 overflow-y-auto">
+                      {filteredFiles.length > 0 ? (
+                        filteredFiles.map(([filePath, history]) => {
+                          const extension = filePath.split('.').pop() || '';
