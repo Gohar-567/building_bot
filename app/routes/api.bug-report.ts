@@ -264,3 +264,14 @@ export async function action({ request, context }: ActionFunctionArgs) {
       aiProviders: z.string().optional(),
       projectType: z.string().optional(),
       currentModel: z.string().optional(),
+        return json({ error: 'GitHub rate limit reached. Please try again later.' }, { status: 503 });
+      }
+
+      if (error.status === 404) {
+        return json({ error: 'Target repository not found. Please contact administrators.' }, { status: 500 });
+      }
+    }
+
+    return json({ error: 'Failed to submit bug report. Please try again later.' }, { status: 500 });
+  }
+}
