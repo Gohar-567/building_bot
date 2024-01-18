@@ -634,3 +634,15 @@ function getReadOnlyTooltip(state: EditorState) {
         {
           key: 'Mod-s',
           preventDefault: true,
+      }
+    }
+
+    return [];
+  },
+  provide: (field) => {
+    return showTooltip.computeN([field], (state) => state.field(field));
+  },
+});
+
+const editableStateEffect = StateEffect.define<boolean>();
+
