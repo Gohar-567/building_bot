@@ -18851,3 +18851,16 @@ snapshots:
     engines: {node: '>=18'}
 
   '@nanostores/react@0.7.3':
+    optional: true
+
+  '@esbuild/android-arm64@0.25.12':
+    optional: true
+
+  '@esbuild/android-arm64@0.25.4':
+    optional: true
+
+  '@esbuild/android-arm@0.17.6':
+    optional: true
+
+  '@esbuild/android-arm@0.21.5':
+    optional: true
