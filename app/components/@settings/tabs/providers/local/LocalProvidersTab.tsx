@@ -605,3 +605,22 @@ export default function LocalProvidersTab() {
   useEffect(() => {
     filteredProviders.forEach((provider) => {
       const baseUrl = provider.settings.baseUrl;
+                            rel="noopener noreferrer"
+                            className="flex items-center justify-center gap-2"
+                          >
+                            <ExternalLink className="w-4 h-4 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all duration-300 flex-shrink-0" />
+                            <span className="flex-1 text-center font-medium">Browse Models</span>
+                          </a>
+                        </Button>
+                      </div>
+                    ) : (
+                      <div className="grid gap-4">
+                        {ollamaModels.map((model) => (
+                          <ModelCard
+                            key={model.name}
+                            model={model}
+                            onUpdate={() => handleUpdateOllamaModel(model.name)}
+                            onDelete={() => handleDeleteOllamaModel(model.name)}
+                          />
+                        ))}
+                      </div>
