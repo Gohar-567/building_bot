@@ -154,3 +154,15 @@ export function RepositoryList({ repositories, onClone, onRefresh, isRefreshing 
         )}
       </div>
     </div>
+import React, { useState, useMemo } from 'react';
+import { Button } from '~/components/ui/Button';
+import { RepositoryCard } from './RepositoryCard';
+import type { GitLabProjectInfo } from '~/types/GitLab';
+
+interface RepositoryListProps {
+  repositories: GitLabProjectInfo[];
+  onClone?: (repo: GitLabProjectInfo) => void;
+  onRefresh?: () => void;
+  isRefreshing?: boolean;
+}
+
