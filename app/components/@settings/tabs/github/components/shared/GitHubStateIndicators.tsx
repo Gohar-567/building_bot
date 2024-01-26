@@ -278,3 +278,17 @@ export function ConnectionTestIndicator({ status, message, timestamp, className 
     <div className={classNames('flex flex-col items-center justify-center py-8 text-center', className)}>
       {React.createElement(icon, { className: classNames('text-blue-500 mb-2', sizeClasses[size]) })}
       <h3 className={classNames('font-medium text-bolt-elements-textPrimary mb-1', textSizeClasses[size])}>{title}</h3>
+      <p className={classNames('text-bolt-elements-textSecondary mb-4', textSizeClasses[size])}>{message}</p>
+      {onAction && (
+        <button
+          onClick={onAction}
+          className="px-4 py-2 bg-bolt-elements-item-contentAccent text-white rounded-lg hover:bg-bolt-elements-item-contentAccent/90 transition-colors"
+        >
+          {actionLabel}
+        </button>
+      )}
+    </div>
+  );
+}
+
+interface ConnectionTestIndicatorProps {
