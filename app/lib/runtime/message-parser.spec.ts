@@ -833,3 +833,15 @@ export { formatDate, debounce };
 
   const chunks = Array.isArray(input) ? input : input.split('');
 
+import { describe, expect, it, vi, beforeEach } from 'vitest';
+import { StreamingMessageParser, type ActionCallback, type ArtifactCallback } from './message-parser';
+import { EnhancedStreamingMessageParser } from './enhanced-message-parser';
+
+interface ExpectedResult {
+  output: string;
+  callbacks?: {
+    onArtifactOpen?: number;
+    onArtifactClose?: number;
+    onActionOpen?: number;
+    onActionClose?: number;
+  };
