@@ -517,3 +517,21 @@ const detectFramework = (files: Record<string, string>): string => {
       const pkg = JSON.parse(packageJson);
       const dependencies = { ...pkg.dependencies, ...pkg.devDependencies };
 
+
+      if (dependencies['@expo/react-native']) {
+        return 'expo';
+      }
+
+      if (dependencies['react-native']) {
+        return 'react-native';
+      }
+
+      // Check for build tools
+      if (dependencies.vite) {
+        return 'vite';
+      }
+
+      if (dependencies.webpack) {
+        return 'webpack';
+      }
+
