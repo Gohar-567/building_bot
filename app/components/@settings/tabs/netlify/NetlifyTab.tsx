@@ -1457,3 +1457,18 @@ export default function NetlifyTab() {
                                     <div className="i-ph:check-circle w-4 h-4 text-green-500" />
                                   ) : deploy.state === 'error' ? (
                                     <div className="i-ph:x-circle w-4 h-4 text-red-500" />
+
+              let siteDeploys: NetlifyDeploy[] = [];
+
+              if (deploysResponse.ok) {
+                siteDeploys = (await deploysResponse.json()) as NetlifyDeploy[];
+              }
+
+              // Fetch builds for this site
+              const buildsResponse = await fetch(`https://api.netlify.com/api/v1/sites/${site.id}/builds?per_page=10`, {
+                headers: {
+                  Authorization: `Bearer ${token}`,
+                },
+              });
+
+              let siteBuilds: NetlifyBuild[] = [];
