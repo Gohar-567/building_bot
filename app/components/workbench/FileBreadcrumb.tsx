@@ -185,3 +185,18 @@ export const FileBreadcrumb = memo<FileBreadcrumbProps>(({ files, pathSegments =
                       </motion.div>
                     </DropdownMenu.Content>
                   </DropdownMenu.Portal>
+  pathSegments?: string[];
+  onFileSelect?: (filePath: string) => void;
+}
+
+const contextMenuVariants = {
+  open: {
+    y: 0,
+    opacity: 1,
+    transition: {
+      duration: 0.15,
+      ease: cubicEasingFn,
+    },
+  },
+  close: {
+    y: 6,
