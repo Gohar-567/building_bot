@@ -729,3 +729,23 @@ cd bolt.diy
 ```
 
 ---
+## Project Templates
+
+bolt.diy comes with a comprehensive collection of starter templates to help you quickly bootstrap your projects. Choose from popular frameworks and technologies:
+
+### Frontend Frameworks
+- **React + Vite** - Modern React setup with TypeScript
+- **Vue.js** - Progressive JavaScript framework
+- **Angular** - Enterprise-ready framework
+- **Svelte** - Compiler-based framework for fast apps
+- **SolidJS** - Reactive framework with fine-grained updates
+
+### Full-Stack Frameworks
+- **Next.js with shadcn/ui** - React framework with UI components
+- **Astro** - Static site generator for content-focused sites
+- **Qwik** - Resumable framework for instant loading
+- **Remix** - Full-stack React framework
+- **Nuxt** - Vue.js meta-framework
+
+### Mobile & Cross-Platform
+- **Expo App** - React Native with Expo
