@@ -390,3 +390,15 @@ export function GitLabRepositorySelector({ onClone, className }: GitLabRepositor
           <p className="text-sm text-bolt-elements-textSecondary">
             {filteredRepositories.length} of {repositories.length} repositories
           </p>
+        </div>
+        <Button
+          onClick={handleRefresh}
+          disabled={isRefreshing}
+          variant="outline"
+          size="sm"
+          className="flex items-center gap-2"
+        >
+          <RefreshCw className={classNames('w-4 h-4', { 'animate-spin': isRefreshing })} />
+          Refresh
+        </Button>
+      </div>
