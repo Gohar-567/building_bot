@@ -535,3 +535,23 @@ const detectFramework = (files: Record<string, string>): string => {
         return 'webpack';
       }
 
+        deploymentState = status.readyState;
+        deploymentUrl = status.url ? `https://${status.url}` : '';
+
+        if (status.readyState === 'READY' || status.readyState === 'ERROR') {
+          break;
+        }
+      }
+
+      retryCount++;
+      await new Promise((resolve) => setTimeout(resolve, 2000));
+    }
+
+    if (deploymentState === 'ERROR') {
+      return json({ error: 'Deployment failed' }, { status: 500 });
+    }
+
+    if (retryCount >= maxRetries) {
+      return json({ error: 'Deployment timed out' }, { status: 500 });
+    }
+
