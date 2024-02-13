@@ -791,3 +791,18 @@ export class ActionRunner {
           return {
             shouldModify: true,
             modifiedCommand: `mkdir -p ${targetDir} && cd ${targetDir}`,
+        write(data) {
+          output += data;
+        },
+      }),
+    );
+
+    const exitCode = await buildProcess.exit;
+    await outputPromise.catch(() => {
+      // Ignore output piping errors; we still have whatever was captured
+    });
+
+    let buildDir = '';
+
+    if (exitCode !== 0) {
+      const buildResult = {
