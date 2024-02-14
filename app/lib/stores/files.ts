@@ -1076,3 +1076,17 @@ function convertToBuffer(view: Uint8Array): Buffer {
    * @returns Object with locked status, lock mode, and the folder that caused the lock
    */
   isFileInLockedFolder(filePath: string, chatId?: string): { locked: boolean; lockedBy?: string } {
+
+      // Apply all deletions to the store at once for potential efficiency
+      this.files.set({ ...currentFiles, ...updates });
+    }
+  }
+
+  #processEventBuffer(events: Array<[events: PathWatcherEvent[]]>) {
+    const watchEvents = events.flat(2);
+
+    for (const { type, path, buffer } of watchEvents) {
+      // remove any trailing slashes
+      const sanitizedPath = path.replace(/\/+$/g, '');
+
+      switch (type) {
