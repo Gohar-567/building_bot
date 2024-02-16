@@ -155,3 +155,21 @@ export const action = withSecurity(netlifyUserAction, {
   rateLimit: true,
   allowedMethods: ['POST'],
 });
+
+    const userData = (await response.json()) as {
+      id: string;
+      name: string | null;
+      email: string;
+      avatar_url: string | null;
+      full_name: string | null;
+    };
+
+    return json({
+      id: userData.id,
+      name: userData.name,
+      email: userData.email,
+      avatar_url: userData.avatar_url,
+      full_name: userData.full_name,
+    });
+  } catch (error) {
+    console.error('Error fetching Netlify user:', error);
