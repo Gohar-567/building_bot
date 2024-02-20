@@ -487,3 +487,18 @@ export const dialogBackdropVariants = {
 export const dialogVariants = {
   closed: {
     x: '-50%',
+          </div>
+        </motion.div>
+      </RadixDialog.Content>
+    </RadixDialog.Portal>
+  );
+});
+
+/**
+ * Props for the ConfirmationDialog component
+ */
+export interface ConfirmationDialogProps {
+  /**
+   * Whether the dialog is open
+   */
+  isOpen: boolean;
