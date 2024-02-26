@@ -788,3 +788,16 @@ export class ImportExportService {
         }
       }
 
+          isDebugEnabled: allCookies.isDebugEnabled,
+          acknowledged_debug_issues: this._safeGetItem('bolt_acknowledged_debug_issues'),
+          acknowledged_connection_issue: this._safeGetItem('bolt_acknowledged_connection_issue'),
+
+          // Error logs
+          error_logs: this._safeGetItem('error_logs'),
+          bolt_read_logs: this._safeGetItem('bolt_read_logs'),
+
+          // Event logs
+          eventLogs: allCookies.eventLogs,
+        },
+
+        // Update settings
