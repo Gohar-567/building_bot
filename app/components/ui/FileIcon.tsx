@@ -360,3 +360,19 @@ export function FileIcon({ filename, size = 'md', className }: FileIconProps) {
     if (['pdf'].includes(extension)) {
       return 'i-ph:file-pdf';
     }
+
+    if (['c', 'cpp', 'h', 'hpp', 'cc'].includes(extension)) {
+      return 'i-ph:file-cpp';
+    }
+
+    if (['go'].includes(extension)) {
+      return 'i-ph:file-rs';
+    }
+
+    if (['rs', 'rust'].includes(extension)) {
+      return 'i-ph:file-rs';
+    }
+
+    if (['swift'].includes(extension)) {
+      return 'i-ph:file-code';
+    }
