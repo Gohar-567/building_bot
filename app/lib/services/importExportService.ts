@@ -801,3 +801,18 @@ export class ImportExportService {
         },
 
         // Update settings
+    const isNewFormat = importedData._meta?.version === '2.0';
+
+    if (isNewFormat) {
+      // Import using the new comprehensive format
+      await this._importComprehensiveFormat(importedData);
+    } else {
+      // Try to handle older formats
+      await this._importLegacyFormat(importedData);
+    }
+  }
+
+  /**
+   * Import API keys from a JSON file
+   * @param keys The API keys to import
+   */
