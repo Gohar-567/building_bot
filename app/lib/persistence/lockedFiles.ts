@@ -541,3 +541,18 @@ export function getLockedItems(): LockedItem[] {
   }
 
   // Initialize cache if not yet done
+}
+
+/**
+ * Clear the in-memory cache and force a reload from localStorage on next access
+ * This is useful when you suspect the cache might be out of sync with localStorage
+ * (e.g., after another tab has modified the locks)
+ */
+export function clearCache(): void {
+  lockedItemsCache = null;
+  lockedItemsMap.clear();
+  logger.info('Cleared locked items cache');
+}
+
+/**
+ * Batch operation to lock multiple items at once
