@@ -1317,3 +1317,16 @@ export function updateDebugConfig(config: Partial<DebugLoggerConfig>): void {
 // Initialize debug logger when this module is imported
 if (typeof window !== 'undefined') {
   // Defer initialization to avoid blocking
+  }
+
+  private _interceptNetwork(): void {
+    try {
+      // Store original fetch if not already stored
+      if (!this._originalFetch && typeof window !== 'undefined') {
+        this._originalFetch = window.fetch;
+      }
+
+      if (!this._originalFetch) {
+        return;
+      }
+
