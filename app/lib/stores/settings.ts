@@ -421,3 +421,16 @@ export const useSettingsStore = create<SettingsStore>((set) => ({
     contextOptimization: getStoredBoolean(SETTINGS_KEYS.CONTEXT_OPTIMIZATION, true),
     eventLogs: getStoredBoolean(SETTINGS_KEYS.EVENT_LOGS, true),
     promptId: isBrowser ? localStorage.getItem(SETTINGS_KEYS.PROMPT_ID) || 'default' : 'default',
+const AUTO_ENABLED_KEY = 'auto_enabled_providers';
+
+// Add this helper function at the top of the file
+const isBrowser = typeof window !== 'undefined';
+
+// Interface for configured provider info from server
+interface ConfiguredProvider {
+  name: string;
+  isConfigured: boolean;
+  configMethod: 'environment' | 'none';
+}
+
+// Fetch configured providers from server
