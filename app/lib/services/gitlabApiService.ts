@@ -530,3 +530,19 @@ export { gitlabCache };
       throw new Error(errorMessage);
     }
 
+        ...this._headers,
+        ...options.headers,
+      },
+    });
+  }
+
+  async getUser(): Promise<GitLabUserResponse> {
+    const response = await this._request('/user');
+
+    if (!response.ok) {
+      let errorMessage = `Failed to fetch user: ${response.status}`;
+
+      // Provide more specific error messages based on status code
+      if (response.status === 401) {
+        errorMessage =
+          '401 Unauthorized: Invalid or expired GitLab access token. Please check your token and ensure it has the required scopes (api, read_repository).';
