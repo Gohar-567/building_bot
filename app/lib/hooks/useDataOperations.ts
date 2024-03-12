@@ -1306,3 +1306,20 @@ export function useDataOperations({
         document.body.appendChild(a);
         a.click();
         document.body.removeChild(a);
+      setLastOperation({ type: 'reset-chats', data: { previous: currentChats } });
+
+      // Step 2: Delete chats
+      showProgress('Deleting chats from database', 50);
+      await ImportExportService.deleteAllChats(db);
+
+      // Step 3: Complete
+      showProgress('Completing deletion', 100);
+
+      // Dismiss progress toast before showing success toast
+      toast.dismiss('progress-toast');
+
+      toast.success('All chats deleted successfully', {
+        position: 'bottom-right',
+        autoClose: 3000,
+      });
+
