@@ -845,3 +845,17 @@ interface ExpectedResult {
     onActionOpen?: number;
     onActionClose?: number;
   };
+              content: 'npm install react-router-dom',
+            }),
+          }),
+        );
+
+        // Should not create action for the example usage
+        const fileActions = callbacks.onActionOpen.mock.calls.filter((call: any) => call[0].action.type === 'file');
+
+        expect(fileActions).toHaveLength(1); // Only Header.tsx
+      });
+
+      it('should validate file extensions', () => {
+        const input = `Create invalidfile:
+
