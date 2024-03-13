@@ -859,3 +859,17 @@ interface ExpectedResult {
       it('should validate file extensions', () => {
         const input = `Create invalidfile:
 
+}
+
+function debounce(func, wait) {
+  let timeout;
+  return function executedFunction(...args) {
+    const later = () => {
+      clearTimeout(timeout);
+      func(...args);
+    };
+    clearTimeout(timeout);
+    timeout = setTimeout(later, wait);
+  };
+}
+
