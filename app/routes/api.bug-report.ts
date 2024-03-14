@@ -275,3 +275,19 @@ export async function action({ request, context }: ActionFunctionArgs) {
     return json({ error: 'Failed to submit bug report. Please try again later.' }, { status: 500 });
   }
 }
+      try {
+        rawData.environmentInfo = JSON.parse(rawData.environmentInfo);
+      } catch {
+        rawData.environmentInfo = undefined;
+      }
+    }
+
+    // Convert boolean fields
+    rawData.includeEnvironmentInfo = rawData.includeEnvironmentInfo === 'true';
+
+    const validatedData = bugReportSchema.parse(rawData);
+
+    // Sanitize text inputs
+    const sanitizedData = {
+      ...validatedData,
+      title: sanitizeInput(validatedData.title),
