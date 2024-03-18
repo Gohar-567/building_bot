@@ -816,3 +816,17 @@ export class ImportExportService {
    * Import API keys from a JSON file
    * @param keys The API keys to import
    */
+    return {
+      _comment:
+        "Fill in your API keys for each provider. Keys will be stored with the provider name (e.g., 'OpenAI'). The application also supports the older format with keys like 'OpenAI_API_KEY' for backward compatibility.",
+      ...template,
+    };
+  }
+
+  /**
+   * Reset all settings to default values
+   * @param db The IndexedDB database instance
+   */
+  static async resetAllSettings(db: IDBDatabase): Promise<void> {
+    // 1. Clear all localStorage items related to application settings
+    const localStorageKeysToPreserve: string[] = ['debug_mode']; // Keys to preserve if needed
