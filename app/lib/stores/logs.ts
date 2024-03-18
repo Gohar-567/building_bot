@@ -616,3 +616,19 @@ class LogStore {
     details?: Record<string, any>,
     metadata?: LogEntry['metadata'],
   ) {
+    if (savedReadLogs) {
+      try {
+        const parsedReadLogs = JSON.parse(savedReadLogs);
+        this._readLogs = new Set(parsedReadLogs);
+      } catch (error) {
+        logger.error('Failed to parse read logs:', error);
+      }
+    }
+  }
+
+  private _saveLogs() {
+    const currentLogs = this._logs.get();
+    Cookies.set('eventLogs', JSON.stringify(currentLogs));
+  }
+
+  private _saveReadLogs() {
