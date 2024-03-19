@@ -942,3 +942,19 @@ export default function VercelTab() {
                           className="flex items-center gap-1 text-bolt-elements-textPrimary dark:text-bolt-elements-textPrimary"
                         >
                           <div className="i-ph:arrow-square-out w-3 h-3" />
+                              </span>
+                            </>
+                          ) : project.latestDeployments && project.latestDeployments.length > 0 ? (
+                            <>
+                              <a
+                                href={`https://${project.latestDeployments[0].url}`}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                className="hover:text-bolt-elements-borderColorActive underline"
+                              >
+                                {project.latestDeployments[0].url}
+                              </a>
+                              <span>•</span>
+                              <span className="flex items-center gap-1">
+                                <div className="i-ph:clock w-3 h-3" />
+                                {new Date(project.latestDeployments[0].created).toLocaleDateString()}
