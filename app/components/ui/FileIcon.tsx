@@ -376,3 +376,20 @@ export function FileIcon({ filename, size = 'md', className }: FileIconProps) {
     if (['swift'].includes(extension)) {
       return 'i-ph:file-code';
     }
+    if (['mp3', 'wav', 'ogg', 'flac', 'aac'].includes(extension)) {
+      return 'text-green-500';
+    }
+
+    if (['mp4', 'avi', 'mov', 'wmv', 'flv', 'webm', 'mkv'].includes(extension)) {
+      return 'text-blue-500';
+    }
+
+    // Archive files
+    if (['zip', 'rar', '7z', 'tar', 'gz', 'bz2'].includes(extension)) {
+      return 'text-yellow-600';
+    }
+
+    // Special files
+    if (filename === 'package.json') {
+      return 'text-red-400';
+    }
