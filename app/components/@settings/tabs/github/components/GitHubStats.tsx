@@ -305,3 +305,17 @@ function GitHubStatsContent({
   isExpanded,
   onToggleExpanded,
 }: {
+      autoFetch: true,
+      cacheTimeout: 30 * 60 * 1000, // 30 minutes
+    },
+    !connection?.token,
+  ); // Use server-side if no token
+
+  return (
+    <GitHubErrorBoundary>
+      <GitHubStatsContent
+        stats={stats}
+        isLoading={isLoading}
+        isRefreshing={isRefreshing}
+        refreshStats={refreshStats}
+        isStale={isStale}
