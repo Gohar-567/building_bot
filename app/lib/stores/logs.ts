@@ -632,3 +632,5 @@ class LogStore {
   }
 
   private _saveReadLogs() {
+
+export const logStore = new LogStore();
