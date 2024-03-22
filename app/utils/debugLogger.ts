@@ -1330,3 +1330,15 @@ if (typeof window !== 'undefined') {
         return;
       }
 
+      content: content.trim(),
+      command,
+    });
+  } catch (error) {
+    console.error('Failed to capture terminal log:', error);
+  }
+}
+
+export function captureUserAction(action: string, target?: string, data?: any): void {
+  try {
+    debugLogger.captureUserAction(action, target, data);
+  } catch (error) {
