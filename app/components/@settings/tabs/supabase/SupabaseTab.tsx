@@ -1244,3 +1244,23 @@ export default function SupabaseTab() {
                               connection.stats?.projects?.filter((p) => p.stats?.auth?.users !== undefined).length || 0;
                             const authEnabledRate =
                               totalProjects > 0 ? Math.round((projectsWithAuth / totalProjects) * 100) : 0;
+    <path
+      fill="currentColor"
+      d="M45.317 2.07103C48.1765 -1.53037 53.9745 0.442937 54.0434 5.041L54.4849 72.2922H9.83113C1.64038 72.2922 -2.92775 62.8321 2.1655 56.4175L45.317 2.07103Z"
+    />
+  </svg>
+);
+
+export default function SupabaseTab() {
+  const connection = useStore(supabaseConnection);
+  const connecting = useStore(isConnecting);
+  const fetchingStats = useStore(isFetchingStats);
+  const fetchingApiKeys = useStore(isFetchingApiKeys);
+
+  const [tokenInput, setTokenInput] = useState('');
+  const [isProjectsExpanded, setIsProjectsExpanded] = useState(false);
+  const [connectionTest, setConnectionTest] = useState<ConnectionTestResult | null>(null);
+  const [isProjectActionLoading, setIsProjectActionLoading] = useState(false);
+  const [selectedProjectId, setSelectedProjectId] = useState<string>('');
+
+  // Connection testing function - uses server-side API to test environment token
