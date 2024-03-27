@@ -1264,3 +1264,23 @@ export default function SupabaseTab() {
   const [selectedProjectId, setSelectedProjectId] = useState<string>('');
 
   // Connection testing function - uses server-side API to test environment token
+
+  return (
+    <div className="space-y-6">
+      {/* Header */}
+      <motion.div
+        className="flex items-center justify-between gap-2"
+        initial={{ opacity: 0, y: 20 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ delay: 0.1 }}
+      >
+        <div className="flex items-center gap-2">
+          <div className="text-[#3ECF8E]">
+            <SupabaseLogo />
+          </div>
+          <h2 className="text-lg font-medium text-bolt-elements-textPrimary dark:text-bolt-elements-textPrimary">
+            Supabase Integration
+          </h2>
+        </div>
+        <div className="flex items-center gap-2">
+          {connection.user && (
