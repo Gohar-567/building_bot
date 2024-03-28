@@ -830,3 +830,20 @@ export class ImportExportService {
   static async resetAllSettings(db: IDBDatabase): Promise<void> {
     // 1. Clear all localStorage items related to application settings
     const localStorageKeysToPreserve: string[] = ['debug_mode']; // Keys to preserve if needed
+
+          // Energy saver settings
+          energySaverMode: this._safeGetItem('energySaverMode'),
+          autoEnergySaver: this._safeGetItem('autoEnergySaver'),
+        },
+
+        // UI configuration
+        ui: {
+          // Tab configuration
+          bolt_tab_configuration: this._safeGetItem('bolt_tab_configuration'),
+          tabConfiguration: allCookies.tabConfiguration,
+
+          // Prompt settings
+          promptId: this._safeGetItem('promptId'),
+          cachedPrompt: allCookies.cachedPrompt,
+        },
+
