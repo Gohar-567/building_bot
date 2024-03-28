@@ -1284,3 +1284,17 @@ export default function SupabaseTab() {
         </div>
         <div className="flex items-center gap-2">
           {connection.user && (
+                              <div className={`${action.icon} w-2.5 h-2.5`} />
+                              {action.name === 'Get API Keys' && fetchingApiKeys ? 'Fetching...' : action.name}
+                            </Button>
+                          ))}
+                        </div>
+
+                        {/* Project Details */}
+                        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                          <div className="bg-bolt-elements-background-depth-2 p-3 rounded-lg space-y-2">
+                            <h6 className="text-xs font-medium text-bolt-elements-textPrimary flex items-center gap-2">
+                              <div className="i-ph:database w-4 h-4 text-bolt-elements-item-contentAccent" />
+                              Database Schema
+                            </h6>
+                            <div className="space-y-1 text-xs text-bolt-elements-textSecondary">
