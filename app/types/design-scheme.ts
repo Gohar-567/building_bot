@@ -142,3 +142,16 @@ export const paletteRoles = [
     label: 'Secondary',
     description: 'Supporting brand color - use for secondary buttons, inactive states, and complementary elements',
   },
+  {
+    key: 'accent',
+    label: 'Accent',
+    description: 'Highlight color - use for badges, notifications, focus states, and call-to-action elements',
+  },
+  {
+    key: 'background',
+    label: 'Background',
+    description: 'Page backdrop - use for the main application/website background behind all content',
+  },
+  {
+    key: 'surface',
+    label: 'Surface',
