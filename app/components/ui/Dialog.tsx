@@ -517,3 +517,16 @@ export interface ConfirmationDialogProps {
               }
             >
               {isLoading ? (
+        <div className="grid gap-1.5 leading-none">
+          <Label
+            htmlFor={`item-${item.id}`}
+            className={classNames(
+              'text-sm font-medium cursor-pointer',
+              selectedItems.includes(item.id)
+                ? 'text-bolt-elements-item-contentAccent'
+                : 'text-bolt-elements-textPrimary',
+            )}
+          >
+            {item.label}
+          </Label>
+          {item.description && <p className="text-xs text-bolt-elements-textSecondary">{item.description}</p>}
