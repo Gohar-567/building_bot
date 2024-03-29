@@ -1090,3 +1090,16 @@ function convertToBuffer(view: Uint8Array): Buffer {
       const sanitizedPath = path.replace(/\/+$/g, '');
 
       switch (type) {
+          content: content as string,
+          isBinary: false,
+          isLocked: false,
+        });
+
+        this.#modifiedFiles.set(filePath, content as string);
+      }
+
+      logger.info(`File created: ${filePath}`);
+
+      return true;
+    } catch (error) {
+      logger.error('Failed to create file\n\n', error);
