@@ -1103,3 +1103,19 @@ function convertToBuffer(view: Uint8Array): Buffer {
       return true;
     } catch (error) {
       logger.error('Failed to create file\n\n', error);
+      // Migrate any legacy locks to the current chat
+      migrateLegacyLocks(currentChatId);
+
+      // Get all locked items for this chat (uses optimized cache)
+      const lockedItems = getLockedItemsForChat(currentChatId);
+
+      // Split into files and folders
+      const lockedFiles = lockedItems.filter((item) => !item.isFolder);
+      const lockedFolders = lockedItems.filter((item) => item.isFolder);
+
+      if (lockedItems.length === 0) {
+        logger.info(`No locked items found for chat ID: ${currentChatId}`);
+        return;
+      }
+
+      logger.info(
