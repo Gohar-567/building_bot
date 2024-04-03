@@ -556,3 +556,21 @@ export function clearCache(): void {
 
 /**
  * Batch operation to lock multiple items at once
+ */
+export function batchUnlockItems(chatId: string, paths: string[]): void {
+  if (paths.length === 0) {
+    return;
+  }
+
+  // Ensure cache is initialized
+  const lockedItems = getLockedItems();
+
+  // Create a set of paths to unlock for faster lookups
+  const pathsToUnlock = new Set(paths);
+
+  // Update the in-memory maps
+  const chatMap = getChatMap(chatId);
+
+  if (chatMap) {
+    paths.forEach((path) => chatMap.delete(path));
+  }
