@@ -448,3 +448,21 @@ Common Git-related issues and solutions:
     - **Large files blocked**: Check GitHub's file size limits
 
 ??? error "Deployment failed"
+    **Setup Process:**
+    1. Create a Supabase project at supabase.com
+    2. Get your project URL and API keys
+    3. Configure the connection in your bolt.diy project
+    4. Use Supabase tools to interact with your database
+
+    **Available Features:**
+    - Real-time subscriptions
+    - Built-in authentication
+    - Row Level Security (RLS)
+    - Automatic API generation
+    - Database migrations
+
+## Model Comparisons
+
+??? question "How do local LLMs compare to larger models like Claude 3.5 Sonnet for bolt.diy?"
+While local LLMs are improving rapidly, larger models still offer the best results for complex applications. Here's the current landscape:
+
