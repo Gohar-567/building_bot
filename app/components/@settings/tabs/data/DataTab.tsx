@@ -774,3 +774,22 @@ export function DataTab() {
       }
     },
     [handleImportAPIKeys],
+    handleDownloadTemplate,
+    handleImportAPIKeys,
+  } = useDataOperations({
+    customDb: db || undefined, // Pass the boltHistory database, converting null to undefined
+    onReloadSettings: () => window.location.reload(),
+    onReloadChats: () => {
+      // Reload chats after reset
+      if (db) {
+        getAllChats(db).then((chats) => {
+          // Cast to ExtendedChat to handle additional properties
+          const extendedChats = chats as ExtendedChat[];
+          setAvailableChats(extendedChats);
+          setChatItems(extendedChats.map((chat) => createChatItem(chat)));
+        });
+      }
+    },
+    onResetSettings: () => setShowResetInlineConfirm(false),
+    onResetChats: () => setShowDeleteInlineConfirm(false),
+  });
