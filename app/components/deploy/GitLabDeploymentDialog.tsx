@@ -795,3 +795,19 @@ export function GitLabDeploymentDialog({ isOpen, onClose, projectName, files }: 
                   <div className="relative">
                     {user.avatar_url && user.avatar_url !== 'null' && user.avatar_url !== '' ? (
                       <img
+                        isLoading ? 'opacity-50 cursor-not-allowed' : '',
+                      )}
+                      whileHover={!isLoading ? { scale: 1.02 } : {}}
+                      whileTap={!isLoading ? { scale: 0.98 } : {}}
+                    >
+                      {isLoading ? (
+                        <>
+                          <div className="i-ph:spinner-gap animate-spin w-4 h-4" />
+                          Deploying...
+                        </>
+                      ) : (
+                        <>
+                          <div className="i-ph:gitlab-logo w-4 h-4" />
+                          Deploy to GitLab
+                        </>
+                      )}
