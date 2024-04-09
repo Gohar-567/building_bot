@@ -624,3 +624,17 @@ export default function LocalProvidersTab() {
                           />
                         ))}
                       </div>
+                        disabled={isLoadingLMStudioModels}
+                        className="bg-transparent hover:bg-bolt-elements-background-depth-2"
+                      >
+                        {isLoadingLMStudioModels ? (
+                          <Loader2 className="w-4 h-4 animate-spin mr-2" />
+                        ) : (
+                          <RotateCw className="w-4 h-4 mr-2" />
+                        )}
+                        Refresh
+                      </Button>
+                    </div>
+                  </CardHeader>
+                  <CardContent className="space-y-4">
+                    {isLoadingLMStudioModels ? (
