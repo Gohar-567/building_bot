@@ -847,3 +847,19 @@ export class ImportExportService {
           cachedPrompt: allCookies.cachedPrompt,
         },
 
+      OpenAI: '',
+      Google: '',
+      Groq: '',
+      HuggingFace: '',
+      OpenRouter: '',
+      Deepseek: '',
+      Mistral: '',
+      OpenAILike: '',
+      Together: '',
+      xAI: '',
+      Perplexity: '',
+      Cohere: '',
+      AzureOpenAI: '',
+    };
+
+    // Add a comment to explain the format
