@@ -718,3 +718,15 @@ export default SetupGuide;
         <CardContent className="space-y-6">
           {/* Installation */}
           <div className="space-y-4">
+      <Card className="bg-bolt-elements-background-depth-2 shadow-sm">
+        <CardHeader className="pb-6">
+          <div className="flex items-center gap-4">
+            <div className="w-12 h-12 rounded-xl bg-gradient-to-br from-orange-500/20 to-red-500/20 flex items-center justify-center ring-1 ring-orange-500/30">
+              <Wifi className="w-6 h-6 text-orange-500" />
+            </div>
+            <div>
+              <h3 className="text-xl font-semibold text-bolt-elements-textPrimary">Alternative Options</h3>
+              <p className="text-sm text-bolt-elements-textSecondary">
+                Other local AI solutions and cloud alternatives
+              </p>
+            </div>
