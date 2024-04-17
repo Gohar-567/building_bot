@@ -1323,3 +1323,18 @@ export function useDataOperations({
         autoClose: 3000,
       });
 
+          await ImportExportService.importSettings(lastOperation.data.previous);
+
+          // Dismiss progress toast before showing success toast
+          toast.dismiss('progress-toast');
+
+          toast.success('Operation undone successfully', {
+            position: 'bottom-right',
+            autoClose: 3000,
+          });
+
+          if (onReloadSettings) {
+            onReloadSettings();
+          }
+
+          break;
