@@ -166,3 +166,21 @@ interface RepositoryListProps {
   isRefreshing?: boolean;
 }
 
+                  Showing {Math.min(startIndex + 1, filteredRepositories.length)} to{' '}
+                  {Math.min(endIndex, filteredRepositories.length)} of {filteredRepositories.length} repositories
+                </div>
+                <div className="flex items-center gap-2">
+                  <Button
+                    onClick={() => setCurrentPage((prev) => Math.max(1, prev - 1))}
+                    disabled={currentPage === 1}
+                    variant="outline"
+                    size="sm"
+                  >
+                    <div className="i-ph:caret-left w-4 h-4" />
+                    Previous
+                  </Button>
+                  <span className="text-sm text-bolt-elements-textSecondary px-3">
+                    {currentPage} of {totalPages}
+                  </span>
+                  <Button
+                    onClick={() => setCurrentPage((prev) => Math.min(totalPages, prev + 1))}
