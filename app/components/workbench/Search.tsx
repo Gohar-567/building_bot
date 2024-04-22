@@ -291,3 +291,17 @@ export function Search() {
   const [hasSearched, setHasSearched] = useState(false);
 
   const groupedResults = useMemo(() => groupResultsByFile(searchResults), [searchResults]);
+  useEffect(() => {
+    debouncedSearch(searchQuery);
+  }, [searchQuery, debouncedSearch]);
+
+  const handleResultClick = (filePath: string, line?: number) => {
+    workbenchStore.setSelectedFile(filePath);
+
+    /*
+     * Adjust line number to be 0-based if it's defined
+     * The search results use 1-based line numbers, but CodeMirrorEditor expects 0-based
+     */
+    const adjustedLine = typeof line === 'number' ? Math.max(0, line - 1) : undefined;
+
+    workbenchStore.setCurrentDocumentScrollPosition({ line: adjustedLine, column: 0 });
