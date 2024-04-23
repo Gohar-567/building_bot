@@ -461,3 +461,23 @@ function cleanEscapedTags(content: string) {
 
 const createArtifactElement: ElementFactory = (props) => {
   const elementProps = [
+
+        if (state.insideAction) {
+          const closeIndex = input.indexOf(ARTIFACT_ACTION_TAG_CLOSE, i);
+
+          const currentAction = state.currentAction;
+
+          if (closeIndex !== -1) {
+            currentAction.content += input.slice(i, closeIndex);
+
+            let content = currentAction.content.trim();
+
+            if ('type' in currentAction && currentAction.type === 'file') {
+              // Remove markdown code block syntax if present and file is not markdown
+              if (!currentAction.filePath.endsWith('.md')) {
+                content = cleanoutMarkdownSyntax(content);
+                content = cleanEscapedTags(content);
+              }
+
+              content += '\n';
+            }
