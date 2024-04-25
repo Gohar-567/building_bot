@@ -1338,3 +1338,22 @@ export function useDataOperations({
           }
 
           break;
+    } finally {
+      setIsExporting(false);
+      setProgressPercent(0);
+      setProgressMessage('');
+    }
+  }, [showProgress]);
+
+  /**
+   * Undo the last operation if possible
+   */
+  const handleUndo = useCallback(async () => {
+    if (!lastOperation || !db) {
+      toast.error('Nothing to undo', {
+        position: 'bottom-right',
+        autoClose: 3000,
+      });
+      return;
+    }
+
