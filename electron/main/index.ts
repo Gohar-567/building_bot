@@ -211,3 +211,16 @@ setupAutoUpdater();
         if (!viteServer) {
           throw new Error('Vite server is not initialized');
         }
+
+    return win;
+  })
+  .then((win) => setupMenu(win));
+
+app.on('window-all-closed', () => {
+  if (process.platform !== 'darwin') {
+    app.quit();
+  }
+});
+
+reloadOnChange();
+setupAutoUpdater();
