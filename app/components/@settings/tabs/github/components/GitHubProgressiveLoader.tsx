@@ -281,3 +281,15 @@ export function useProgressiveLoader() {
   const addStep = useCallback((key: string, label: string) => {
     setSteps((prev) => [
       ...prev.filter((step) => step.key !== key),
+      {isRefreshing && (
+        <div className="absolute top-0 right-0 z-10">
+          <div className="flex items-center gap-2 px-2 py-1 bg-bolt-elements-background-depth-1 border border-bolt-elements-borderColor rounded-lg shadow-sm">
+            <Loader2 className="w-3 h-3 animate-spin text-bolt-elements-item-contentAccent" />
+            <span className="text-xs text-bolt-elements-textSecondary">{refreshingMessage}</span>
+          </div>
+        </div>
+      )}
+
+      {children}
+    </div>
+  );
