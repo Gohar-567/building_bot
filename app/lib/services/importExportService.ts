@@ -863,3 +863,19 @@ export class ImportExportService {
     };
 
     // Add a comment to explain the format
+      console.log(`Successfully prepared ${sanitizedChats.length} chats for export`);
+
+      return {
+        chats: sanitizedChats,
+        exportDate: new Date().toISOString(),
+      };
+    } catch (error) {
+      console.error('Error exporting chats:', error);
+      throw new Error(`Failed to export chats: ${error instanceof Error ? error.message : 'Unknown error'}`);
+    }
+  }
+
+  /**
+   * Export application settings to a JSON file
+   * @returns A promise that resolves to the settings data
+   */
