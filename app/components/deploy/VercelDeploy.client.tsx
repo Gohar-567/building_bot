@@ -268,3 +268,16 @@ export function useVercelDeploy() {
     isConnected: !!vercelConn.user,
   };
 }
+            files[deployPath] = content;
+          } else if (entry.isDirectory()) {
+            const subFiles = await getAllFiles(fullPath);
+            Object.assign(files, subFiles);
+          }
+        }
+
+        return files;
+      }
+
+      const fileContents = await getAllFiles(finalBuildPath);
+
+      // Get all source project files for framework detection
