@@ -427,3 +427,15 @@ const ToolCallsList = memo(({ toolInvocations, toolCallAnnotations, addToolResul
       }
 
       if (Object.keys(expanded).length === 0) {
+              transition={{
+                duration: 0.2,
+                ease: cubicEasingFn,
+              }}
+            >
+              <div className="flex items-center gap-1.5 text-xs mb-1">
+                {isErrorResult ? (
+                  <div className="text-lg text-bolt-elements-icon-error">
+                    <div className="i-ph:x"></div>
+                  </div>
+                ) : (
+                  <div className="text-lg text-bolt-elements-icon-success">
