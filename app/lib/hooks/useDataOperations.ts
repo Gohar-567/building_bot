@@ -1357,3 +1357,15 @@ export function useDataOperations({
       return;
     }
 
+        toastId: 'progress-toast',
+      });
+
+      try {
+        // Step 1: Read file
+        showProgress('Reading file', 20);
+
+        const fileContent = await file.text();
+
+        // Step 2: Parse JSON and validate structure
+        showProgress('Parsing chat data', 40);
+
