@@ -375,3 +375,20 @@ export const ControlPanel = ({ open, onClose }: ControlPanelProps) => {
                         <div className="i-ph:arrow-left w-4 h-4 text-gray-500 dark:text-gray-400 group-hover:text-purple-500 transition-colors" />
                       </button>
                     )}
+            aria-describedby={undefined}
+            onEscapeKeyDown={handleClose}
+            onPointerDownOutside={handleClose}
+            className="relative z-[101]"
+          >
+            <div
+              className={classNames(
+                'w-[1200px] h-[90vh]',
+                'bg-bolt-elements-background-depth-1',
+                'rounded-2xl shadow-2xl',
+                'border border-bolt-elements-borderColor',
+                'flex flex-col overflow-hidden',
+                'relative',
+                'transform transition-all duration-200 ease-out',
+                open ? 'opacity-100 scale-100 translate-y-0' : 'opacity-0 scale-95 translate-y-4',
+              )}
+            >
