@@ -122,4 +122,22 @@ function chrome129IssuePlugin() {
       });
     },
   };
-}
+}          global: true,
+        },
+        protocolImports: true,
+        exclude: ['child_process', 'fs', 'path'],
+      }),
+      {
+        name: 'buffer-polyfill',
+        transform(code, id) {
+          if (id.includes('env.mjs')) {
+            return {
+              code: `import { Buffer } from 'buffer';\n${code}`,
+              map: null,
+            };
+          }
+
+          return null;
+        },
+      },
+      config.mode !== 'test' && remixCloudflareDevProxy(),
