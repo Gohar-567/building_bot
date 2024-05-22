@@ -224,3 +224,21 @@ app.on('window-all-closed', () => {
 
 reloadOnChange();
 setupAutoUpdater();
+/// <reference types="vite/client" />
+import { createRequestHandler } from '@remix-run/node';
+import electron, { app, BrowserWindow, ipcMain, protocol, session } from 'electron';
+import log from 'electron-log';
+import path from 'node:path';
+import * as pkg from '../../package.json';
+import { setupAutoUpdater } from './utils/auto-update';
+import { isDev, DEFAULT_PORT } from './utils/constants';
+import { initViteServer, viteServer } from './utils/vite-server';
+import { setupMenu } from './ui/menu';
+import { createWindow } from './ui/window';
+import { initCookies, storeCookies } from './utils/cookie';
+import { loadServerBuild, serveAsset } from './utils/serve';
+import { reloadOnChange } from './utils/reload';
+
+Object.assign(console, log.functions);
+
+console.debug('main: import.meta.env:', import.meta.env);
