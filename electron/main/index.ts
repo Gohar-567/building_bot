@@ -242,3 +242,21 @@ import { reloadOnChange } from './utils/reload';
 Object.assign(console, log.functions);
 
 console.debug('main: import.meta.env:', import.meta.env);
+console.log('main: isDev:', isDev);
+console.log('NODE_ENV:', global.process.env.NODE_ENV);
+console.log('isPackaged:', app.isPackaged);
+
+// Log unhandled errors
+process.on('uncaughtException', async (error) => {
+  console.log('Uncaught Exception:', error);
+});
+
+process.on('unhandledRejection', async (error) => {
+  console.log('Unhandled Rejection:', error);
+});
+
+(() => {
+  const root = global.process.env.APP_PATH_ROOT ?? import.meta.env.VITE_APP_PATH_ROOT;
+
+  if (root === undefined) {
+    console.log('no given APP_PATH_ROOT or VITE_APP_PATH_ROOT. default path is used.');
