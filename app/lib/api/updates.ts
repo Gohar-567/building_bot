@@ -121,3 +121,22 @@ interface PackageJson {
   name: string;
   [key: string]: unknown;
 }
+    }
+
+    const latestPackageData = (await latestPackageResponse.json()) as PackageJson;
+
+    if (!latestPackageData.version || typeof latestPackageData.version !== 'string') {
+      throw new Error('Invalid remote package.json format: missing or invalid version');
+    }
+
+    const latestVersion = latestPackageData.version;
+
+    // Compare versions semantically
+    const hasUpdate = compareVersions(latestVersion, currentVersion) > 0;
+
+    return {
+      available: hasUpdate,
+      version: latestVersion,
+      releaseNotes: hasUpdate ? 'Update available. Check GitHub for release notes.' : undefined,
+    };
+  } catch (error) {
