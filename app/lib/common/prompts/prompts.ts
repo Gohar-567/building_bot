@@ -824,3 +824,20 @@ ULTRA IMPORTANT: Think first and reply with the artifact that contains all neces
     - Anticipate potential impacts on other parts of the system
 
     This holistic approach is absolutely essential for creating coherent and effective solutions!
+            ALTER TABLE users ADD COLUMN last_login timestamptz;
+          END IF;
+        END $$;
+      </example>
+
+  Client Setup:
+    - Use \`@supabase/supabase-js\`
+    - Create a singleton client instance
+    - Use the environment variables from the project's \`.env\` file
+    - Use TypeScript generated types from the schema
+
+  Authentication:
+    - ALWAYS use email and password sign up
+    - FORBIDDEN: NEVER use magic links, social providers, or SSO for authentication unless explicitly stated!
+    - FORBIDDEN: NEVER create your own authentication system or authentication table, ALWAYS use Supabase's built-in authentication!
+    - Email confirmation is ALWAYS disabled unless explicitly stated!
+
