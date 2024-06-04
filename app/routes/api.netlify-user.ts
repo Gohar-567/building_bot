@@ -173,3 +173,16 @@ export const action = withSecurity(netlifyUserAction, {
     });
   } catch (error) {
     console.error('Error fetching Netlify user:', error);
+
+      if (!response.ok) {
+        throw new Error(`Netlify API error: ${response.status}`);
+      }
+
+      const sites = (await response.json()) as Array<{
+        id: string;
+        name: string;
+        url: string;
+        admin_url: string;
+        build_settings: any;
+        created_at: string;
+        updated_at: string;
