@@ -831,3 +831,15 @@ export function GitLabDeploymentDialog({ isOpen, onClose, projectName, files }: 
                       className="px-4 py-2 rounded-lg bg-bolt-elements-background-depth-2 dark:bg-bolt-elements-background-depth-3 text-bolt-elements-textSecondary dark:text-bolt-elements-textSecondary-dark hover:bg-bolt-elements-background-depth-3 dark:hover:bg-bolt-elements-background-depth-4 text-sm inline-flex items-center gap-2 border border-bolt-elements-borderColor dark:border-bolt-elements-borderColor-dark"
                       whileHover={{ scale: 1.02 }}
                       whileTap={{ scale: 0.98 }}
+import * as Dialog from '@radix-ui/react-dialog';
+import { useState, useEffect } from 'react';
+import { toast } from 'react-toastify';
+import { motion } from 'framer-motion';
+import { classNames } from '~/utils/classNames';
+import { getLocalStorage } from '~/lib/persistence/localStorage';
+import type { GitLabUserResponse, GitLabProjectInfo } from '~/types/GitLab';
+import { logStore } from '~/lib/stores/logs';
+import { chatId } from '~/lib/persistence/useChatHistory';
+import { useStore } from '@nanostores/react';
+import { GitLabApiService } from '~/lib/services/gitlabApiService';
+import { SearchInput, EmptyState, StatusIndicator, Badge } from '~/components/ui';
