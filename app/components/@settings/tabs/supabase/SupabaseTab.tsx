@@ -1298,3 +1298,21 @@ export default function SupabaseTab() {
                               Database Schema
                             </h6>
                             <div className="space-y-1 text-xs text-bolt-elements-textSecondary">
+                            const totalUsers =
+                              connection.stats?.projects?.reduce((sum, p) => sum + (p.stats?.auth?.users || 0), 0) || 0;
+
+                            return [
+                              { label: 'Auth Enabled', value: `${authEnabledRate}%` },
+                              { label: 'Total Users', value: totalUsers },
+                              {
+                                label: 'Avg Users/Project',
+                                value: totalProjects > 0 ? Math.round(totalUsers / totalProjects) : 0,
+                              },
+                            ];
+                          })().map((item, idx) => (
+                            <div key={idx} className="flex justify-between text-xs">
+                              <span className="text-bolt-elements-textSecondary">{item.label}:</span>
+                              <span className="text-bolt-elements-textPrimary font-medium">{item.value}</span>
+                            </div>
+                          ))}
+                        </div>
