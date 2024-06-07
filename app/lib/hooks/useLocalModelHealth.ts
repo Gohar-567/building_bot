@@ -176,3 +176,17 @@ export function useProviderHealth(
       const status = getHealthStatus(provider, baseUrl);
       return status?.status === 'healthy';
     },
+
+  // Auto-start monitoring if enabled
+  useEffect(() => {
+    if (autoStart && baseUrl) {
+      startMonitoring(provider, baseUrl, checkInterval);
+
+      return () => {
+        stopMonitoring(provider, baseUrl);
+      };
+    }
+
+    return undefined;
+  }, [autoStart, provider, baseUrl, checkInterval, startMonitoring, stopMonitoring]);
+
