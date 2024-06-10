@@ -477,3 +477,23 @@ const pathUtils = {
 
     // Get the last part of the path
     const base = path.split('/').pop() || '';
+        headers.Authorization = `Basic ${Buffer.from(`${auth.username}:${auth.password}`).toString('base64')}`;
+      }
+
+      try {
+        // Add a small delay before retrying to allow for network recovery
+        if (retryCount > 0) {
+          await new Promise((resolve) => setTimeout(resolve, 1000 * retryCount));
+          console.log(`Retrying git clone (attempt ${retryCount + 1})...`);
+        }
+
+        await git.clone({
+          fs,
+          http,
+          dir: webcontainer.workdir,
+          url: baseUrl,
+          depth: 1,
+          singleBranch: true,
+          ref: branch,
+          corsProxy: '/api/git-proxy',
+          headers,
