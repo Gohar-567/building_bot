@@ -347,3 +347,23 @@ export const ChatBox: React.FC<ChatBoxProps> = (props) => {
 export const ChatBox: React.FC<ChatBoxProps> = (props) => {
   return (
     <div
+            </code>
+            selected for inspection
+          </div>
+          <button
+            className="bg-transparent text-accent-500 pointer-auto"
+            onClick={() => props.setSelectedElement?.(null)}
+          >
+            Clear
+          </button>
+        </div>
+      )}
+      <div
+        className={classNames('relative shadow-xs border border-bolt-elements-borderColor backdrop-blur rounded-lg')}
+      >
+        <textarea
+          ref={props.textareaRef}
+          className={classNames(
+            'w-full pl-4 pt-4 pr-16 outline-none resize-none text-bolt-elements-textPrimary placeholder-bolt-elements-textTertiary bg-transparent text-sm',
+            'transition-all duration-200',
+            'hover:border-bolt-elements-focus',
