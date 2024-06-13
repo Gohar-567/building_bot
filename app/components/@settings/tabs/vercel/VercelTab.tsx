@@ -958,3 +958,16 @@ export default function VercelTab() {
                               <span className="flex items-center gap-1">
                                 <div className="i-ph:clock w-3 h-3" />
                                 {new Date(project.latestDeployments[0].created).toLocaleDateString()}
+                          totalDeployments > 0
+                            ? Math.round((readyDeployments / connection.stats.projects.length) * 100)
+                            : 0;
+
+                        return [
+                          { label: 'Success Rate', value: `${successRate}%` },
+                          { label: 'Active', value: readyDeployments },
+                          { label: 'Failed', value: errorDeployments },
+                        ];
+                      })().map((item, idx) => (
+                        <div key={idx} className="flex justify-between text-xs">
+                          <span className="text-bolt-elements-textSecondary">{item.label}:</span>
+                          <span className="text-bolt-elements-textPrimary font-medium">{item.value}</span>
