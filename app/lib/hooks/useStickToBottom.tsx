@@ -664,3 +664,16 @@ function mergeAnimations(...animations: (Animation | boolean | undefined)[]) {
 
           if (isSelecting()) {
             return next();
+        });
+
+        return calculatedScrollTop;
+      },
+
+      get scrollDifference() {
+        return this.calculatedTargetScrollTop - this.scrollTop;
+      },
+
+      get isNearBottom() {
+        return this.scrollDifference <= STICK_TO_BOTTOM_OFFSET_PX;
+      },
+    };
