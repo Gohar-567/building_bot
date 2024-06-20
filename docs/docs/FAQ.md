@@ -466,3 +466,19 @@ Common Git-related issues and solutions:
 ??? question "How do local LLMs compare to larger models like Claude 3.5 Sonnet for bolt.diy?"
 While local LLMs are improving rapidly, larger models still offer the best results for complex applications. Here's the current landscape:
 
+    - **Vercel**: Go to Settings → Connections → Vercel, then deploy with one click
+    - **Netlify**: Connect your Netlify account and deploy instantly
+    - **GitHub Pages**: Push to GitHub and enable Pages in repository settings
+
+    **Deployment Features:**
+    - Automatic build configuration for popular frameworks
+    - Environment variable management
+    - Custom domain support
+    - Preview deployments for testing
+
+??? question "How do I use Git integration features?"
+bolt.diy provides comprehensive Git and GitHub integration:
+
+    **Basic Git Operations:**
+    - Import existing repositories by URL
+    - Create new repositories on GitHub
