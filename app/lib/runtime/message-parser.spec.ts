@@ -873,3 +873,16 @@ function debounce(func, wait) {
   };
 }
 
+
+  it('should not create actions for code blocks without context', () => {
+    const callbacks = {
+      onArtifactOpen: vi.fn(),
+      onArtifactClose: vi.fn(),
+      onActionOpen: vi.fn(),
+      onActionClose: vi.fn(),
+    };
+
+    const parser = new EnhancedStreamingMessageParser({
+      callbacks,
+    });
+
