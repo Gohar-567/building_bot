@@ -128,3 +128,15 @@ export function TabsWithSlider({
         animate={{
           width: sliderDimensions.width,
           x: sliderDimensions.left,
+import React, { useState, useRef, useEffect } from 'react';
+import { motion } from 'framer-motion';
+import { classNames } from '~/utils/classNames';
+
+interface Tab {
+  /** Unique identifier for the tab */
+  id: string;
+
+  /** Content to display in the tab */
+  label: React.ReactNode;
+
+  /** Optional icon to display before the label */
