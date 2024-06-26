@@ -1342,3 +1342,18 @@ export function captureUserAction(action: string, target?: string, data?: any): 
   try {
     debugLogger.captureUserAction(action, target, data);
   } catch (error) {
+        const workbenchStore = (window as any).__bolt_workbench_store;
+
+        if (workbenchStore) {
+          const state = workbenchStore.get?.() || {};
+          workbenchState = {
+            currentView: state.currentView || 'code',
+            showWorkbench: state.showWorkbench || false,
+            showTerminal: state.showTerminal !== undefined ? state.showTerminal : true,
+            artifactsCount: Object.keys(state.artifacts || {}).length,
+            filesCount: Object.keys(state.files || {}).length,
+          };
+        }
+      }
+    } catch {
+      // Ignore errors
