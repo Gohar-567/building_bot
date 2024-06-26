@@ -218,3 +218,16 @@ export function useSettings(): UseSettingsReturn {
   useEffect(() => {
     const providers = providersStore.get();
     const providerSetting: Record<string, IProviderSetting> = {}; // preserve the entire settings object for each provider
+import { useStore } from '@nanostores/react';
+import {
+  isDebugMode,
+  isEventLogsEnabled,
+  promptStore,
+  providersStore,
+  latestBranchStore,
+  autoSelectStarterTemplate,
+  enableContextOptimizationStore,
+  tabConfigurationStore,
+  resetTabConfiguration as resetTabConfig,
+  updateProviderSettings as updateProviderSettingsStore,
+  updateLatestBranch,
