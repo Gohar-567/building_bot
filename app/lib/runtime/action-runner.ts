@@ -806,3 +806,21 @@ export class ActionRunner {
 
     if (exitCode !== 0) {
       const buildResult = {
+    this.onDeployAlert?.({
+      type: 'info',
+      title: 'Building Application',
+      description: 'Building your application...',
+      stage: 'building',
+      buildStatus: 'running',
+      deployStatus: 'pending',
+      source: 'netlify',
+    });
+
+    const webcontainer = await this.#webcontainer;
+
+    // Create a new terminal specifically for the build
+    const buildProcess = await webcontainer.spawn('npm', ['run', 'build']);
+
+    let output = '';
+    const outputPromise = buildProcess.output.pipeTo(
+      new WritableStream({
