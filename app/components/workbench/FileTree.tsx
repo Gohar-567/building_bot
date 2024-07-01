@@ -1022,3 +1022,18 @@ function sortFileList(rootFolder: string, nodeList: Node[], hideRoot: boolean): 
 
   return sortedList;
 }
+}
+
+interface FileProps {
+  file: FileNode;
+  selected: boolean;
+  unsavedChanges?: boolean;
+  fileHistory?: Record<string, FileHistory>;
+  onCopyPath: () => void;
+  onCopyRelativePath: () => void;
+  onClick: () => void;
+}
+
+function File({
+  file,
+  onClick,
