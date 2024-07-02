@@ -564,3 +564,19 @@ const workbenchVariants = {
                       {filteredFiles.length > 0 ? (
                         filteredFiles.map(([filePath, history]) => {
                           const extension = filePath.split('.').pop() || '';
+import { classNames } from '~/utils/classNames';
+import { cubicEasingFn } from '~/utils/easings';
+import { renderLogger } from '~/utils/logger';
+import { EditorPanel } from './EditorPanel';
+import { Preview } from './Preview';
+import useViewport from '~/lib/hooks';
+
+import { usePreviewStore } from '~/lib/stores/previews';
+import { chatStore } from '~/lib/stores/chat';
+import type { ElementInfo } from './Inspector';
+import { ExportChatButton } from '~/components/chat/chatExportAndImport/ExportChatButton';
+import { useChatHistory } from '~/lib/persistence';
+import { streamingState } from '~/lib/stores/streaming';
+import * as DropdownMenu from '@radix-ui/react-dropdown-menu';
+
+interface WorkspaceProps {
