@@ -555,3 +555,23 @@ ${content.trim()}
         return match;
       }
 
+      return false;
+    }
+
+    const firstWord = words[0];
+
+    // Don't treat variable assignments as commands (script-like)
+    if (line.includes('=') && !line.startsWith('export ') && !line.startsWith('env ') && !firstWord.includes('=')) {
+      return false;
+    }
+
+    // Don't treat function definitions as commands
+    if (line.includes('function ') || line.match(/^\w+\s*\(\s*\)/)) {
+      return false;
+    }
+
+    // Don't treat control structures as commands
+    if (/^(if|for|while|case|function|until|select)\s/.test(line)) {
+      return false;
+    }
+
