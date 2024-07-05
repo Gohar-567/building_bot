@@ -367,3 +367,20 @@ export const ChatBox: React.FC<ChatBoxProps> = (props) => {
             'w-full pl-4 pt-4 pr-16 outline-none resize-none text-bolt-elements-textPrimary placeholder-bolt-elements-textTertiary bg-transparent text-sm',
             'transition-all duration-200',
             'hover:border-bolt-elements-focus',
+
+            const files = Array.from(e.dataTransfer.files);
+            files.forEach((file) => {
+              if (file.type.startsWith('image/')) {
+                const reader = new FileReader();
+
+                reader.onload = (e) => {
+                  const base64Image = e.target?.result as string;
+                  props.setUploadedFiles?.([...props.uploadedFiles, file]);
+                  props.setImageDataList?.([...props.imageDataList, base64Image]);
+                };
+                reader.readAsDataURL(file);
+              }
+            });
+          }}
+          onKeyDown={(event) => {
+            if (event.key === 'Enter') {
