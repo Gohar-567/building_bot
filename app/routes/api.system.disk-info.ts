@@ -326,3 +326,17 @@ try {
   // In Cloudflare environment, this will fail, which is expected
   console.log('Running in Cloudflare environment, child_process not available');
 }
+    const platform = process.platform;
+    let disks: DiskInfo[] = [];
+
+    if (platform === 'darwin') {
+      // macOS - use df command to get disk information
+      try {
+        const output = execSync('df -k', { encoding: 'utf-8' }).toString().trim();
+
+        // Skip the header line
+        const lines = output.split('\n').slice(1);
+
+        disks = lines.map((line: string) => {
+          const parts = line.trim().split(/\s+/);
+          const filesystem = parts[0];
