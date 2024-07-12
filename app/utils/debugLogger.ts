@@ -1357,3 +1357,18 @@ export function captureUserAction(action: string, target?: string, data?: any): 
       }
     } catch {
       // Ignore errors
+  // Store original functions
+  private _originalConsoleLog: typeof console.log;
+  private _originalConsoleError: typeof console.error;
+  private _originalConsoleWarn: typeof console.warn;
+  private _originalFetch: typeof window.fetch | null = null;
+
+  // Store bound event handlers for proper cleanup
+  private _boundErrorHandler: (event: ErrorEvent) => void;
+  private _boundRejectionHandler: (event: PromiseRejectionEvent) => void;
+  private _boundUnloadHandler: () => void;
+
+  // Debouncing for terminal logs
+  private _terminalLogQueue: TerminalEntry[] = [];
+  private _terminalLogTimer: NodeJS.Timeout | null = null;
+
