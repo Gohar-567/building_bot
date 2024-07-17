@@ -1119,3 +1119,22 @@ function convertToBuffer(view: Uint8Array): Buffer {
       }
 
       logger.info(
+      }
+    } catch (error) {
+      logger.error('Failed to load deleted paths from localStorage', error);
+    }
+
+    // Load locked files from localStorage
+    this.#loadLockedFiles();
+
+    if (import.meta.hot) {
+      // Persist our state across hot reloads
+      import.meta.hot.data.files = this.files;
+      import.meta.hot.data.modifiedFiles = this.#modifiedFiles;
+      import.meta.hot.data.deletedPaths = this.#deletedPaths;
+    }
+
+    // Listen for URL changes to detect chat ID changes
+    if (typeof window !== 'undefined') {
+      let lastChatId = getCurrentChatId();
+
