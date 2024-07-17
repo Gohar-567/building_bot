@@ -223,3 +223,15 @@ export async function fetchVercelStats(token: string) {
         'Content-Type': 'application/json',
       },
     });
+      token: envToken,
+    });
+
+    logStore.logInfo('Auto-connected to Vercel', {
+      type: 'system',
+      message: `Auto-connected to Vercel as ${userData.user?.username || userData.username}`,
+    });
+
+    // Fetch stats
+    console.log('Fetching Vercel stats');
+    await fetchVercelStats(envToken);
+
