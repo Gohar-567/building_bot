@@ -222,3 +222,17 @@ export { GlowingEffect };
         passive: true,
       });
 
+      return () => {
+        if (animationFrameRef.current) {
+          cancelAnimationFrame(animationFrameRef.current);
+        }
+
+        window.removeEventListener('scroll', handleScroll);
+        document.body.removeEventListener('pointermove', handlePointerMove);
+      };
+    }, [handleMove, disabled]);
+
+    return (
+      <>
+        <div
+          className={classNames(
