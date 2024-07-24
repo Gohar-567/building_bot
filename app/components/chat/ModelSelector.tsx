@@ -904,3 +904,17 @@ export const ModelSelector = ({
   const maxLen = Math.max(queryLower.length, textLower.length);
   const similarity = 1 - distance / maxLen;
 
+        }
+
+        break;
+    }
+  };
+
+  const handleProviderKeyDown = (e: KeyboardEvent<HTMLDivElement>) => {
+    if (!isProviderDropdownOpen) {
+      return;
+    }
+
+    switch (e.key) {
+      case 'ArrowDown':
+        e.preventDefault();
