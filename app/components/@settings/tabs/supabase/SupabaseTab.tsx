@@ -1316,3 +1316,16 @@ export default function SupabaseTab() {
                             </div>
                           ))}
                         </div>
+                            textColor: 'text-blue-800 dark:text-blue-400',
+                          },
+                          {
+                            label: 'Storage',
+                            value: totalStorage > 0 ? `${totalStorage} GB` : '--',
+                            icon: 'i-ph:folder',
+                            color: 'text-green-500',
+                            bgColor: 'bg-green-100 dark:bg-green-900/20',
+                            textColor: 'text-green-800 dark:text-green-400',
+                          },
+                          {
+                            label: 'Functions',
+                            value: totalFunctions,
