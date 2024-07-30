@@ -607,3 +607,17 @@ export const BaseChat = React.forwardRef<HTMLDivElement, BaseChatProps>(
         recognition.onresult = (event) => {
           const transcript = Array.from(event.results)
             .map((result) => result[0])
+      showChat = true,
+      chatStarted = false,
+      isStreaming = false,
+      onStreamingChange,
+      model,
+      setModel,
+      provider,
+      setProvider,
+      providerList,
+      input = '',
+      enhancingPrompt,
+      handleInputChange,
+
+      // promptEnhanced,
