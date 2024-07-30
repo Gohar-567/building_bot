@@ -1164,3 +1164,18 @@ export default function NetlifyConnection() {
               if (isFreeAccount) {
                 toast.warning('Cache purge not available on free accounts. Try triggering a build instead.');
               } else {
+                className="px-3 py-2 rounded-lg text-xs bg-blue-500 text-white hover:bg-blue-600"
+              >
+                Test Auto-Connect
+              </button>
+            </div>
+          </div>
+        ) : (
+          <div className="flex flex-col w-full gap-4 mt-4">
+            <div className="flex items-center gap-3">
+              <button
+                onClick={handleDisconnect}
+                className={classNames(
+                  'px-4 py-2 rounded-lg text-sm flex items-center gap-2',
+                  'bg-red-500 text-white',
+                  'hover:bg-red-600',
