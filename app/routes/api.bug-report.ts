@@ -291,3 +291,23 @@ export async function action({ request, context }: ActionFunctionArgs) {
     const sanitizedData = {
       ...validatedData,
       title: sanitizeInput(validatedData.title),
+
+    if (!githubToken) {
+      console.error('GitHub bug report token not configured');
+      return json(
+        { error: 'Bug reporting is not properly configured. Please contact the administrators.' },
+        { status: 500 },
+      );
+    }
+
+    // Initialize GitHub client
+    const octokit = new Octokit({
+      auth: githubToken,
+      userAgent: 'bolt.diy-bug-reporter',
+    });
+
+    // Create GitHub issue
+    const [owner, repo] = targetRepo.split('/');
+    const issue = await octokit.rest.issues.create({
+      owner,
+      repo,
