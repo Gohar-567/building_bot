@@ -211,3 +211,18 @@ export async function detectProjectCommands(files: FileContent[]): Promise<Proje
   if (hasFile('package.json')) {
     const packageJsonFile = files.find((f) => f.path.endsWith('package.json'));
 
+    if (!packageJsonFile) {
+      return { type: '', setupCommand: '', followupMessage: '' };
+    }
+
+    try {
+      const packageJson = JSON.parse(packageJsonFile.content);
+      const scripts = packageJson?.scripts || {};
+      const dependencies = { ...packageJson.dependencies, ...packageJson.devDependencies };
+
+      // Check if this is a shadcn project
+      const isShadcnProject =
+        hasFileContent('components.json', 'shadcn') ||
+        Object.keys(dependencies).some((dep) => dep.includes('shadcn')) ||
+        hasFile('components.json');
+
