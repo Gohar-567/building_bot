@@ -543,3 +543,21 @@ import { Label } from './Label';
 
 export { Close as DialogClose, Root as DialogRoot } from '@radix-ui/react-dialog';
 
+
+  /**
+   * The items to select from
+   */
+  items: SelectionItem[];
+
+  /**
+   * Whether the dialog is open
+   */
+  isOpen: boolean;
+
+  /**
+   * Callback when the dialog is closed
+   */
+  onClose: () => void;
+
+  /**
+   * Callback when the confirm button is clicked with selected item IDs
