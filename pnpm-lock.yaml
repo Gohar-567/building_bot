@@ -19610,3 +19610,19 @@ snapshots:
       '@esbuild/linux-x64': 0.17.6
       '@esbuild/netbsd-x64': 0.17.6
       '@esbuild/openbsd-x64': 0.17.6
+  '@esbuild/sunos-x64@0.25.4':
+    optional: true
+
+  '@esbuild/win32-arm64@0.17.6':
+    optional: true
+
+  '@esbuild/win32-arm64@0.21.5':
+    optional: true
+
+  '@esbuild/win32-arm64@0.23.1':
+    optional: true
+
+  '@esbuild/win32-arm64@0.25.12':
+    optional: true
+
+  '@esbuild/win32-arm64@0.25.4':
