@@ -313,3 +313,19 @@ export async function action({ request }: ActionFunctionArgs) {
     return json({ error: 'Deployment failed' }, { status: 500 });
   }
 }
+
+        if (!createSiteResponse.ok) {
+          const errorDetail = await readNetlifyError(createSiteResponse);
+          return json(
+            { error: `Failed to create site${errorDetail ? `: ${errorDetail}` : ''}` },
+            { status: createSiteResponse.status },
+          );
+        }
+
+        const newSite = (await createSiteResponse.json()) as any;
+        targetSiteId = newSite.id;
+        siteInfo = {
+          id: newSite.id,
+          name: newSite.name,
+          url: newSite.url,
+          chatId,
