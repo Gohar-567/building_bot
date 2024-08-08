@@ -448,3 +448,21 @@ const getInitialProviderSettings = (): ProviderSetting => {
       settings: {
         // Local providers should be disabled by default
         enabled: !LOCAL_PROVIDERS.includes(provider.name),
+  isPreventDefault?: boolean; // Whether to prevent default browser behavior
+}
+
+export interface Shortcuts {
+  toggleTheme: Shortcut;
+  toggleTerminal: Shortcut;
+}
+
+export const URL_CONFIGURABLE_PROVIDERS = ['Ollama', 'LMStudio', 'OpenAILike'];
+export const LOCAL_PROVIDERS = ['OpenAILike', 'LMStudio', 'Ollama'];
+
+export type ProviderSetting = Record<string, IProviderConfig>;
+
+// Simplified shortcuts store with only theme toggle
+export const shortcutsStore = map<Shortcuts>({
+  toggleTheme: {
+    key: 'd',
+    metaKey: true,
