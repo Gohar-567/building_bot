@@ -413,3 +413,16 @@ export function GitHubCacheManager({ className = '', showStats = true }: GitHubC
       } catch (error) {
         console.error(`Failed to clear cache key: ${key}`, error);
       } finally {
+          </div>
+        </div>
+      )}
+
+      {cacheEntries.length > 0 && (
+        <div className="space-y-2">
+          <h4 className="text-xs font-medium text-bolt-elements-textSecondary">
+            Cache Entries ({cacheEntries.length})
+          </h4>
+
+          <div className="space-y-2 max-h-48 overflow-y-auto">
+            {cacheEntries.map((entry) => (
+              <div
