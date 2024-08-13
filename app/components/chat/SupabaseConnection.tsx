@@ -353,3 +353,16 @@ function Button({ active = false, disabled = false, children, onClick, className
                     )}
                   />
                   <div className="mt-2 text-sm text-bolt-elements-textSecondary">
+          <img
+            className="w-4 h-4"
+            height="20"
+            width="20"
+            crossOrigin="anonymous"
+            src="https://cdn.simpleicons.org/supabase"
+          />
+          {isConnected && supabaseConn.project && (
+            <span className="ml-1 text-xs max-w-[100px] truncate">{supabaseConn.project.name}</span>
+          )}
+        </Button>
+      </div>
+
