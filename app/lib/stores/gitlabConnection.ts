@@ -326,3 +326,17 @@ export function useGitLabConnection() {
       type: 'system',
       message: 'Disconnected from GitLab',
     });
+    gitlabConnectionAtom.set({
+      ...gitlabConnectionAtom.get(),
+      token,
+    });
+  }
+
+  // Auto-connect using environment token
+  async autoConnect() {
+    // Check if token exists and is not empty
+    if (!envToken || envToken.trim() === '') {
+      return { success: false, error: 'No GitLab token found in environment' };
+    }
+
+    try {
