@@ -677,3 +677,17 @@ function mergeAnimations(...animations: (Animation | boolean | undefined)[]) {
         return this.scrollDifference <= STICK_TO_BOTTOM_OFFSET_PX;
       },
     };
+       * resizeObserver in case the scroll event happens after the
+       * resize event.
+       */
+      requestAnimationFrame(() => {
+        setTimeout(() => {
+          if (state.resizeDifference === difference) {
+            state.resizeDifference = 0;
+          }
+        }, 1);
+      });
+    });
+
+    state.resizeObserver?.observe(content);
+  }, []);
