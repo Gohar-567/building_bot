@@ -393,3 +393,16 @@ export function FileIcon({ filename, size = 'md', className }: FileIconProps) {
     if (filename === 'package.json') {
       return 'text-red-400';
     }
+      return 'i-ph:book-open';
+    }
+
+    if (filename === 'LICENSE') {
+      return 'i-ph:scales';
+    }
+
+    if (filename === '.gitignore') {
+      return 'i-ph:git-branch';
+    }
+
+    if (filename.startsWith('Dockerfile')) {
+      return 'i-ph:file-code';
