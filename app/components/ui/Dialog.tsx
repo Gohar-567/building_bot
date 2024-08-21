@@ -561,3 +561,15 @@ export { Close as DialogClose, Root as DialogRoot } from '@radix-ui/react-dialog
 
   /**
    * Callback when the confirm button is clicked with selected item IDs
+  className?: string;
+  showCloseButton?: boolean;
+  onClose?: () => void;
+  onBackdrop?: () => void;
+}
+
+export const Dialog = memo(({ children, className, showCloseButton = true, onClose, onBackdrop }: DialogProps) => {
+  return (
+    <RadixDialog.Portal>
+      <RadixDialog.Overlay asChild>
+        <motion.div
+          className={classNames('fixed inset-0 z-[9999] bg-black/70 dark:bg-black/80 backdrop-blur-sm')}
