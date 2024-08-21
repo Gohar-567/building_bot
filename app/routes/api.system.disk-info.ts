@@ -340,3 +340,17 @@ try {
         disks = lines.map((line: string) => {
           const parts = line.trim().split(/\s+/);
           const filesystem = parts[0];
+export const loader: LoaderFunction = async ({ request: _request }) => {
+  try {
+    return json(getDiskInfo());
+  } catch (error) {
+    console.error('Failed to get disk info:', error);
+    return json(
+      [
+        {
+          filesystem: 'Unknown',
+          size: 0,
+          used: 0,
+          available: 0,
+          percentage: 0,
+          mountpoint: '/',
