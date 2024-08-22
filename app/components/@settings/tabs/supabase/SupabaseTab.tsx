@@ -1329,3 +1329,17 @@ export default function SupabaseTab() {
                           {
                             label: 'Functions',
                             value: totalFunctions,
+                      'p-4 rounded-lg border transition-colors bg-bolt-elements-background-depth-1 cursor-pointer',
+                      selectedProjectId === project.id
+                        ? 'border-bolt-elements-item-contentAccent bg-bolt-elements-item-backgroundActive/10'
+                        : 'border-bolt-elements-borderColor hover:border-bolt-elements-borderColorActive/70',
+                    )}
+                    onClick={() => handleProjectSelect(project.id)}
+                  >
+                    <div className="flex items-center justify-between">
+                      <div className="flex-1">
+                        <h5 className="text-sm font-medium text-bolt-elements-textPrimary flex items-center gap-2">
+                          <div className="i-ph:database w-4 h-4 text-bolt-elements-borderColorActive" />
+                          {project.name}
+                        </h5>
+                        <div className="flex items-center gap-2 mt-2 text-xs text-bolt-elements-textSecondary">
