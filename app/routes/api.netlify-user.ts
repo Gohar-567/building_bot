@@ -186,3 +186,17 @@ export const action = withSecurity(netlifyUserAction, {
         build_settings: any;
         created_at: string;
         updated_at: string;
+    return json(
+      {
+        error: 'Failed to fetch Netlify user information',
+        details: error instanceof Error ? error.message : String(error),
+      },
+      { status: 500 },
+    );
+  }
+}
+
+export const loader = withSecurity(netlifyUserLoader, {
+  rateLimit: true,
+  allowedMethods: ['GET'],
+});
