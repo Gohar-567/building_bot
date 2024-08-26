@@ -843,3 +843,18 @@ import { chatId } from '~/lib/persistence/useChatHistory';
 import { useStore } from '@nanostores/react';
 import { GitLabApiService } from '~/lib/services/gitlabApiService';
 import { SearchInput, EmptyState, StatusIndicator, Badge } from '~/components/ui';
+    setIsLoading(true);
+
+    // Sanitize repository name to match what the API will create
+    const sanitizedRepoName = repoName
+      .replace(/[^a-zA-Z0-9-_.]/g, '-')
+      .replace(/-+/g, '-')
+      .replace(/^-|-$/g, '')
+      .toLowerCase();
+
+    try {
+      const gitlabUrl = connection.gitlabUrl || 'https://gitlab.com';
+      const apiService = new GitLabApiService(connection.token, gitlabUrl);
+
+      // Warn user if repository name was changed
+      if (sanitizedRepoName !== repoName && sanitizedRepoName !== repoName.toLowerCase()) {
