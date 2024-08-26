@@ -580,3 +580,17 @@ import { streamingState } from '~/lib/stores/streaming';
 import * as DropdownMenu from '@radix-ui/react-dropdown-menu';
 
 interface WorkspaceProps {
+                                      );
+                                    })()}
+                                  </div>
+                                </div>
+                              </div>
+                            </button>
+                          );
+                        })
+                      ) : (
+                        <div className="flex flex-col items-center justify-center p-4 text-center">
+                          <div className="w-12 h-12 mb-2 text-bolt-elements-textTertiary">
+                            <div className="i-ph:file-dashed" />
+                          </div>
+                          <p className="text-sm font-medium text-bolt-elements-textPrimary">
