@@ -141,3 +141,19 @@ export default class MistralProvider extends BaseProvider {
 
     const mistral = createMistral({
       apiKey,
+    },
+    {
+      name: 'ministral-8b-latest',
+      label: 'Mistral 8B',
+      provider: 'Mistral',
+      maxTokenAllowed: 8000,
+      maxCompletionTokens: 8192,
+    },
+    {
+      name: 'mistral-small-latest',
+      label: 'Mistral Small',
+      provider: 'Mistral',
+      maxTokenAllowed: 8000,
+      maxCompletionTokens: 8192,
+    },
+    {
