@@ -73,3 +73,14 @@ function dateCategory(date: Date) {
 
 function dateCategory(date: Date) {
   if (isToday(date)) {
+    return 'Past 30 Days';
+  }
+
+  if (isThisYear(date)) {
+    // e.g., "Jan" instead of "January"
+    return format(date, 'LLL');
+  }
+
+  // e.g., "Jan 2023" instead of "January 2023"
+  return format(date, 'LLL yyyy');
+}
