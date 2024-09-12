@@ -19794,3 +19794,15 @@ snapshots:
     dependencies:
       '@octokit/core': 6.1.6
       '@octokit/types': 13.10.0
+      - babel-plugin-macros
+      - less
+      - lightningcss
+      - sass
+      - sass-embedded
+      - stylus
+      - sugarss
+      - supports-color
+      - terser
+
+  '@vanilla-extract/private@1.0.9': {}
+
