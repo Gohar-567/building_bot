@@ -411,3 +411,16 @@ export const ControlPanel = ({ open, onClose }: ControlPanelProps) => {
                         {visibleTabs.map((tab, index) => (
                           <div
                             key={tab.id}
+import { useState, useEffect, useMemo } from 'react';
+import { useStore } from '@nanostores/react';
+import * as RadixDialog from '@radix-ui/react-dialog';
+import { classNames } from '~/utils/classNames';
+import { TabTile } from '~/components/@settings/shared/components/TabTile';
+import { useFeatures } from '~/lib/hooks/useFeatures';
+import { useNotifications } from '~/lib/hooks/useNotifications';
+import { useConnectionStatus } from '~/lib/hooks/useConnectionStatus';
+import { tabConfigurationStore, resetTabConfiguration } from '~/lib/stores/settings';
+import { profileStore } from '~/lib/stores/profile';
+import type { TabType, Profile } from './types';
+import { TAB_LABELS, DEFAULT_TAB_CONFIG, TAB_DESCRIPTIONS } from './constants';
+import { DialogTitle } from '~/components/ui/Dialog';
