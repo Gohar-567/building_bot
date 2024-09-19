@@ -439,3 +439,18 @@ const ToolCallsList = memo(({ toolInvocations, toolCallAnnotations, addToolResul
                   </div>
                 ) : (
                   <div className="text-lg text-bolt-elements-icon-success">
+
+interface JsonCodeBlockProps {
+  className?: string;
+  code: string;
+  theme: Theme;
+}
+
+function JsonCodeBlock({ className, code, theme }: JsonCodeBlockProps) {
+  let formattedCode = code;
+
+  try {
+    if (typeof formattedCode === 'object') {
+      formattedCode = JSON.stringify(formattedCode, null, 2);
+    } else if (typeof formattedCode === 'string') {
+      // Attempt to parse and re-stringify for formatting
