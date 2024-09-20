@@ -384,3 +384,21 @@ export const ChatBox: React.FC<ChatBoxProps> = (props) => {
           }}
           onKeyDown={(event) => {
             if (event.key === 'Enter') {
+                onClick={() => {
+                  props.setChatMode?.(props.chatMode === 'discuss' ? 'build' : 'discuss');
+                }}
+              >
+                <div className={`i-ph:chats text-xl`} />
+                {props.chatMode === 'discuss' ? <span>Discuss</span> : <span />}
+              </IconButton>
+            )}
+            <IconButton
+              title="Model Settings"
+              className={classNames('transition-all flex items-center gap-1', {
+                'bg-bolt-elements-item-backgroundAccent text-bolt-elements-item-contentAccent':
+                  props.isModelSettingsCollapsed,
+                'bg-bolt-elements-item-backgroundDefault text-bolt-elements-item-contentDefault':
+                  !props.isModelSettingsCollapsed,
+              })}
+              onClick={() => props.setIsModelSettingsCollapsed(!props.isModelSettingsCollapsed)}
+              disabled={!props.providerList || props.providerList.length === 0}
