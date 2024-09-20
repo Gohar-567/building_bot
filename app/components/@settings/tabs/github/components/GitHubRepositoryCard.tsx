@@ -133,3 +133,17 @@ export function GitHubRepositoryCard({ repo, onClone }: GitHubRepositoryCardProp
                   className="px-2 py-0.5 rounded-full bg-blue-100 text-blue-800 dark:bg-blue-900/20 dark:text-blue-400"
                   title={`Topic: ${topic}`}
                 >
+                onClone(repo);
+              }}
+              className="flex items-center gap-1 px-2 py-1 rounded text-xs bg-bolt-elements-background-depth-2 hover:bg-bolt-elements-background-depth-3 text-bolt-elements-textSecondary hover:text-bolt-elements-textPrimary transition-colors"
+              title="Clone repository"
+            >
+              <div className="i-ph:git-branch w-3.5 h-3.5" />
+              Clone
+            </button>
+          )}
+        </div>
+      </div>
+    </a>
+  );
+}
