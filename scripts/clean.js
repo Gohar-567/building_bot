@@ -59,3 +59,17 @@ try {
   console.error('\n❌ Error during cleanup:', err.message);
   process.exit(1);
 }
+import { rm, existsSync } from 'fs';
+import { join } from 'path';
+import { execSync } from 'child_process';
+import { fileURLToPath } from 'url';
+import { dirname } from 'path';
+
+const __filename = fileURLToPath(import.meta.url);
+const __dirname = dirname(__filename);
+
+const dirsToRemove = ['node_modules/.vite', 'node_modules/.cache', '.cache', 'dist'];
+
+console.log('🧹 Cleaning project...');
+
+// Remove directories
