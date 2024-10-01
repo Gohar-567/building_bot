@@ -634,3 +634,15 @@ class LogStore {
   private _saveReadLogs() {
 
 export const logStore = new LogStore();
+
+  logSettingsChange(component: string, setting: string, oldValue: any, newValue: any) {
+    return this._addLog(
+      `Settings changed in ${component}: ${setting}`,
+      'info',
+      'settings',
+      {
+        setting,
+        previousValue: oldValue,
+        newValue,
+      },
+      {
