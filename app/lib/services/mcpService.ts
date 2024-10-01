@@ -484,3 +484,18 @@ export class MCPService {
     if (hasStdioField && hasUrlField) {
       throw new Error(`cannot have "command" and "url" defined for the same server.`);
     }
+export const sseServerConfigSchema = z
+  .object({
+    type: z.enum(['sse']).optional(),
+    url: z.string().url('URL must be a valid URL format'),
+    headers: z.record(z.string()).optional(),
+  })
+  .transform((data) => ({
+    ...data,
+    type: 'sse' as const,
+  }));
+export type SSEServerConfig = z.infer<typeof sseServerConfigSchema>;
+
+export const streamableHTTPServerConfigSchema = z
+  .object({
+    type: z.enum(['streamable-http']).optional(),
