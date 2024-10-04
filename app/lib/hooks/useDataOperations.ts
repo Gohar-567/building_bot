@@ -1369,3 +1369,20 @@ export function useDataOperations({
         // Step 2: Parse JSON and validate structure
         showProgress('Parsing chat data', 40);
 
+        URL.revokeObjectURL(url);
+
+        // Step 4: Complete
+        showProgress('Completing export', 100);
+
+        // Dismiss progress toast before showing success toast
+        toast.dismiss('progress-toast');
+
+        toast.success(`${filteredChats.length} chats exported successfully`, {
+          position: 'bottom-right',
+          autoClose: 3000,
+        });
+
+        // Save operation for potential undo
+        setLastOperation({ type: 'export-selected-chats', data: { chatIds, chats: filteredChats } });
+      } catch (error) {
+        console.error('Error exporting selected chats:', error);
