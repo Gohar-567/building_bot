@@ -711,3 +711,19 @@ export const ChatImpl = memo(
           errorType = 'quota';
           title = 'Quota Exceeded';
         } else if (errorInfo.statusCode >= 500) {
+      }
+
+      let finalMessageContent = messageContent;
+
+      if (selectedElement) {
+        console.log('Selected Element:', selectedElement);
+
+        const elementInfo = `<div class=\"__boltSelectedElement__\" data-element='${JSON.stringify(selectedElement)}'>${JSON.stringify(`${selectedElement.displayText}`)}</div>`;
+        finalMessageContent = messageContent + elementInfo;
+      }
+
+      runAnimation();
+
+      if (!chatStarted) {
+        setFakeLoading(true);
+
