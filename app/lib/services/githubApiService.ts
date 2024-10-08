@@ -480,3 +480,16 @@ export const gitHubApiService = new GitHubApiServiceClass();
       .slice(0, 20);
 
     return {
+    let healthyRepos = 0;
+    let activeRepos = 0;
+    let archivedRepos = 0;
+    let forkedRepos = 0;
+
+    repos.forEach((repo) => {
+      // Language statistics
+      if (repo.language) {
+        languages[repo.language] = (languages[repo.language] || 0) + 1;
+        languageBytes[repo.language] = (languageBytes[repo.language] || 0) + (repo.size || 0);
+        languageRepos[repo.language] = (languageRepos[repo.language] || 0) + 1;
+      }
+
