@@ -402,3 +402,15 @@ export function GitLabRepositorySelector({ onClone, className }: GitLabRepositor
           Refresh
         </Button>
       </div>
+      });
+
+      if (!response.ok) {
+        const errorData: any = await response.json().catch(() => ({ error: 'Failed to fetch repositories' }));
+        throw new Error(errorData.error || 'Failed to fetch repositories');
+      }
+
+      const data: any = await response.json();
+      setRepositories(data.projects || []);
+    } catch (err) {
+      console.error('Failed to fetch GitLab repositories:', err);
+      setError(err instanceof Error ? err.message : 'Failed to fetch repositories');
