@@ -499,3 +499,15 @@ export type SSEServerConfig = z.infer<typeof sseServerConfigSchema>;
 export const streamableHTTPServerConfigSchema = z
   .object({
     type: z.enum(['streamable-http']).optional(),
+    url: z.string().url('URL must be a valid URL format'),
+    headers: z.record(z.string()).optional(),
+  })
+  .transform((data) => ({
+    ...data,
+    type: 'streamable-http' as const,
+  }));
+
+export type StreamableHTTPServerConfig = z.infer<typeof streamableHTTPServerConfigSchema>;
+
+export const mcpServerConfigSchema = z.union([
+  stdioServerConfigSchema,
