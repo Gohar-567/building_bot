@@ -454,3 +454,15 @@ function JsonCodeBlock({ className, code, theme }: JsonCodeBlockProps) {
       formattedCode = JSON.stringify(formattedCode, null, 2);
     } else if (typeof formattedCode === 'string') {
       // Attempt to parse and re-stringify for formatting
+
+const highlighterOptions = {
+  langs: ['json'],
+  themes: ['light-plus', 'dark-plus'],
+};
+
+const jsonHighlighter: HighlighterGeneric<BundledLanguage, BundledTheme> =
+  import.meta.hot?.data.jsonHighlighter ?? (await createHighlighter(highlighterOptions));
+
+if (import.meta.hot) {
+  import.meta.hot.data.jsonHighlighter = jsonHighlighter;
+}
