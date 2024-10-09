@@ -260,3 +260,18 @@ process.on('unhandledRejection', async (error) => {
 
   if (root === undefined) {
     console.log('no given APP_PATH_ROOT or VITE_APP_PATH_ROOT. default path is used.');
+  ] as const) {
+    app.setPath(key, path.join(root, val));
+  }
+
+  app.setAppLogsPath(path.join(root, subdirName, 'Logs'));
+})();
+
+console.log('appPath:', app.getAppPath());
+
+const keys: Parameters<typeof app.getPath>[number][] = ['home', 'appData', 'userData', 'sessionData', 'logs', 'temp'];
+keys.forEach((key) => console.log(`${key}:`, app.getPath(key)));
+console.log('start whenReady');
+
+declare global {
+  // eslint-disable-next-line no-var, @typescript-eslint/naming-convention
