@@ -190,3 +190,15 @@ export function useProviderHealth(
     return undefined;
   }, [autoStart, provider, baseUrl, checkInterval, startMonitoring, stopMonitoring]);
 
+  return {
+    healthStatuses,
+    getHealthStatus,
+    startMonitoring,
+    stopMonitoring,
+    performHealthCheck,
+    isHealthy,
+    getOverallHealth,
+  };
+}
+
+/**
