@@ -311,3 +311,18 @@ export async function action({ request, context }: ActionFunctionArgs) {
     const issue = await octokit.rest.issues.create({
       owner,
       repo,
+import { json, type ActionFunctionArgs } from '@remix-run/cloudflare';
+import { Octokit } from '@octokit/rest';
+import { z } from 'zod';
+
+// Rate limiting store (in production, use Redis or similar)
+const rateLimitStore = new Map<string, { count: number; resetTime: number }>();
+
+// Input validation schema
+const bugReportSchema = z.object({
+  title: z.string().min(1, 'Title is required').max(100, 'Title must be 100 characters or less'),
+  description: z
+    .string()
+    .min(10, 'Description must be at least 10 characters')
+    .max(2000, 'Description must be 2000 characters or less'),
+  stepsToReproduce: z.string().max(1000, 'Steps to reproduce must be 1000 characters or less').optional(),
