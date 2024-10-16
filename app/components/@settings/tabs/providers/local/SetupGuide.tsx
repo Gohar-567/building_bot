@@ -730,3 +730,20 @@ export default SetupGuide;
                 Other local AI solutions and cloud alternatives
               </p>
             </div>
+                <span className="font-medium text-bolt-elements-textPrimary">RAM</span>
+              </div>
+              <p className="text-bolt-elements-textSecondary">16GB minimum, 32GB+ recommended</p>
+            </div>
+            <div className="space-y-2">
+              <div className="flex items-center gap-2">
+                <Monitor className="w-4 h-4 text-purple-500" />
+                <span className="font-medium text-bolt-elements-textPrimary">GPU</span>
+              </div>
+              <p className="text-bolt-elements-textSecondary">NVIDIA RTX 30xx+ or AMD RX 6000+</p>
+            </div>
+          </div>
+        </CardContent>
+      </Card>
+
+      {/* Ollama Setup Section */}
+      <Card className="bg-bolt-elements-background-depth-2 shadow-sm">
