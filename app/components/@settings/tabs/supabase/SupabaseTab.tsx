@@ -1358,3 +1358,20 @@ export default function SupabaseTab() {
                   <span className="i-ph:lightbulb w-3.5 h-3.5 text-bolt-elements-icon-success dark:text-bolt-elements-icon-success" />
                   <span className="font-medium">Tip:</span> You can also set the{' '}
                   <code className="px-1 py-0.5 bg-bolt-elements-background-depth-2 dark:bg-bolt-elements-background-depth-2 rounded">
+                            bgColor: 'bg-teal-100 dark:bg-teal-900/20',
+                            textColor: 'text-teal-800 dark:text-teal-400',
+                          },
+                        ];
+                      })().map((metric, index) => (
+                        <div
+                          key={index}
+                          className={`flex flex-col p-3 rounded-lg border border-bolt-elements-borderColor ${metric.bgColor}`}
+                        >
+                          <div className="flex items-center gap-2 mb-1">
+                            <div className={`${metric.icon} w-4 h-4 ${metric.color}`} />
+                            <span className="text-xs text-bolt-elements-textSecondary">{metric.label}</span>
+                          </div>
+                          <span className={`text-lg font-medium ${metric.textColor}`}>{metric.value}</span>
+                        </div>
+                      ))}
+                    </div>
