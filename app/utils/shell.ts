@@ -396,3 +396,18 @@ export function cleanTerminalOutput(input: string): string {
   const removeOsc = input
     .replace(/\x1b\](\d+;[^\x07\x1b]*|\d+[^\x07\x1b]*)\x07/g, '')
     .replace(/\](\d+;[^\n]*|\d+[^\n]*)/g, '');
+        write(data) {
+          if (!isInteractive) {
+            const [, osc] = data.match(/\x1b\]654;([^\x07]+)\x07/) || [];
+
+            if (osc === 'interactive') {
+              isInteractive = true;
+              jshReady.resolve();
+            }
+          }
+
+          terminal.write(data);
+        },
+      }),
+    );
+
