@@ -1166,3 +1166,20 @@ export function GitHubDeploymentDialog({ isOpen, onClose, projectName, files }: 
    * Load GitHub connection on mount
    * Helper function to sanitize repository name
    */
+
+          confirmMessage += `\n\n${visibilityChange}`;
+        }
+
+        const confirmOverwrite = window.confirm(confirmMessage);
+
+        if (!confirmOverwrite) {
+          setIsLoading(false);
+          return;
+        }
+
+        // If visibility needs to be updated
+        if (existingRepo.private !== isPrivate) {
+          await octokit.repos.update({
+            owner: connection.user.login,
+            repo: sanitizedRepoName,
+            private: isPrivate,
