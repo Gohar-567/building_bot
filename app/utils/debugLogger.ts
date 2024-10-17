@@ -1372,3 +1372,16 @@ export function captureUserAction(action: string, target?: string, data?: any): 
   private _terminalLogQueue: TerminalEntry[] = [];
   private _terminalLogTimer: NodeJS.Timeout | null = null;
 
+  private _flushTerminalLogs(): void {
+    try {
+      while (this._terminalLogQueue.length > 0) {
+        const entry = this._terminalLogQueue.shift();
+
+        if (entry) {
+          this._terminalLogs.push(entry);
+        }
+      }
+      this._terminalLogTimer = null;
+    } catch (error) {
+      console.error('Debug logger failed to flush terminal logs:', error);
+    }
