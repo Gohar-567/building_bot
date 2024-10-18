@@ -1183,3 +1183,14 @@ export function GitHubDeploymentDialog({ isOpen, onClose, projectName, files }: 
             owner: connection.user.login,
             repo: sanitizedRepoName,
             private: isPrivate,
+              </div>
+            </Dialog.Content>
+          </motion.div>
+        </div>
+      </Dialog.Portal>
+
+      {/* GitHub Auth Dialog */}
+      <GitHubAuthDialog isOpen={showAuthDialog} onClose={handleAuthDialogClose} />
+    </Dialog.Root>
+  );
+}
