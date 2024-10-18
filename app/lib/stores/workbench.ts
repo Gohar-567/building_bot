@@ -1032,3 +1032,16 @@ export const workbenchStore = new WorkbenchStore();
     await this.#filesStore.saveFile(filePath, document.value);
 
     const newUnsavedFiles = new Set(this.unsavedFiles.get());
+
+          try {
+            console.log(`Pushing files to repository (attempt ${attempt}/${maxAttempts})...`);
+
+            // Create blobs for each file
+            const blobs = await Promise.all(
+              Object.entries(files).map(async ([filePath, dirent]) => {
+                if (dirent?.type === 'file' && dirent.content) {
+                  const { data: blob } = await octokit.git.createBlob({
+                    owner: repo.owner.login,
+                    repo: repo.name,
+                    content: Buffer.from(dirent.content).toString('base64'),
+                    encoding: 'base64',
