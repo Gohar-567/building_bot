@@ -879,3 +879,15 @@ export class ImportExportService {
    * Export application settings to a JSON file
    * @returns A promise that resolves to the settings data
    */
+
+  /**
+   * Create an API keys template
+   * @returns The API keys template
+   */
+  static createAPIKeysTemplate(): Record<string, any> {
+    /*
+     * Create a template with provider names as keys
+     * This matches how the application stores API keys in cookies
+     */
+    const template = {
+      Anthropic: '',
