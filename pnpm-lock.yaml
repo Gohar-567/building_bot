@@ -19970,3 +19970,20 @@ snapshots:
     peerDependencies:
       zod: ^3.0.0
     peerDependenciesMeta:
+
+  '@types/path-browserify@1.0.3': {}
+
+  '@types/plist@3.0.5':
+    dependencies:
+      '@types/node': 24.1.0
+      xmlbuilder: 15.1.1
+    optional: true
+
+  '@types/prop-types@15.7.15': {}
+
+  '@types/raf@3.4.3':
+    optional: true
+
+  '@types/react-beautiful-dnd@13.1.8':
+    dependencies:
+      '@types/react': 18.3.23
