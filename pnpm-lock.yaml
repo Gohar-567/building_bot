@@ -20020,3 +20020,21 @@ snapshots:
       shell-quote: 1.8.3
       spawn-command: 0.0.2
       supports-color: 8.1.1
+      safe-buffer: 5.1.2
+
+  before-after-hook@3.0.2: {}
+
+  binary-extensions@2.3.0: {}
+
+  binaryextensions@6.11.0:
+    dependencies:
+      editions: 6.21.0
+
+  bl@4.1.0:
+    dependencies:
+      buffer: 5.7.1
+      inherits: 2.0.4
+      readable-stream: 3.6.2
+
+  blake3-wasm@2.1.5: {}
+
