@@ -1385,3 +1385,21 @@ export function captureUserAction(action: string, target?: string, data?: any): 
     } catch (error) {
       console.error('Debug logger failed to flush terminal logs:', error);
     }
+  projectType: string;
+  workbenchView: string;
+  hasActivePreview: boolean;
+  unsavedFiles: number;
+  workbenchState?: {
+    currentView: string;
+    showWorkbench: boolean;
+    showTerminal: boolean;
+    artifactsCount: number;
+    filesCount: number;
+    unsavedFiles: number;
+    hasActivePreview: boolean;
+  };
+  gitInfo?: {
+    branch: string;
+    commit: string;
+    isDirty: boolean;
+    remoteUrl?: string;
