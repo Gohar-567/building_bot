@@ -282,3 +282,18 @@ export default function GitLabConnection({ connectionTest, onTestConnection }: G
   const handleConnect = async (event: React.FormEvent) => {
     event.preventDefault();
 
+          <div className="grid grid-cols-1 gap-4">
+            <div>
+              <label className="block text-sm text-bolt-elements-textSecondary mb-2">GitLab URL</label>
+              <input
+                type="text"
+                value={gitlabUrl}
+                onChange={(e) => setGitlabUrl(e.target.value)}
+                disabled={isConnecting || isConnected}
+                placeholder="https://gitlab.com"
+                className={classNames(
+                  'w-full px-3 py-2 rounded-lg text-sm',
+                  'bg-bolt-elements-background-depth-1',
+                  'border border-bolt-elements-borderColor',
+                  'text-bolt-elements-textPrimary placeholder-bolt-elements-textTertiary',
+                  'focus:outline-none focus:ring-1 focus:ring-bolt-elements-borderColorActive',
