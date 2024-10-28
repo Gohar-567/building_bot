@@ -207,3 +207,15 @@ function openArtifactInWorkbench(filePath: string) {
     workbenchStore.currentView.set('code');
   }
 
+  StepStartUIPart,
+} from '@ai-sdk/ui-utils';
+import { ToolInvocations } from './ToolInvocations';
+import type { ToolCallAnnotation } from '~/types/context';
+
+interface AssistantMessageProps {
+  content: string;
+  annotations?: JSONValue[];
+  messageId?: string;
+  onRewind?: (messageId: string) => void;
+  onFork?: (messageId: string) => void;
+  append?: (message: Message) => void;
