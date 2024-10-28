@@ -1154,3 +1154,21 @@ export const Preview = memo(({ setSelectedElement }: PreviewProps) => {
 
         navigator.clipboard.writeText(element.displayText).then(() => {
           setSelectedElement?.(element);
+                        borderRadius: '50%',
+                        zIndex: 2,
+                      }}
+                    />
+
+                    <iframe
+                      ref={iframeRef}
+                      title="preview"
+                      style={{
+                        border: 'none',
+                        width: isLandscape ? `${selectedWindowSize.height}px` : `${selectedWindowSize.width}px`,
+                        height: isLandscape ? `${selectedWindowSize.width}px` : `${selectedWindowSize.height}px`,
+                        background: 'white',
+                        display: 'block',
+                      }}
+                      src={iframeUrl}
+                      sandbox="allow-scripts allow-forms allow-popups allow-modals allow-storage-access-by-user-activation allow-same-origin"
+                      allow="cross-origin-isolated"
