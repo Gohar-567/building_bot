@@ -70,3 +70,6 @@ export function HeaderActionButtons({ chatStarted: _chatStarted }: HeaderActionB
             <div className="i-ph:bug" />
             <span>Report Bug</span>
           </button>
+    </div>
+  );
+}
