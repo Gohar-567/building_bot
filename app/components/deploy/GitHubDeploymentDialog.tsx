@@ -1194,3 +1194,18 @@ export function GitHubDeploymentDialog({ isOpen, onClose, projectName, files }: 
     </Dialog.Root>
   );
 }
+      });
+
+      setPushedFiles(fileList);
+
+      /*
+       * Now we need to handle the repository, whether it's new or existing
+       * Get the default branch for the repository
+       */
+      let defaultBranch: string;
+      let baseSha: string | null = null;
+
+      try {
+        // For both new and existing repos, get the repository info
+        const sanitizedRepoName = sanitizeRepoName(repoName);
+        const { data: repo } = await octokit.repos.get({
