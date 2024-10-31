@@ -511,3 +511,18 @@ export type StreamableHTTPServerConfig = z.infer<typeof streamableHTTPServerConf
 
 export const mcpServerConfigSchema = z.union([
   stdioServerConfigSchema,
+  isValidToolName(toolName: string): boolean {
+    return toolName in this._tools;
+  }
+
+  processToolCall(toolCall: ToolCall, dataStream: DataStreamWriter): void {
+    const { toolCallId, toolName } = toolCall;
+
+    if (this.isValidToolName(toolName)) {
+      const { description = 'No description available' } = this.toolsWithoutExecute[toolName];
+      const serverName = this._toolNamesToServerNames.get(toolName);
+
+      if (serverName) {
+        dataStream.writeMessageAnnotation({
+          type: 'toolCall',
+          toolCallId,
