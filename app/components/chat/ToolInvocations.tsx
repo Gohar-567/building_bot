@@ -466,3 +466,15 @@ const jsonHighlighter: HighlighterGeneric<BundledLanguage, BundledTheme> =
 if (import.meta.hot) {
   import.meta.hot.data.jsonHighlighter = jsonHighlighter;
 }
+                    </span>
+                  </div>
+                  <div className="flex items-center justify-end gap-2 ml-auto">
+                    <button
+                      className={classNames(
+                        'h-10 px-2.5 py-1.5 rounded-lg text-xs h-auto',
+                        'bg-transparent',
+                        'text-bolt-elements-textTertiary hover:text-bolt-elements-textPrimary',
+                        'transition-all duration-200',
+                        'flex items-center gap-2',
+                      )}
+                      onClick={() =>
