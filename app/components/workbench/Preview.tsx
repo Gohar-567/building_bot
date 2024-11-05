@@ -1172,3 +1172,20 @@ export const Preview = memo(({ setSelectedElement }: PreviewProps) => {
                       src={iframeUrl}
                       sandbox="allow-scripts allow-forms allow-popups allow-modals allow-storage-access-by-user-activation allow-same-origin"
                       allow="cross-origin-isolated"
+    }
+  };
+
+  // Function to get the correct frame padding based on orientation
+  const getFramePadding = useCallback(() => {
+    if (!selectedWindowSize) {
+      return '40px 20px';
+    }
+
+    const isMobile = selectedWindowSize.frameType === 'mobile';
+
+    if (isLandscape) {
+      // Increase horizontal padding in landscape mode to ensure full device frame is visible
+      return isMobile ? '40px 60px' : '30px 50px';
+    }
+
+    return isMobile ? '40px 20px' : '50px 30px';
