@@ -434,3 +434,19 @@ class SimpleEventEmitter {
       lastChecked: new Date(),
     });
 
+
+  emit(event: string, ...args: any[]): void {
+    if (!this._events[event]) {
+      return;
+    }
+
+    this._events[event].forEach((listener) => listener(...args));
+  }
+
+  removeAllListeners(): void {
+    this._events = {};
+  }
+}
+
+export interface ModelHealthStatus {
+  provider: 'Ollama' | 'LMStudio' | 'OpenAILike';
