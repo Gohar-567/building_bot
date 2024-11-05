@@ -1403,3 +1403,18 @@ export function captureUserAction(action: string, target?: string, data?: any): 
     commit: string;
     isDirty: boolean;
     remoteUrl?: string;
+    }
+  }
+
+  private _getProjectType(): string {
+    try {
+      if (typeof window !== 'undefined') {
+        const stored = localStorage.getItem('bolt_project_type');
+
+        if (stored) {
+          return stored;
+        }
+      }
+
+      return 'unknown';
+    } catch {
