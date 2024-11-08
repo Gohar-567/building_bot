@@ -165,3 +165,22 @@ export function useStickToBottomContext() {
 
 const StickToBottomContext = createContext<StickToBottomContext | null>(null);
 
+}
+
+function Content({ children, ...props }: StickToBottomContentProps) {
+  const context = useStickToBottomContext();
+
+  return (
+    <div ref={context.scrollRef} className="w-full h-auto">
+      <div {...props} ref={context.contentRef}>
+        {typeof children === 'function' ? children(context) : children}
+      </div>
+      {/* Blur effect overlay */}
+    </div>
+  );
+}
+
+StickToBottom.Content = Content;
+
+/**
+ * Use this hook inside a <StickToBottom> component to gain access to whether the component is at the bottom of the scrollable area.
