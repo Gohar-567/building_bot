@@ -638,3 +638,16 @@ export default function LocalProvidersTab() {
                   </CardHeader>
                   <CardContent className="space-y-4">
                     {isLoadingLMStudioModels ? (
+                            <ExternalLink className="w-3 h-3" />
+                          </a>{' '}
+                          to browse available models
+                        </p>
+                        <Button
+                          variant="outline"
+                          size="sm"
+                          className="bg-gradient-to-r from-purple-500/8 to-purple-600/8 hover:from-purple-500/15 hover:to-purple-600/15 border-purple-500/25 hover:border-purple-500/40 transition-all duration-300 gap-2 group shadow-sm hover:shadow-md font-medium"
+                          _asChild
+                        >
+                          <a
+                            href="https://ollama.com/library"
+                            target="_blank"
