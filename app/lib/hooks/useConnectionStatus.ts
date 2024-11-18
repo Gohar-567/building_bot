@@ -75,3 +75,22 @@ export const useConnectionStatus = () => {
       // Show connection issues if we can't even check the status
       setCurrentIssue('disconnected');
       setHasConnectionIssues(true);
+import { useState, useEffect } from 'react';
+import { checkConnection } from '~/lib/api/connection';
+
+const ACKNOWLEDGED_CONNECTION_ISSUE_KEY = 'bolt_acknowledged_connection_issue';
+
+type ConnectionIssueType = 'disconnected' | 'high-latency' | null;
+
+const getAcknowledgedIssue = (): string | null => {
+  try {
+    return localStorage.getItem(ACKNOWLEDGED_CONNECTION_ISSUE_KEY);
+  } catch {
+    return null;
+  }
+};
+
+export const useConnectionStatus = () => {
+  const [hasConnectionIssues, setHasConnectionIssues] = useState(false);
+  const [currentIssue, setCurrentIssue] = useState<ConnectionIssueType>(null);
+  const [acknowledgedIssue, setAcknowledgedIssue] = useState<string | null>(() => getAcknowledgedIssue());
