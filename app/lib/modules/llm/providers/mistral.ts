@@ -157,3 +157,8 @@ export default class MistralProvider extends BaseProvider {
       maxCompletionTokens: 8192,
     },
     {
+    });
+
+    return mistral(model);
+  }
+}
