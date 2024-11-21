@@ -321,3 +321,20 @@ export default function GitLabTab() {
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 0.4 }}
           className="border-t border-bolt-elements-borderColor pt-6"
+    if (!connection?.user) {
+      setConnectionTest({
+        status: 'error',
+        message: 'No connection established',
+        timestamp: Date.now(),
+      });
+      return;
+    }
+
+    setConnectionTest({
+      status: 'testing',
+      message: 'Testing connection...',
+    });
+
+    try {
+      const isValid = await testConnection();
+
