@@ -226,3 +226,18 @@ export async function detectProjectCommands(files: FileContent[]): Promise<Proje
         Object.keys(dependencies).some((dep) => dep.includes('shadcn')) ||
         hasFile('components.json');
 
+      const setupCommand = makeNonInteractive(baseSetupCommand);
+
+      if (availableCommand) {
+        return {
+          type: 'Node.js',
+          setupCommand,
+          startCommand: `npm run ${availableCommand}`,
+          followupMessage: `Found "${availableCommand}" script in package.json. Running "npm run ${availableCommand}" after installation.`,
+        };
+      }
+
+      return {
+        type: 'Node.js',
+        setupCommand,
+        followupMessage:
