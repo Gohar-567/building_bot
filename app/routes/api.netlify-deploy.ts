@@ -329,3 +329,16 @@ export async function action({ request }: ActionFunctionArgs) {
           name: newSite.name,
           url: newSite.url,
           chatId,
+            try {
+              const uploadResponse = await fetch(
+                `https://api.netlify.com/api/v1/deploys/${deploy.id}/files${encodedPath}`,
+                {
+                  method: 'PUT',
+                  headers: {
+                    Authorization: `Bearer ${token}`,
+                    'Content-Type': 'application/octet-stream',
+                  },
+                  body: content,
+                },
+              );
+
