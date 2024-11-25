@@ -466,3 +466,23 @@ import {
 
             if (snapshotIndex > 0 && storedMessages.messages[snapshotIndex].id == rewindId) {
               startingIdx = -1;
+        return;
+      }
+
+      await setMessages(
+        db,
+        finalChatId, // Use the potentially updated chatId
+        [...archivedMessages, ...messages],
+        urlId,
+        description.get(),
+        undefined,
+        chatMetadata.get(),
+      );
+    },
+    duplicateCurrentChat: async (listItemId: string) => {
+      if (!db || (!mixedId && !listItemId)) {
+        return;
+      }
+
+      try {
+        const newId = await duplicateChat(db, mixedId || listItemId);
