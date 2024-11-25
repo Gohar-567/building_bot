@@ -20197,3 +20197,16 @@ snapshots:
   '@octokit/types@13.10.0':
     resolution: {integrity: sha512-ifLaO34EbbPj0Xgro4G5lP5asESjwHracYJvVaPIyXMuiuXLlhic3S47cBdTb+jfODkTE5YtGCLt3Ay3+J97sA==}
 
+        specifier: ^6.0.2
+        version: 6.0.2
+      isbot:
+        specifier: ^4.4.0
+        version: 4.4.0
+      isomorphic-git:
+        specifier: ^1.27.2
+        version: 1.32.1
+      istextorbinary:
+        specifier: ^9.5.0
+        version: 9.5.0
+      jose:
+        specifier: ^5.9.6
