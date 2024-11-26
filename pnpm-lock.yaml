@@ -20229,3 +20229,17 @@ snapshots:
 
   has-tostringtag@1.0.2:
     resolution: {integrity: sha512-NqADB8VjPFLM2V0VvHUewwwsw0ZWBaIdgo+ieHtK3hasLz4qeCRjYcqfB6AQrBggRKppKF8L52/VqdVsO47Dlw==}
+      object.assign: 4.1.7
+      util: 0.12.5
+
+  assertion-error@2.0.1: {}
+
+  astral-regex@2.0.0:
+    optional: true
+
+  astring@1.9.0: {}
+
+  async-exit-hook@2.0.1: {}
+
+  async-lock@1.4.1: {}
+
