@@ -526,3 +526,16 @@ export const mcpServerConfigSchema = z.union([
         dataStream.writeMessageAnnotation({
           type: 'toolCall',
           toolCallId,
+
+  private async _createSSEClient(serverName: string, config: SSEServerConfig): Promise<MCPClient> {
+    logger.debug(`Creating SSE client for ${serverName} with URL: ${config.url}`);
+
+    const client = await experimental_createMCPClient({
+      transport: config,
+    });
+
+    return Object.assign(client, { serverName });
+  }
+
+  private async _createStdioClient(serverName: string, config: STDIOServerConfig): Promise<MCPClient> {
+    logger.debug(
