@@ -539,3 +539,20 @@ export const mcpServerConfigSchema = z.union([
 
   private async _createStdioClient(serverName: string, config: STDIOServerConfig): Promise<MCPClient> {
     logger.debug(
+
+    if (!config.type && hasStdioField) {
+      config.type = 'stdio';
+    }
+
+    if (hasUrlField && !config.type) {
+      throw new Error(`missing "type" field, only "sse" and "streamable-http" are valid options.`);
+    }
+
+    if (!['stdio', 'sse', 'streamable-http'].includes(config.type)) {
+      throw new Error(`provided "type" is invalid, only "stdio", "sse" or "streamable-http" are valid options.`);
+    }
+
+    // Check for type/field mismatch
+    if (config.type === 'stdio' && !hasStdioField) {
+      throw new Error(`missing "command" field.`);
+    }
