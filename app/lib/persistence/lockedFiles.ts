@@ -574,3 +574,16 @@ export function batchUnlockItems(chatId: string, paths: string[]): void {
   if (chatMap) {
     paths.forEach((path) => chatMap.delete(path));
   }
+  const chatMap = getChatMap(chatId, true)!;
+  chatMap.set(path, newItem);
+
+  // Remove any existing entry for this path in this chat and add the new one
+  const filteredItems = lockedItems.filter((item) => !(item.chatId === chatId && item.path === path));
+  filteredItems.push(newItem);
+
+  // Save the updated list (this will update the cache and maps)
+  saveLockedItems(filteredItems);
+
+  logger.info(`Added locked ${isFolder ? 'folder' : 'file'}: ${path} for chat: ${chatId}`);
+}
+
