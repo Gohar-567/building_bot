@@ -555,3 +555,23 @@ const detectFramework = (files: Record<string, string>): string => {
       return json({ error: 'Deployment timed out' }, { status: 500 });
     }
 
+        name: projectData.name,
+        url: `https://${projectData.name}.vercel.app`,
+      },
+      deploy: latestDeployment
+        ? {
+            id: latestDeployment.id,
+            state: latestDeployment.state,
+            url: latestDeployment.url ? `https://${latestDeployment.url}` : `https://${projectData.name}.vercel.app`,
+          }
+        : null,
+    });
+  } catch (error) {
+    console.error('Error fetching Vercel deployment:', error);
+    return json({ error: 'Failed to fetch deployment' }, { status: 500 });
+  }
+}
+
+interface DeployRequestBody {
+  projectId?: string;
+  files: Record<string, string>;
