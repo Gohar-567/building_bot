@@ -482,3 +482,19 @@ bolt.diy provides comprehensive Git and GitHub integration:
     **Basic Git Operations:**
     - Import existing repositories by URL
     - Create new repositories on GitHub
+
+    **Open Source & Self-Hosting:**
+    - **DeepSeekCoder V3**: Best open-source model available
+    - **DeepSeekCoder V2 236b**: Powerful self-hosted option
+    - **Qwen 2.5 Coder 32b**: Good balance of performance and resource usage
+
+    **Local Models (Ollama):**
+    - Best for privacy and offline development
+    - Use 7B+ parameter models for reasonable performance
+    - Still experimental for complex, large-scale applications
+
+    !!! tip "Model Selection Guide"
+        - Use Claude/GPT-4o for complex applications
+        - Use Gemini for fast prototyping
+        - Use local models for privacy/offline development
+        - Always test with your specific use case
