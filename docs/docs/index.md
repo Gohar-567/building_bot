@@ -749,3 +749,21 @@ bolt.diy comes with a comprehensive collection of starter templates to help you 
 
 ### Mobile & Cross-Platform
 - **Expo App** - React Native with Expo
+
+#### 2. Configure API Keys Directly in the Application
+
+Alternatively, you can configure your API keys directly in the application using the modern settings interface:
+
+1. **Open Settings**: Click the settings icon (⚙️) in the sidebar to access the settings panel
+2. **Navigate to Providers**: Select the "Providers" tab from the settings menu
+3. **Choose Provider Type**: Switch between "Cloud Providers" and "Local Providers" tabs
+4. **Select Provider**: Browse the grid of available providers and click on the provider card you want to configure
+5. **Configure API Key**: Click on the "API Key" field to enter edit mode, then paste your API key and press Enter
+6. **Verify Configuration**: Look for the green checkmark indicator showing the provider is properly configured
+
+The interface provides:
+- **Real-time validation** with visual status indicators
+- **Bulk operations** to enable/disable multiple providers at once
+- **Secure storage** of API keys in browser cookies
+- **Environment variable auto-detection** for server-side configurations
+
