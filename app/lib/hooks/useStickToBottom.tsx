@@ -691,3 +691,18 @@ function mergeAnimations(...animations: (Animation | boolean | undefined)[]) {
 
     state.resizeObserver?.observe(content);
   }, []);
+      state.lastScrollTop = scrollTop;
+      state.ignoreScrollToTop = undefined;
+
+      if (ignoreScrollToTop && ignoreScrollToTop > scrollTop) {
+        /**
+         * When the user scrolls up while the animation plays, the `scrollTop` may
+         * not come in separate events; if this happens, to make sure `isScrollingUp`
+         * is correct, set the lastScrollTop to the ignored event.
+         */
+        lastScrollTop = ignoreScrollToTop;
+      }
+
+      setIsNearBottom(state.isNearBottom);
+
+      /**
