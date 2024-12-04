@@ -971,3 +971,22 @@ export default function VercelTab() {
                         <div key={idx} className="flex justify-between text-xs">
                           <span className="text-bolt-elements-textSecondary">{item.label}:</span>
                           <span className="text-bolt-elements-textPrimary font-medium">{item.value}</span>
+                  </div>
+                  <div className="text-center">
+                    <div className="text-2xl font-bold text-bolt-elements-textPrimary">
+                      {connection.stats.projects.filter((p) => p.latestDeployments?.[0]?.state === 'READY').length}
+                    </div>
+                    <div className="text-xs text-bolt-elements-textSecondary">Active Deployments</div>
+                  </div>
+                </div>
+              </div>
+            ) : null}
+
+            {/* Performance Analytics */}
+            {connection.stats?.projects?.length ? (
+              <div className="mb-6 space-y-4">
+                <h4 className="text-sm font-medium text-bolt-elements-textPrimary">Performance Analytics</h4>
+                <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+                  <div className="bg-bolt-elements-background-depth-2 p-3 rounded-lg border border-bolt-elements-borderColor">
+                    <h6 className="text-xs font-medium text-bolt-elements-textPrimary flex items-center gap-2 mb-2">
+                      <div className="i-ph:rocket w-4 h-4 text-bolt-elements-item-contentAccent" />
