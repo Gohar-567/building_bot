@@ -214,3 +214,16 @@ export function getOpenAILikeModel(baseURL: string, apiKey: OptionalApiKey, mode
     defaultBaseUrlKey: string;
     defaultApiTokenKey: string;
   }) {
+    },
+    models: ModelInfo[],
+  ) {
+    const cacheId = this.getDynamicModelsCacheKey(options);
+
+    this.cachedDynamicModels = {
+      cacheId,
+      models,
+    };
+  }
+
+  // Declare the optional getDynamicModels method
+  getDynamicModels?(
