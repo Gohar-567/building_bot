@@ -340,3 +340,19 @@ export function useGitLabConnection() {
     }
 
     try {
+    }
+  }
+
+  async fetchStats(_forceRefresh = false) {
+    const connection = gitlabConnectionAtom.get();
+
+    if (!connection.user || !connection.token) {
+      throw new Error('Not connected to GitLab');
+    }
+
+    try {
+      const apiService = new GitLabApiService(connection.token, connection.gitlabUrl || 'https://gitlab.com');
+
+      // Fetch user data
+      const userData = await apiService.getUser();
+
