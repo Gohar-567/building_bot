@@ -278,3 +278,20 @@ export function LockManager() {
 
     // Set up an interval to refresh the list periodically
     const intervalId = setInterval(loadLockedItems, 5000);
+        }
+
+        unlockedCount++;
+      }
+    });
+
+    if (unlockedCount > 0) {
+      toast.success(`Unlocked ${unlockedCount} selected item(s).`);
+      setSelectedItems(new Set()); // Clear selection after unlocking
+    }
+  };
+
+  // Determine the state of the "Select All" checkbox
+  const isAllSelected = filteredAndSortedItems.length > 0 && selectedItems.size === filteredAndSortedItems.length;
+  const isSomeSelected = selectedItems.size > 0 && selectedItems.size < filteredAndSortedItems.length;
+  const selectAllCheckedState: boolean | 'indeterminate' = isAllSelected
+    ? true
