@@ -50,3 +50,4 @@ export const ScreenshotStateManager = ({
     if (setUploadedFiles && setImageDataList) {
       (window as any).__BOLT_SET_UPLOADED_FILES__ = setUploadedFiles;
       (window as any).__BOLT_SET_IMAGE_DATA_LIST__ = setImageDataList;
+};
