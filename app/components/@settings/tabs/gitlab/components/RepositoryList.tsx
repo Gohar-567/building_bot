@@ -184,3 +184,19 @@ interface RepositoryListProps {
                   </span>
                   <Button
                     onClick={() => setCurrentPage((prev) => Math.min(totalPages, prev + 1))}
+        repo.path_with_namespace.toLowerCase().includes(searchQuery.toLowerCase()) ||
+        (repo.description && repo.description.toLowerCase().includes(searchQuery.toLowerCase())),
+    );
+
+    setIsSearching(false);
+
+    return filtered;
+  }, [repositories, searchQuery]);
+
+  const totalPages = Math.ceil(filteredRepositories.length / MAX_REPOS_PER_PAGE);
+  const startIndex = (currentPage - 1) * MAX_REPOS_PER_PAGE;
+  const endIndex = startIndex + MAX_REPOS_PER_PAGE;
+  const currentRepositories = filteredRepositories.slice(startIndex, endIndex);
+
+  const handleSearch = (query: string) => {
+    setSearchQuery(query);
