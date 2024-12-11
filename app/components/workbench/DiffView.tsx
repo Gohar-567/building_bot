@@ -879,3 +879,16 @@ const changeColorStyles = {
               i++;
             }
 
+                            lang: language,
+                            theme: theme === 'dark' ? 'github-dark' : 'github-light',
+                          })
+                          .replace(/<\/?pre[^>]*>/g, '')
+                          .replace(/<\/?code[^>]*>/g, '')
+                      : line,
+                  }}
+                />
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
