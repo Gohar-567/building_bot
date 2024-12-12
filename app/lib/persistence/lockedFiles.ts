@@ -587,3 +587,22 @@ export function batchUnlockItems(chatId: string, paths: string[]): void {
   logger.info(`Added locked ${isFolder ? 'folder' : 'file'}: ${path} for chat: ${chatId}`);
 }
 
+export function removeLockedFile(chatId: string, filePath: string): void {
+  removeLockedItem(chatId, filePath);
+}
+
+/**
+ * Remove a folder from the locked items list
+ */
+export function removeLockedFolder(chatId: string, folderPath: string): void {
+  removeLockedItem(chatId, folderPath);
+}
+
+/**
+ * Check if a path is directly locked (not considering parent folders)
+ * @param chatId The chat ID to check locks for
+ * @param path The path to check
+ * @returns Object with locked status, lock mode, and whether it's a folder lock
+ */
+export function isPathDirectlyLocked(chatId: string, path: string): { locked: boolean; isFolder?: boolean } {
+  // Ensure cache is initialized
