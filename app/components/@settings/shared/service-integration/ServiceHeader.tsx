@@ -84,3 +84,20 @@ export const ServiceHeader = memo(
   }: ServiceHeaderProps) => {
     return (
       <>
+        <motion.div
+          className="flex items-center justify-between gap-2"
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ delay }}
+        >
+          <div className="flex items-center gap-2">
+            <Icon className="w-5 h-5" />
+            <h2 className="text-lg font-medium text-bolt-elements-textPrimary dark:text-bolt-elements-textPrimary">
+              {title}
+            </h2>
+          </div>
+          <div className="flex items-center gap-2">
+            {additionalInfo}
+            {onTestConnection && (
+              <Button
+                onClick={onTestConnection}
