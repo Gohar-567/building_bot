@@ -933,3 +933,22 @@ export const ModelSelector = ({
                 '[&::-webkit-scrollbar-thumb]:hover:bg-bolt-elements-borderColorHover',
                 '[&::-webkit-scrollbar-thumb]:rounded-full',
                 '[&::-webkit-scrollbar-track]:bg-bolt-elements-background-depth-2',
+                      : localProviderStatus[provider.name] === 'disconnected'
+                        ? 'bg-red-400'
+                        : 'bg-bolt-elements-textTertiary',
+                  )}
+                  title={
+                    localProviderStatus[provider.name] === 'connected'
+                      ? `${provider.name} is running`
+                      : localProviderStatus[provider.name] === 'disconnected'
+                        ? `${provider.name} is not reachable`
+                        : 'Checking...'
+                  }
+                />
+              )}
+              {provider?.name || 'Select provider'}
+            </div>
+            <div
+              className={classNames(
+                'i-ph:caret-down w-4 h-4 text-bolt-elements-textSecondary opacity-75',
+                isProviderDropdownOpen ? 'rotate-180' : undefined,
