@@ -235,3 +235,15 @@ export async function fetchVercelStats(token: string) {
     console.log('Fetching Vercel stats');
     await fetchVercelStats(envToken);
 
+    // If we have a stored connection but no user and no token, clear it and use env token
+    if (!parsed.user && !parsed.token && envToken) {
+      console.log('Vercel store: Clearing incomplete saved connection, using env token');
+
+      if (typeof window !== 'undefined') {
+        localStorage.removeItem('vercel_connection');
+      }
+
+      initialConnection = {
+        user: null,
+        token: envToken,
+        stats: undefined,
