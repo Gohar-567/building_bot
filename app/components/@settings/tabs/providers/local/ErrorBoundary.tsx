@@ -82,3 +82,16 @@ export default class ErrorBoundary extends Component<Props, State> {
           <AlertCircle className="w-12 h-12 mx-auto text-red-500 mb-4" />
           <h3 className="text-lg font-medium text-red-500 mb-2">Something went wrong</h3>
           <p className="text-sm text-red-400 mb-4">There was an error loading the local providers section.</p>
+              <summary className="cursor-pointer text-sm text-red-400 hover:text-red-300">Error Details</summary>
+              <pre className="mt-2 p-2 bg-red-500/10 rounded text-xs text-red-300 overflow-auto">
+                {this.state.error.stack}
+              </pre>
+            </details>
+          )}
+        </div>
+      );
+    }
+
+    return this.props.children;
+  }
+}
