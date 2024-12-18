@@ -1045,3 +1045,20 @@ export const workbenchStore = new WorkbenchStore();
                     repo: repo.name,
                     content: Buffer.from(dirent.content).toString('base64'),
                     encoding: 'base64',
+      const authToken = token || Cookies.get(isGitHub ? 'githubToken' : 'gitlabToken');
+      const owner = username || Cookies.get(isGitHub ? 'githubUsername' : 'gitlabUsername');
+
+      if (!authToken || !owner) {
+        throw new Error(`${provider} token or username is not set in cookies or provided.`);
+      }
+
+      const files = this.files.get();
+
+      if (!files || Object.keys(files).length === 0) {
+        throw new Error('No files found to push');
+      }
+
+      if (isGitHub) {
+        // Initialize Octokit with the auth token
+        const octokit = new Octokit({ auth: authToken });
+
