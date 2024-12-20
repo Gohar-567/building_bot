@@ -498,3 +498,23 @@ bolt.diy provides comprehensive Git and GitHub integration:
         - Use Gemini for fast prototyping
         - Use local models for privacy/offline development
         - Always test with your specific use case
+# Frequently Asked Questions (FAQ)
+
+## Models and Setup
+
+??? question "What are the best models for bolt.diy?"
+For the best experience with bolt.diy, we recommend using the following models from our 19 supported providers:
+
+    **Top Recommended Models:**
+    - **Claude 3.5 Sonnet** (Anthropic): Best overall coder, excellent for complex applications
+    - **GPT-4o** (OpenAI): Strong alternative with great performance across all use cases
+    - **Claude 4 Opus** (Anthropic): Latest flagship model with enhanced capabilities
+    - **Gemini 2.0 Flash** (Google): Exceptional speed for rapid development
+    - **DeepSeekCoder V3** (DeepSeek): Best open-source model for coding tasks
+
+    **Self-Hosting Options:**
+    - **DeepSeekCoder V2 236b**: Powerful self-hosted option
+    - **Qwen 2.5 Coder 32b**: Best for moderate hardware requirements
+    - **Ollama models**: Local inference with various model sizes
+
+    **Latest Specialized Models:**
