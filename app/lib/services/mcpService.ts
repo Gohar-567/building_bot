@@ -556,3 +556,23 @@ export const mcpServerConfigSchema = z.union([
     if (config.type === 'stdio' && !hasStdioField) {
       throw new Error(`missing "command" field.`);
     }
+        try {
+          const tools = await client.tools();
+
+          this._registerTools(serverName, tools);
+
+          this._mcpToolsPerServer[serverName] = {
+            status: 'available',
+            client,
+            tools,
+            config,
+          };
+        } catch (error) {
+          logger.error(`Failed to get tools from server ${serverName}:`, error);
+          this._mcpToolsPerServer[serverName] = {
+            status: 'unavailable',
+            error: 'could not retrieve tools from server',
+            client,
+            config,
+          };
+        }
