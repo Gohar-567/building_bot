@@ -262,3 +262,16 @@ export function useGitHubConnection(): UseGitHubConnectionReturn {
           Authorization: `${tokenType === 'classic' ? 'token' : 'Bearer'} ${token}`,
           'User-Agent': 'Bolt.diy',
         },
+import { useState, useEffect, useCallback } from 'react';
+import { useStore } from '@nanostores/react';
+import { toast } from 'react-toastify';
+import Cookies from 'js-cookie';
+import type { GitHubUserResponse, GitHubConnection } from '~/types/GitHub';
+import { useGitHubAPI } from './useGitHubAPI';
+import { githubConnection, isConnecting, updateGitHubConnection } from '~/lib/stores/github';
+
+export interface ConnectionState {
+  isConnected: boolean;
+  isLoading: boolean;
+  isConnecting: boolean;
+  connection: GitHubConnection | null;
