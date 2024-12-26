@@ -576,3 +576,17 @@ export const mcpServerConfigSchema = z.union([
             config,
           };
         }
+    } else {
+      return await this._createStreamableHTTPClient(serverName, serverConfig as StreamableHTTPServerConfig);
+    }
+  }
+
+  private async _createClients() {
+    await this._closeClients();
+
+    const createClientPromises = Object.entries(this._config?.mcpServers || []).map(async ([serverName, config]) => {
+      let client: MCPClient | null = null;
+
+      try {
+        client = await this._createMCPClient(serverName, config);
+
