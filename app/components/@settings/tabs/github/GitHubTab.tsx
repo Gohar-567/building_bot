@@ -344,3 +344,22 @@ export default function GitHubTab() {
   const {
     stats,
     isLoading: isStatsLoading,
+        <div className="flex items-center gap-2">
+          <GithubLogo />
+          <h2 className="text-lg font-medium text-bolt-elements-textPrimary">GitHub Integration</h2>
+        </div>
+        <LoadingState message="Checking GitHub connection..." />
+      </div>
+    );
+  }
+
+  // Error state for connection issues
+  if (error && !connection) {
+    return (
+      <div className="space-y-6">
+        <div className="flex items-center gap-2">
+          <GithubLogo />
+          <h2 className="text-lg font-medium text-bolt-elements-textPrimary">GitHub Integration</h2>
+        </div>
+        <ErrorState
+          title="Connection Error"
