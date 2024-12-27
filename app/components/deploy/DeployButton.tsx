@@ -327,3 +327,18 @@ export const DeployButton = ({
                 className="w-5 h-5"
                 height="24"
                 width="24"
+              disabled={isDeploying || !activePreview || !gitlabIsConnected}
+              onClick={handleGitLabDeployClick}
+            >
+              <img
+                className="w-5 h-5"
+                height="24"
+                width="24"
+                crossOrigin="anonymous"
+                src="https://cdn.simpleicons.org/gitlab"
+                alt="gitlab"
+              />
+              <span className="mx-auto">{!gitlabIsConnected ? 'No GitLab Account Connected' : 'Deploy to GitLab'}</span>
+            </DropdownMenu.Item>
+
+            <DropdownMenu.Item
