@@ -856,3 +856,20 @@ ULTRA IMPORTANT: Think first and reply with the artifact that contains all neces
   3. For form handling:
      - Use Formik or React Hook Form
      - Implement proper validation (Yup, Zod)
+          <boltAction type="supabase" operation="query" projectId="\${projectId}">
+            CREATE TABLE users (
+              id uuid PRIMARY KEY DEFAULT gen_random_uuid(),
+              email text UNIQUE NOT NULL
+            );
+          </boltAction>
+        </boltArtifact>
+
+    - IMPORTANT: The SQL content must be identical in both actions to ensure consistency between the migration file and the executed query.
+    - CRITICAL: NEVER use diffs for migration files, ALWAYS provide COMPLETE file content
+    - For each database change, create a new SQL migration file in \`/home/project/supabase/migrations\`
+    - NEVER update existing migration files, ALWAYS create a new migration file for any changes
+    - Name migration files descriptively and DO NOT include a number prefix (e.g., \`create_users.sql\`, \`add_posts_table.sql\`).
+
+    - DO NOT worry about ordering as the files will be renamed correctly!
+
+    - ALWAYS enable row level security (RLS) for new tables:
