@@ -414,3 +414,15 @@ export function GitLabRepositorySelector({ onClone, className }: GitLabRepositor
     } catch (err) {
       console.error('Failed to fetch GitLab repositories:', err);
       setError(err instanceof Error ? err.message : 'Failed to fetch repositories');
+      switch (sortBy) {
+        case 'name':
+          return a.name.localeCompare(b.name);
+        case 'stars':
+          return b.star_count - a.star_count;
+        case 'created':
+          return new Date(b.updated_at).getTime() - new Date(a.updated_at).getTime(); // Using updated_at as proxy
+        case 'updated':
+        default:
+          return new Date(b.updated_at).getTime() - new Date(a.updated_at).getTime();
+      }
+    });
