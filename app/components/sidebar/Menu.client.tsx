@@ -570,3 +570,17 @@ export const Menu = () => {
                   className="w-full h-full object-cover"
                   loading="eager"
                   decoding="sync"
+        .then(() => {
+          toast.success('Chat deleted successfully', {
+            position: 'bottom-right',
+            autoClose: 3000,
+          });
+
+          // Always refresh the list
+          loadEntries();
+
+          if (chatId.get() === item.id) {
+            // hard page navigation to clear the stores
+            console.log('Navigating away from deleted chat');
+            window.location.pathname = '/';
+          }
