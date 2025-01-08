@@ -20461,3 +20461,21 @@ snapshots:
       '@ai-sdk/provider-utils': 1.0.2(zod@3.25.76)
       zod: 3.25.76
 
+      once: 1.4.0
+
+  pumpify@1.5.1:
+    dependencies:
+      duplexify: 3.7.1
+      inherits: 2.0.4
+      pump: 2.0.1
+
+  punycode@1.4.1: {}
+
+  punycode@2.3.1: {}
+
+  qrcode-generator@1.5.2: {}
+
+  qs@6.13.0:
+    dependencies:
+      side-channel: 1.1.0
+
