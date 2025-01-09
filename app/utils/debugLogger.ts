@@ -1418,3 +1418,17 @@ export function captureUserAction(action: string, target?: string, data?: any): 
 
       return 'unknown';
     } catch {
+    `Workbench View: ${data.appInfo.workbenchView}`,
+    `Active Preview: ${data.appInfo.hasActivePreview ? 'Yes' : 'No'}`,
+    `Unsaved Files: ${data.appInfo.unsavedFiles}`,
+    '',
+    '=== GIT INFORMATION ===',
+    data.appInfo.gitInfo
+      ? [
+          `Branch: ${data.appInfo.gitInfo.branch}`,
+          `Commit: ${data.appInfo.gitInfo.commit.substring(0, 8)}`,
+          `Working Directory: ${data.appInfo.gitInfo.isDirty ? 'Dirty' : 'Clean'}`,
+          data.appInfo.gitInfo.remoteUrl ? `Remote: ${data.appInfo.gitInfo.remoteUrl}` : '',
+          data.appInfo.gitInfo.lastCommit
+            ? `Last Commit: ${data.appInfo.gitInfo.lastCommit.message.substring(0, 50)}...`
+            : '',
