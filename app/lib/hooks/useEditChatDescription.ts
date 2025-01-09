@@ -176,3 +176,6 @@ export function useEditChatDescription({
   }, [initialDescription]);
 
   const toggleEditMode = useCallback(() => setEditing((prev) => !prev), []);
+    toggleEditMode,
+  };
+}
