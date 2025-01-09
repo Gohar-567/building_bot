@@ -338,3 +338,15 @@ export async function streamText(props: {
   // 3. Final fallback to MAX_TOKENS, but cap at reasonable limit for safety
   return Math.min(MAX_TOKENS, 16384);
 }
+    credentials?: {
+      anonKey?: string;
+      supabaseUrl?: string;
+    };
+  };
+}
+
+const logger = createScopedLogger('stream-text');
+
+function getCompletionTokenLimit(modelDetails: any): number {
+  // 1. If model specifies completion tokens, use that
+  if (modelDetails.maxCompletionTokens && modelDetails.maxCompletionTokens > 0) {
