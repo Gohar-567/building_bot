@@ -754,3 +754,19 @@ export const ChatImpl = memo(
           provider: provider.name,
           type: 'unknown' as const,
           retryDelay: 0,
+
+        setUploadedFiles([]);
+        setImageDataList([]);
+
+        resetEnhancer();
+
+        textareaRef.current?.blur();
+
+        return;
+      }
+
+      if (error != null) {
+        setMessages(messages.slice(0, -1));
+      }
+
+      const modifiedFiles = workbenchStore.getModifiedFiles();
