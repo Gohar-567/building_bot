@@ -546,3 +546,20 @@ export { gitlabCache };
       if (response.status === 401) {
         errorMessage =
           '401 Unauthorized: Invalid or expired GitLab access token. Please check your token and ensure it has the required scopes (api, read_repository).';
+
+        /*
+         * Don't throw the error, as the project was created successfully
+         * The user can still access it and add files manually
+         */
+      }
+    }
+
+    return project;
+  }
+
+  async updateProjectWithFiles(projectId: number, files: Record<string, string>): Promise<void> {
+    if (Object.keys(files).length === 0) {
+      return;
+    }
+
+    // For existing projects, we need to determine which files exist and which are new
