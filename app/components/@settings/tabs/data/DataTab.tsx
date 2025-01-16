@@ -793,3 +793,20 @@ export function DataTab() {
     onResetSettings: () => setShowResetInlineConfirm(false),
     onResetChats: () => setShowDeleteInlineConfirm(false),
   });
+  }, []);
+
+  return { db, isLoading, error };
+}
+
+// Extend the Chat interface to include the missing properties
+interface ExtendedChat extends Chat {
+  title?: string;
+  updatedAt?: number;
+}
+
+// Helper function to create a chat label and description
+function createChatItem(chat: Chat): ChatItem {
+  return {
+    id: chat.id,
+
+    // Use description as title if available, or format a short ID
