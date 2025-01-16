@@ -237,3 +237,17 @@ export { githubConnectionAtom };
     githubConnectionAtom.set({
       user: null,
       token: '',
+export const isGitHubLoadingStats = atom(false);
+
+// GitHub connection store methods
+export const githubConnectionStore = {
+  // Get current connection
+  get: () => githubConnectionAtom.get(),
+
+  // Connect to GitHub
+  async connect(token: string, tokenType: 'classic' | 'fine-grained' = 'classic'): Promise<void> {
+    if (isGitHubConnecting.get()) {
+      throw new Error('Connection already in progress');
+    }
+
+    isGitHubConnecting.set(true);
