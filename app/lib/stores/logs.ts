@@ -658,3 +658,17 @@ export const logStore = new LogStore();
   getFilteredLogs(level?: LogEntry['level'], category?: LogEntry['category'], searchQuery?: string) {
     return this.getLogs().filter((log) => {
       const matchesLevel = !level || level === 'debug' || log.level === level;
+
+  logProviderAction(provider: string, action: string, success: boolean, details?: any) {
+    return this._addLog(
+      `Provider ${provider}: ${action} - ${success ? 'Success' : 'Failed'}`,
+      success ? 'info' : 'error',
+      'provider',
+      { provider, action, success, ...details },
+      {
+        component: 'providers',
+        action: 'provider_action',
+      },
+    );
+  }
+
