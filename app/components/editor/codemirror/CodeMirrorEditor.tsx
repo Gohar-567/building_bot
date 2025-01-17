@@ -663,3 +663,15 @@ const editableTooltipField = StateField.define<readonly Tooltip[]>({
     for (const effect of transaction.effects) {
       if (effect.is(readOnlyTooltipStateEffect) && effect.value) {
         return getReadOnlyTooltip(transaction.state);
+      }
+
+      view.scrollDOM.scrollTo(newLeft, newTop);
+    });
+  });
+}
+
+function getReadOnlyTooltip(state: EditorState) {
+  if (!state.readOnly) {
+    return [];
+  }
+
