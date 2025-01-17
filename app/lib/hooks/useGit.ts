@@ -497,3 +497,16 @@ const pathUtils = {
           ref: branch,
           corsProxy: '/api/git-proxy',
           headers,
+      setReady(true);
+    });
+  }, []);
+
+  const gitClone = useCallback(
+    async (url: string, retryCount = 0) => {
+      if (!webcontainer || !fs || !ready) {
+        throw new Error('Webcontainer not initialized. Please try again later.');
+      }
+
+      fileData.current = {};
+
+      let branch: string | undefined;
