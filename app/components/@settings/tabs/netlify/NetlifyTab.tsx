@@ -1490,3 +1490,19 @@ export default function NetlifyTab() {
                     Get your token
                     <div className="i-ph:arrow-square-out w-4 h-4" />
                   </a>
+                              {site.custom_domain && (
+                                <div className="flex items-center gap-1">
+                                  <div className="i-ph:globe w-3 h-3 text-bolt-elements-item-contentAccent dark:text-bolt-elements-item-contentAccent" />
+                                  <span>Custom Domain</span>
+                                </div>
+                              )}
+                              {site.branch && (
+                                <div className="flex items-center gap-1">
+                                  <div className="i-ph:code w-3 h-3 text-bolt-elements-item-contentAccent dark:text-bolt-elements-item-contentAccent" />
+                                  <span>{site.branch}</span>
+                                </div>
+                              )}
+                            </div>
+                          </div>
+
+                          {activeSiteIndex === index && (
