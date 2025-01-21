@@ -406,3 +406,20 @@ export function FileIcon({ filename, size = 'md', className }: FileIconProps) {
 
     if (filename.startsWith('Dockerfile')) {
       return 'i-ph:file-code';
+    }
+
+    if (['env', 'env.local', 'env.development', 'env.production'].includes(extension)) {
+      return 'text-green-500';
+    }
+
+    // Document files
+    if (['pdf'].includes(extension)) {
+      return 'text-red-500';
+    }
+
+    if (['doc', 'docx'].includes(extension)) {
+      return 'text-blue-600';
+    }
+
+    if (['xls', 'xlsx'].includes(extension)) {
+      return 'text-green-600';
