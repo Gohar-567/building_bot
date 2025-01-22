@@ -1005,3 +1005,21 @@ export default function VercelTab() {
                 </div>
               </div>
 
+                        label: 'Healthy',
+                        value: healthyProjects,
+                        icon: 'i-ph:check-circle',
+                        color: 'text-green-500',
+                        bgColor: 'bg-green-100 dark:bg-green-900/20',
+                        textColor: 'text-green-800 dark:text-green-400',
+                      },
+                      {
+                        label: 'Custom Domain',
+                        value: withCustomDomain,
+                        icon: 'i-ph:globe',
+                        color: 'text-blue-500',
+                        bgColor: 'bg-blue-100 dark:bg-blue-900/20',
+                        textColor: 'text-blue-800 dark:text-blue-400',
+                      },
+                      {
+                        label: 'Building',
+                        value: buildingProjects,
