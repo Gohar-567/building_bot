@@ -518,3 +518,19 @@ For the best experience with bolt.diy, we recommend using the following models f
     - **Ollama models**: Local inference with various model sizes
 
     **Latest Specialized Models:**
+    2. Add MCP server configurations
+    3. Configure server endpoints and authentication
+    4. Enable/disable servers as needed
+
+    **Available MCP Capabilities:**
+    - Database connections and queries
+    - File system operations
+    - API integrations
+    - Custom business logic tools
+
+    The MCP integration allows the AI to interact with external services and data sources during conversations.
+
+??? question "How do I deploy my bolt.diy projects?"
+bolt.diy supports one-click deployment to multiple platforms:
+
+    **Supported Platforms:**
