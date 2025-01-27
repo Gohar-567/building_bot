@@ -1506,3 +1506,21 @@ export default function NetlifyTab() {
                           </div>
 
                           {activeSiteIndex === index && (
+          </CollapsibleTrigger>
+          <CollapsibleContent className="overflow-hidden">
+            <div className="space-y-4 mt-4">
+              {/* Netlify Overview Dashboard */}
+              <div className="mb-6 p-4 bg-bolt-elements-background-depth-1 rounded-lg border border-bolt-elements-borderColor">
+                <h4 className="text-sm font-medium text-bolt-elements-textPrimary mb-3">Netlify Overview</h4>
+                <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
+                  <div className="text-center">
+                    <div className="text-2xl font-bold text-bolt-elements-textPrimary">
+                      {connection.stats.totalSites}
+                    </div>
+                    <div className="text-xs text-bolt-elements-textSecondary">Total Sites</div>
+                  </div>
+                  <div className="text-center">
+                    <div className="text-2xl font-bold text-bolt-elements-textPrimary">
+                      {connection.stats.totalDeploys || deploymentCount}
+                    </div>
+                    <div className="text-xs text-bolt-elements-textSecondary">Total Deployments</div>
