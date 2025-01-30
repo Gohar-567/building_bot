@@ -204,3 +204,15 @@ export function GitLabAuthDialog({ isOpen, onClose }: GitLabAuthDialogProps) {
               className="bg-white dark:bg-bolt-elements-background-depth-1 rounded-lg p-6 border border-bolt-elements-borderColor dark:border-bolt-elements-borderColor-dark shadow-xl"
               aria-describedby="gitlab-auth-description"
             >
+                      rel="noopener noreferrer"
+                      className="text-orange-500 hover:text-orange-600 hover:underline inline-flex items-center gap-1"
+                    >
+                      Get your token
+                      <div className="i-ph:arrow-square-out w-3 h-3" />
+                    </a>
+                    <span className="mx-2">•</span>
+                    <span>Required scopes: api, read_repository</span>
+                  </div>
+                </div>
+
+                {error && (
