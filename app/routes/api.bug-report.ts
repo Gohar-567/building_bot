@@ -326,3 +326,17 @@ const bugReportSchema = z.object({
     .min(10, 'Description must be at least 10 characters')
     .max(2000, 'Description must be 2000 characters or less'),
   stepsToReproduce: z.string().max(1000, 'Steps to reproduce must be 1000 characters or less').optional(),
+
+    body += '\n';
+  }
+
+  if (data.contactEmail) {
+    body += `**Contact:** ${data.contactEmail}\n\n`;
+  }
+
+  body += '---\n*Submitted via bolt.diy bug report feature*';
+
+  return body;
+}
+
+export async function action({ request, context }: ActionFunctionArgs) {
