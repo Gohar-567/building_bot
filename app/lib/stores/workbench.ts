@@ -1062,3 +1062,23 @@ export const workbenchStore = new WorkbenchStore();
         // Initialize Octokit with the auth token
         const octokit = new Octokit({ auth: authToken });
 
+              break;
+            }
+          }
+
+          this.setSelectedFile(nextFile);
+        }
+      }
+
+      return success;
+    } catch (error) {
+      console.error('Failed to delete folder:', error);
+      throw error;
+    }
+  }
+
+  abortAllActions() {
+    // TODO: what do we wanna do and how do we wanna recover from this?
+  }
+
+  setReloadedMessages(messages: string[]) {
