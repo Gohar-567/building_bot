@@ -1209,3 +1209,17 @@ export function GitHubDeploymentDialog({ isOpen, onClose, projectName, files }: 
         // For both new and existing repos, get the repository info
         const sanitizedRepoName = sanitizeRepoName(repoName);
         const { data: repo } = await octokit.repos.get({
+          }
+
+          return;
+        }
+
+        try {
+          const repos = (await response.json()) as GitHubRepoInfo[];
+          allRepos = allRepos.concat(repos);
+
+          if (repos.length < 100) {
+            hasMore = false;
+          } else {
+            page += 1;
+          }
