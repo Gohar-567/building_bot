@@ -144,3 +144,8 @@ export function SearchResultItem({
         </div>
       )}
 
+        </div>
+      )}
+    </motion.div>
+  );
+}
