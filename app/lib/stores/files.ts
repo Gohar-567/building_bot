@@ -1138,3 +1138,16 @@ function convertToBuffer(view: Uint8Array): Buffer {
     if (typeof window !== 'undefined') {
       let lastChatId = getCurrentChatId();
 
+    if (this.#deletedPaths.size === 0) {
+      return;
+    }
+
+    const currentFiles = this.files.get();
+    const pathsToDelete = new Set<string>();
+
+    // Precompute prefixes for efficient checking
+    const deletedPrefixes = [...this.#deletedPaths].map((p) => p + '/');
+
+    // Iterate through all current files/folders once
+    for (const [path, dirent] of Object.entries(currentFiles)) {
+      // Skip if dirent is already undefined (shouldn't happen often but good practice)
