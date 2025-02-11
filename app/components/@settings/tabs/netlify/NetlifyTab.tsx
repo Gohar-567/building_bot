@@ -1544,3 +1544,19 @@ export default function NetlifyTab() {
                     'hover:bg-red-600',
                   )}
                 >
+    {
+      name: 'Manage Environment',
+      icon: 'i-ph:gear',
+      action: async (siteId: string) => {
+        try {
+          setIsActionLoading(true);
+
+          // Get site info first to check account type
+          const siteResponse = await fetch(`https://api.netlify.com/api/v1/sites/${siteId}`, {
+            headers: {
+              Authorization: `Bearer ${connection.token}`,
+            },
+          });
+
+          if (!siteResponse.ok) {
+            throw new Error('Failed to get site details');
