@@ -1151,3 +1151,18 @@ function convertToBuffer(view: Uint8Array): Buffer {
     // Iterate through all current files/folders once
     for (const [path, dirent] of Object.entries(currentFiles)) {
       // Skip if dirent is already undefined (shouldn't happen often but good practice)
+
+  /**
+   * Get any file or folder from the file system
+   * @param path Path to the file or folder
+   * @returns The file or folder, or undefined if it doesn't exist
+   */
+  getFileOrFolder(path: string) {
+    return this.files.get()[path];
+  }
+
+  getFileModifications() {
+    return computeFileModifications(this.files.get(), this.#modifiedFiles);
+  }
+  getModifiedFiles() {
+    let modifiedFiles: { [path: string]: File } | undefined = undefined;
