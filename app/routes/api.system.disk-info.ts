@@ -354,3 +354,21 @@ export const loader: LoaderFunction = async ({ request: _request }) => {
           available: 0,
           percentage: 0,
           mountpoint: '/',
+            used: 0,
+            available: 0,
+            percentage: 0,
+            mountpoint: '/',
+            timestamp: new Date().toISOString(),
+            error: error instanceof Error ? error.message : 'Unknown error',
+          },
+        ];
+      }
+    } else if (platform === 'win32') {
+      // Windows - use PowerShell to get disk information
+      try {
+        const output = execSync(
+          'powershell "Get-PSDrive -PSProvider FileSystem | Select-Object Name, Used, Free, @{Name=\'Size\';Expression={$_.Used + $_.Free}} | ConvertTo-Json"',
+          { encoding: 'utf-8' },
+        )
+          .toString()
+          .trim();
