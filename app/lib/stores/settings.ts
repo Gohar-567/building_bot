@@ -466,3 +466,16 @@ export const shortcutsStore = map<Shortcuts>({
   toggleTheme: {
     key: 'd',
     metaKey: true,
+  EVENT_LOGS: 'isEventLogsEnabled',
+  PROMPT_ID: 'promptId',
+  DEVELOPER_MODE: 'isDeveloperMode',
+} as const;
+
+// Initialize settings from localStorage or defaults
+const getInitialSettings = () => {
+  const getStoredBoolean = (key: string, defaultValue: boolean): boolean => {
+    if (!isBrowser) {
+      return defaultValue;
+    }
+
+    const stored = localStorage.getItem(key);
