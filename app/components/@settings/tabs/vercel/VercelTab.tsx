@@ -1023,3 +1023,9 @@ export default function VercelTab() {
                       {
                         label: 'Building',
                         value: buildingProjects,
+          )}
+        </div>
+      </motion.div>
+    </div>
+  );
+}
