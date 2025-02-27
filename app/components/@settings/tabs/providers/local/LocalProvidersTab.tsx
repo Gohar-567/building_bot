@@ -651,3 +651,17 @@ export default function LocalProvidersTab() {
                           <a
                             href="https://ollama.com/library"
                             target="_blank"
+import type { OllamaModel, LMStudioModel } from './types';
+import { Cpu, Server, BookOpen, Activity, PackageOpen, Monitor, Loader2, RotateCw, ExternalLink } from 'lucide-react';
+
+// Type definitions
+type ViewMode = 'dashboard' | 'guide' | 'status';
+
+export default function LocalProvidersTab() {
+  const { providers, updateProviderSettings } = useSettings();
+  const [viewMode, setViewMode] = useState<ViewMode>('dashboard');
+  const [editingProvider, setEditingProvider] = useState<string | null>(null);
+  const [ollamaModels, setOllamaModels] = useState<OllamaModel[]>([]);
+  const [lmStudioModels, setLMStudioModels] = useState<LMStudioModel[]>([]);
+  const [isLoadingModels, setIsLoadingModels] = useState(false);
+  const [isLoadingLMStudioModels, setIsLoadingLMStudioModels] = useState(false);
