@@ -354,3 +354,20 @@ import { GitHubRepositorySelector } from '~/components/@settings/tabs/github/com
                     Import GitHub Repository
                   </h3>
                   <p className="text-sm text-bolt-elements-textSecondary dark:text-bolt-elements-textSecondary">
+  '**/yarn-debug.log*',
+  '**/yarn-error.log*',
+
+  // Include this so npm install runs much faster '**/*lock.json',
+  '**/*lock.yaml',
+];
+
+const ig = ignore().add(IGNORE_PATTERNS);
+
+const MAX_FILE_SIZE = 100 * 1024; // 100KB limit per file
+const MAX_TOTAL_SIZE = 500 * 1024; // 500KB total limit
+
+interface GitCloneButtonProps {
+  className?: string;
+  importChat?: (description: string, messages: Message[], metadata?: IChatMetadata) => Promise<void>;
+}
+
