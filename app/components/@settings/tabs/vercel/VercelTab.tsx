@@ -1029,3 +1029,22 @@ export default function VercelTab() {
     </div>
   );
 }
+        action: async (projectId: string) => {
+          window.open(`https://vercel.com/dashboard/${projectId}/settings`, '_blank');
+        },
+      },
+      {
+        name: 'View Logs',
+        icon: 'i-ph:scroll',
+        action: async (projectId: string) => {
+          window.open(`https://vercel.com/dashboard/${projectId}/logs`, '_blank');
+        },
+      },
+      {
+        name: 'Delete Project',
+        icon: 'i-ph:trash',
+        action: async (projectId: string) => {
+          try {
+            const response = await fetch(`https://api.vercel.com/v1/projects/${projectId}`, {
+              method: 'DELETE',
+              headers: {
