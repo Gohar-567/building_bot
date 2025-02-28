@@ -573,3 +573,19 @@ export const Dialog = memo(({ children, className, showCloseButton = true, onClo
       <RadixDialog.Overlay asChild>
         <motion.div
           className={classNames('fixed inset-0 z-[9999] bg-black/70 dark:bg-black/80 backdrop-blur-sm')}
+          'flex items-start space-x-3 p-2 rounded-md transition-colors',
+          selectedItems.includes(item.id)
+            ? 'bg-bolt-elements-item-backgroundAccent'
+            : 'bg-bolt-elements-bg-depth-2 hover:bg-bolt-elements-item-backgroundActive',
+        )}
+        style={{
+          ...style,
+          width: '100%',
+          boxSizing: 'border-box',
+        }}
+      >
+        <Checkbox
+          id={`item-${item.id}`}
+          checked={selectedItems.includes(item.id)}
+          onCheckedChange={() => handleToggleItem(item.id)}
+        />
