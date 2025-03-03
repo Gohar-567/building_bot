@@ -286,3 +286,6 @@ export function BranchSelector({
                       className="w-full px-3 py-2 rounded-lg bg-bolt-elements-background-depth-1 border border-bolt-elements-borderColor text-bolt-elements-textPrimary placeholder-bolt-elements-textTertiary focus:outline-none focus:ring-1 focus:ring-bolt-elements-borderColorActive"
                     />
                   </div>
+    </AnimatePresence>
+  );
+}
