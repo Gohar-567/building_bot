@@ -270,3 +270,21 @@ export function useGitLabConnection(): UseGitLabConnectionReturn {
        * const updatedConnection: GitLabConnection = {
        *   ...connection,
        *   user: userData,
+       * };
+       */
+
+      gitlabConnectionStore.setGitLabUrl(baseUrl);
+      gitlabConnectionStore.setToken(connection.token);
+    } catch (error) {
+      console.error('Error refreshing connection data:', error);
+    }
+  }, []);
+
+  const connect = useCallback(async (token: string, gitlabUrl = 'https://gitlab.com') => {
+    if (!token.trim()) {
+      setError('Token is required');
+      return;
+    }
+
+    setIsConnecting(true);
+    setError(null);
