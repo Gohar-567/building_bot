@@ -1223,3 +1223,23 @@ export function GitHubDeploymentDialog({ isOpen, onClose, projectName, files }: 
           } else {
             page += 1;
           }
+
+        if (!response.ok) {
+          let errorData: { message?: string } = {};
+
+          try {
+            errorData = await response.json();
+          } catch {
+            errorData = { message: 'Could not parse error response' };
+          }
+
+          if (response.status === 401) {
+            toast.error('GitHub token expired. Please reconnect your account.');
+
+            // Clear invalid token
+            const connection = getLocalStorage('github_connection');
+
+            if (connection) {
+              localStorage.removeItem('github_connection');
+              setUser(null);
+            }
