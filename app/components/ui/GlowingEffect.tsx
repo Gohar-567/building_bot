@@ -236,3 +236,22 @@ export { GlowingEffect };
       <>
         <div
           className={classNames(
+            'pointer-events-none absolute -inset-px hidden rounded-[inherit] border opacity-0 transition-opacity',
+            glow && 'opacity-100',
+            variant === 'white' && 'border-white',
+            disabled && '!block',
+          )}
+        />
+        <div
+          ref={containerRef}
+          style={
+            {
+              '--blur': `${blur}px`,
+              '--spread': spread,
+              '--start': '0',
+              '--active': '0',
+              '--glowingeffect-border-width': `${borderWidth}px`,
+              '--repeating-conic-gradient-times': '5',
+              '--gradient':
+                variant === 'white'
+                  ? `repeating-conic-gradient(
