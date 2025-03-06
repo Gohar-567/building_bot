@@ -891,3 +891,15 @@ export class ImportExportService {
      */
     const template = {
       Anthropic: '',
+      const chats = await getAllChats(db);
+
+      const deletePromises = chats.map((chat) => deleteChat(db, chat.id));
+      await Promise.all(deletePromises);
+    }
+
+    // 4. Clear any chat snapshots
+    const snapshotKeys = Object.keys(localStorage).filter((key) => key.startsWith('snapshot:'));
+    snapshotKeys.forEach((key) => {
+      try {
+        localStorage.removeItem(key);
+      } catch (err) {
