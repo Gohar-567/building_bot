@@ -173,3 +173,19 @@ export const action = withSecurity(vercelUserAction, {
         }>;
       };
 
+      user: {
+        id: string;
+        name: string | null;
+        email: string;
+        avatar: string | null;
+        username: string;
+      };
+    };
+
+    return json({
+      id: userData.user.id,
+      name: userData.user.name,
+      email: userData.user.email,
+      avatar: userData.user.avatar,
+      username: userData.user.username,
+    });
