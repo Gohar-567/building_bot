@@ -20683,3 +20683,17 @@ snapshots:
   cookie@0.7.1: {}
 
   cookie@0.7.2: {}
+    dependencies:
+      brace-expansion: 2.0.2
+
+  minimatch@9.0.5:
+    dependencies:
+      brace-expansion: 2.0.2
+
+  minimist@1.2.8: {}
+
+  minimisted@2.0.1:
+    dependencies:
+      minimist: 1.2.8
+
+  minipass-collect@1.0.2:
