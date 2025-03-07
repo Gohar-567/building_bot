@@ -859,3 +859,23 @@ export class ActionRunner {
 
               this.#updateAction(actionId, { status: 'failed', error: 'Action failed' });
               logger.error(`[${action.type}]:Action failed\n\n`, err);
+    if (action.type !== 'start') {
+      unreachable('Expected shell action');
+    }
+
+    if (!this.#shellTerminal) {
+      unreachable('Shell terminal not found');
+    }
+
+    const shell = this.#shellTerminal();
+    await shell.ready();
+
+    if (!shell || !shell.terminal || !shell.process) {
+      unreachable('Shell terminal not found');
+    }
+
+    const resp = await shell.executeCommand(this.runnerId.get(), action.content, () => {
+      logger.debug(`[${action.type}]:Aborting Action\n\n`, action);
+      action.abort();
+    });
+    logger.debug(`${action.type} Shell Response: [exit code:${resp?.exitCode}]`);
