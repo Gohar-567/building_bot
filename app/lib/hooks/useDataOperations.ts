@@ -1386,3 +1386,15 @@ export function useDataOperations({
         setLastOperation({ type: 'export-selected-chats', data: { chatIds, chats: filteredChats } });
       } catch (error) {
         console.error('Error exporting selected chats:', error);
+        const currentSettings = await ImportExportService.exportSettings();
+        setLastOperation({ type: 'reset-settings', data: { previous: currentSettings } });
+
+        // Step 2: Reset settings
+        showProgress('Resetting settings to defaults', 50);
+        await ImportExportService.resetAllSettings(db);
+
+        // Step 3: Complete
+        showProgress('Completing reset', 100);
+
+        // Dismiss progress toast before showing success toast
+        toast.dismiss('progress-toast');
