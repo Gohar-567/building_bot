@@ -255,3 +255,18 @@ export { GlowingEffect };
               '--gradient':
                 variant === 'white'
                   ? `repeating-conic-gradient(
+          const angleDiff = ((targetAngle - currentAngle + 180) % 360) - 180;
+          const newAngle = currentAngle + angleDiff;
+
+          animate(currentAngle, newAngle, {
+            duration: movementDuration,
+            ease: [0.16, 1, 0.3, 1],
+            onUpdate: (value) => {
+              element.style.setProperty('--start', String(value));
+            },
+          });
+        });
+      },
+      [inactiveZone, proximity, movementDuration],
+    );
+
