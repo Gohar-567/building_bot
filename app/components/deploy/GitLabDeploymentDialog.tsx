@@ -873,3 +873,23 @@ import { SearchInput, EmptyState, StatusIndicator, Badge } from '~/components/ui
                         value={repoName}
                         onChange={(e) => setRepoName(e.target.value)}
                         placeholder="my-awesome-project"
+      // Set a default repository name based on the project name
+      setRepoName(projectName.replace(/\s+/g, '-').toLowerCase());
+
+      if (connection?.user && connection?.token) {
+        setUser(connection.user);
+
+        // Only fetch if we have both user and token
+        if (connection.token.trim()) {
+          fetchRecentRepos(connection.token, connection.gitlabUrl || 'https://gitlab.com');
+        }
+      }
+    }
+  }, [isOpen, projectName]);
+
+  // Filter repositories based on search query
+  useEffect(() => {
+    if (recentRepos.length === 0) {
+      setFilteredRepos([]);
+      return;
+    }
