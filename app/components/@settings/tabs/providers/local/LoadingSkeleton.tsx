@@ -125,3 +125,17 @@ export function LoadingSkeleton({ className, lines = 1, height = 'h-4' }: Loadin
         />
       ))}
     </div>
+  );
+}
+
+interface ModelCardSkeletonProps {
+  className?: string;
+}
+
+export function ModelCardSkeleton({ className }: ModelCardSkeletonProps) {
+  return (
+    <div
+      className={classNames(
+        'border rounded-lg p-4',
+        'bg-bolt-elements-background-depth-2',
+        'border-bolt-elements-borderColor',
