@@ -479,3 +479,23 @@ const getInitialSettings = () => {
     }
 
     const stored = localStorage.getItem(key);
+  tabConfigurationStore.set(defaultConfig);
+  localStorage.setItem('bolt_tab_configuration', JSON.stringify(defaultConfig));
+};
+
+// First, let's define the SettingsStore interface
+interface SettingsStore {
+  isOpen: boolean;
+  selectedTab: string;
+  openSettings: () => void;
+  closeSettings: () => void;
+  setSelectedTab: (tab: string) => void;
+}
+
+export const useSettingsStore = create<SettingsStore>((set) => ({
+  isOpen: false,
+  selectedTab: 'user', // Default tab
+
+  openSettings: () => {
+    set({
+      isOpen: true,
