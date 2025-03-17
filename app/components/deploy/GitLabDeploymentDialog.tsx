@@ -893,3 +893,23 @@ import { SearchInput, EmptyState, StatusIndicator, Badge } from '~/components/ui
       setFilteredRepos([]);
       return;
     }
+                          if (fallback) {
+                            fallback.style.display = 'flex';
+                          }
+                        }}
+                        onLoad={(e) => {
+                          // Ensure fallback is hidden when image loads successfully
+                          const target = e.target as HTMLImageElement;
+
+                          const fallback = target.parentElement?.querySelector('.avatar-fallback') as HTMLElement;
+
+                          if (fallback) {
+                            fallback.style.display = 'none';
+                          }
+                        }}
+                      />
+                    ) : null}
+
+                    <div
+                      className="avatar-fallback w-10 h-10 rounded-full bg-bolt-elements-background-depth-4 flex items-center justify-center text-bolt-elements-textSecondary font-semibold text-sm"
+                      style={{
