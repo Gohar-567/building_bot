@@ -575,3 +575,16 @@ const detectFramework = (files: Record<string, string>): string => {
 interface DeployRequestBody {
   projectId?: string;
   files: Record<string, string>;
+        chatId,
+      };
+    } else {
+      // Get existing project info
+      const projectResponse = await fetch(`https://api.vercel.com/v9/projects/${targetProjectId}`, {
+        headers: {
+          Authorization: `Bearer ${token}`,
+        },
+      });
+
+      if (projectResponse.ok) {
+        const existingProject = (await projectResponse.json()) as any;
+        projectInfo = {
