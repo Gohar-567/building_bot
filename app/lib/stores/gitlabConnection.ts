@@ -356,3 +356,15 @@ export function useGitLabConnection() {
       // Fetch user data
       const userData = await apiService.getUser();
 
+import { atom, computed } from 'nanostores';
+import Cookies from 'js-cookie';
+import { logStore } from '~/lib/stores/logs';
+import { GitLabApiService } from '~/lib/services/gitlabApiService';
+import { calculateStatsSummary } from '~/utils/gitlabStats';
+import type { GitLabConnection, GitLabStats } from '~/types/GitLab';
+
+// Auto-connect using environment variable
+const envToken = import.meta.env?.VITE_GITLAB_ACCESS_TOKEN;
+
+const gitlabConnectionAtom = atom<GitLabConnection>({
+  user: null,
