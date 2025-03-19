@@ -157,3 +157,22 @@ export default class CerebrasProvider extends BaseProvider {
 
     if (!apiKey) {
       throw new Error(`Missing API key for ${this.name} provider`);
+import { BaseProvider } from '~/lib/modules/llm/base-provider';
+import type { ModelInfo } from '~/lib/modules/llm/types';
+import type { IProviderSetting } from '~/types/model';
+import type { LanguageModelV1 } from 'ai';
+import { createCerebras } from '@ai-sdk/cerebras';
+
+export default class CerebrasProvider extends BaseProvider {
+  name = 'Cerebras';
+  getApiKeyLink = 'https://cloud.cerebras.ai/settings';
+
+  config = {
+    apiTokenKey: 'CEREBRAS_API_KEY',
+  };
+
+  staticModels: ModelInfo[] = [
+    {
+      name: 'qwen3-coder-480b',
+      label: 'Qwen3-Coder 480B (2000 tok/s, Best for Coding)',
+      provider: 'Cerebras',
