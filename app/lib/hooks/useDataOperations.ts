@@ -1398,3 +1398,17 @@ export function useDataOperations({
 
         // Dismiss progress toast before showing success toast
         toast.dismiss('progress-toast');
+
+        // Step 2: Parse JSON
+        showProgress('Parsing API keys data', 40);
+
+        const importedData = JSON.parse(fileContent);
+
+        // Step 3: Validate data
+        showProgress('Validating API keys data', 60);
+
+        // Get current API keys from cookies for potential undo
+        const apiKeysStr = document.cookie.split(';').find((row) => row.trim().startsWith('apiKeys='));
+        const currentApiKeys = apiKeysStr ? JSON.parse(decodeURIComponent(apiKeysStr.split('=')[1])) : {};
+        setLastOperation({ type: 'import-api-keys', data: { previous: currentApiKeys } });
+
