@@ -830,3 +830,15 @@ function createChatItem(chat: Chat): ChatItem {
                 </div>
                 <CardDescription>Choose specific chats to export.</CardDescription>
               </CardHeader>
+                    )}
+                  >
+                    {isImporting ? (
+                      <>
+                        <div className="i-ph-spinner-gap-bold animate-spin w-4 h-4 mr-2" />
+                        Importing...
+                      </>
+                    ) : (
+                      'Import Chats'
+                    )}
+                  </Button>
+                </motion.div>
