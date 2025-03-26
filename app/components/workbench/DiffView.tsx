@@ -892,3 +892,17 @@ const changeColorStyles = {
           ))}
         </div>
       </div>
+              prefixLength++;
+            }
+
+            let suffixLength = 0;
+
+            while (
+              suffixLength < beforeLine.length - prefixLength &&
+              suffixLength < afterLine.length - prefixLength &&
+              beforeLine[beforeLine.length - 1 - suffixLength] === afterLine[afterLine.length - 1 - suffixLength]
+            ) {
+              suffixLength++;
+            }
+
+            const prefix = beforeLine.slice(0, prefixLength);
