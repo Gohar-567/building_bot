@@ -247,3 +247,9 @@ export async function fetchVercelStats(token: string) {
         user: null,
         token: envToken,
         stats: undefined,
+    logStore.logError('Failed to fetch Vercel stats', { error });
+    toast.error('Failed to fetch Vercel statistics');
+  } finally {
+    isFetchingStats.set(false);
+  }
+}
