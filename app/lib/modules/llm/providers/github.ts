@@ -160,3 +160,17 @@ export default class GithubProvider extends BaseProvider {
     return openai(model);
   }
 }
+      name: 'openai/gpt-4.1-mini',
+      label: 'GPT-4.1-mini',
+      provider: 'Github',
+      maxTokenAllowed: 1048576,
+      maxCompletionTokens: 32768,
+    },
+    {
+      name: 'deepseek/deepseek-r1',
+      label: 'DeepSeek-R1',
+      provider: 'Github',
+      maxTokenAllowed: 128000,
+      maxCompletionTokens: 4096,
+    },
+  ];
